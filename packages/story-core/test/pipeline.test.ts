@@ -14,6 +14,7 @@ test("analysis pipeline composes engines into a deterministic read-only report",
     })
   ]);
   const dataset = Object.freeze({
+    schema_version: "1.0" as const,
     records,
     events: Object.freeze([
       Object.freeze({ id: "EVT-LATE", story_date: "2038-05-02" }),
