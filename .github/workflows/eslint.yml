@@ -1,0 +1,37 @@
+name: ESLint
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eslint-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: ESLint 10
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v6.1.0
+        with:
+          node-version: "26.15.1"
+
+      - name: Install pinned lint tools
+        run: npm install --no-save --package-lock=false --ignore-scripts eslint@10.17.0 @eslint/js@10.0.1 typescript-eslint@8.79.0
+
+      - name: Lint JavaScript and TypeScript
+        run: npx --no-install eslint .
