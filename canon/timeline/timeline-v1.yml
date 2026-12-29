@@ -1,0 +1,28 @@
+id: TIMELINE-V1
+status: proposed
+story_year: 2038
+events:
+  - id: EVT-FATHER-DISAPPEARS
+    relative_date: 2021 (provisional; derive from Nyasha age and story year)
+    description: Nyasha's father disappears when she is twelve.
+    status: unresolved_exact_date
+  - id: EVT-LISTENING-PROJECT
+    relative_date: before 2021
+    description: Public community audio collection programme begins; exact start date and consent design unresolved.
+    status: proposed
+  - id: EVT-MVURA-PILOT
+    relative_date: before story start
+    description: MVURA network enters pilot operation; exact year and phases unresolved.
+    status: proposed
+  - id: EVT-MEMORY-ANOMALY
+    relative_date: before story start
+    description: First anomalous audio fragment observed; discoverer and date unresolved.
+    status: proposed
+  - id: EVT-STORY-OPEN
+    relative_date: 2038
+    description: Nyasha receives the damaged radio recording.
+    status: proposed
+continuity_rules:
+  - Never infer exact dates from relative ages without confirming birthdays and month.
+  - Every recording needs creation date, source device, transfer chain and known edits.
+  - The order in which the audience learns an event is not necessarily the order in which it happened.
