@@ -1,16 +1,21 @@
 # Roadmap
 ## Phase 0 — Foundation
 - [x] Repository and charter.
-- [ ] Approve premise, genre, tone and format.
-- [ ] Define MVURA / Memory Engine rules.
+- [x] Draft Master Story Bible v1.
+- [x] Draft 24-chapter novel architecture.
+- [x] Draft 8-episode season arc.
+- [ ] Creator approval of premise, title, year and format.
+- [ ] Resolve character and timeline contradictions.
+- [ ] Approve MVURA / Memory Engine rules.
 - [ ] Approve character profiles and relationships.
 - [ ] Verify location and language research plan.
 
 ## Phase 1 — Story architecture
 - [ ] Shared timeline and world rules.
-- [ ] Novel synopsis and chapter outline.
+- [ ] Full novel synopsis and chapter-by-chapter scene outline.
 - [ ] Decide limited vs returning series, episode count and runtime.
-- [ ] Season arc and pilot beat sheet.
+- [x] Season arc.
+- [ ] Pilot beat sheet and complete pilot script.
 - [ ] Character arcs and reveal schedule.
 - [ ] Continuity risk review.
 
@@ -36,4 +41,4 @@
 - [ ] Three.js location/scene explorer.
 - [ ] Collaboration only when needed.
 
-**Next action:** write and approve a one-page premise and define Memory Engine rules before adding twists or building a complex app.
+**Next action:** creator review of docs/MASTER_STORY_BIBLE_V1.md; then resolve open decisions before drafting full prose and screenplays.
