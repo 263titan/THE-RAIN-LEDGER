@@ -14,15 +14,19 @@
 ## Phase 1 — Full story architecture
 - [x] Shared world rules and central mystery architecture.
 - [x] Full novel synopsis and chapter sequence.
+- [x] Detailed 24-chapter novel scene architecture.
+- [x] Series Bible v1: premise, tone, characters, narrative engine and episode guide.
+- [x] Recording provenance ledger initiated.
 - [x] Season-one arc and pilot beat sheet.
-- [ ] Complete scene-by-scene outline for all 24 novel chapters.
-- [ ] Complete series bible: format, tone, characters, episode engine, season arcs and visual/sound grammar.
+- [ ] Resolve the older woman's identity, motive and exact chain of custody for the first recording.
 - [ ] Map every reveal, clue, reversal and character decision across both formats.
-- [ ] Continuity and causality audit, including the first recording's provenance and the older woman's purpose.
-- [ ] Pilot screenplay, complete first draft.
+- [ ] Continuity and causality audit, including all audio sources, transfer paths and timestamps.
+- [ ] Complete pilot screenplay draft.
 
 ## Phase 2 — Draft production
-- [ ] Novel manuscript, one chapter at a time; target 24 chapters.
+- [x] Novel Chapter 1 first draft.
+- [x] Novel Chapter 2 first draft.
+- [ ] Draft remaining novel chapters sequentially; review after each part.
 - [ ] Pilot screenplay draft and table-read revision.
 - [ ] Episode 2–8 detailed outlines and scripts.
 - [ ] Midpoint and ending structural reviews.
@@ -50,4 +54,4 @@
 4. Do not generate filler to satisfy word-count targets. Each scene must change knowledge, stakes, relationship or action.
 5. Protect community agency and privacy as dramatic principles, not decorative themes.
 
-**Current milestone:** Phase 1 — complete novel scene outline and series bible, followed by the pilot screenplay draft.
+**Current milestone:** Continue novel drafting and complete the pilot screenplay while resolving recording provenance and cross-format continuity.
