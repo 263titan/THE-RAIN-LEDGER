@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import AsyncIterator
-from dataclasses import replace
 
 from .models import StoryEvent, StorySnapshot
 
@@ -60,13 +59,3 @@ class WorldProjector:
         finally:
             self._subscribers.discard(queue)
 
-    def snapshot_at_revision(self, revision: int) -> StorySnapshot:
-        if revision == self._revision:
-            return self.snapshot()
-        if revision < 0 or revision > self._revision:
-            raise ValueError("revision is outside the known history")
-        events = tuple(self._events[:revision])
-        characters = tuple(sorted({c for e in events for c in e.character_ids}))
-        locations = tuple(sorted({e.location_id for e in events if e.location_id}))
-        active = next((e.scene_id for e in reversed(events) if e.scene_id), None)
-        return StorySnapshot(revision, events, characters, locations, active)
