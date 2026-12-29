@@ -1,0 +1,11 @@
+[package]
+name = "rain-ledger-graph-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+license = "LicenseRef-Proprietary"
+description = "Deterministic graph analytics for The Rain Ledger narrative dataset"
+
+[lib]
+name = "rain_ledger_graph_engine"
+path = "src/lib.rs"
