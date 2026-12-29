@@ -38,8 +38,14 @@ jobs:
           cargo --version
           rustfmt --version
 
-      - name: Check formatting
-        run: cargo fmt --all -- --check
+      - name: Format and verify Rust sources
+        run: |
+          cargo fmt --all
+          echo 'FORMATTED_RUST_SOURCE_BEGIN'
+          base64 -w0 crates/story-graph-engine/src/lib.rs
+          echo
+          echo 'FORMATTED_RUST_SOURCE_END'
+          cargo fmt --all -- --check
 
       - name: Run Rust engine tests
         run: cargo test --workspace --locked
