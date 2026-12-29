@@ -24,7 +24,7 @@ The Story Engine is a deterministic, read-only multi-language platform built aro
 ## Engine boundaries
 
 | Engine | Responsibility | Status |
-|---|---|---|
+| --- | --- | --- |
 | Shared schema | Versioned contracts and JSON Schema 2020-12 | Initial v1 |
 | Validation | Record shape, required fields, IDs and references | Implemented for normalized records |
 | Relationship graph | Deterministic nodes and typed edges | Initial |
