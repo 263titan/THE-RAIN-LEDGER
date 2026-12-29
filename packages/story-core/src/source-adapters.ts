@@ -48,12 +48,20 @@ function splitList(value: string | undefined): string[] {
 
 function characterLookup(records: readonly CanonRecord[]): Map<string, string> {
   const result = new Map<string, string>();
+  const firstNames = new Map<string, string[]>();
   for (const record of records) {
     if (record.type !== "character") continue;
     const character = record as CharacterRecord;
     for (const name of [record.name, ...(character.aliases ?? [])]) {
       result.set(name.trim().toLocaleLowerCase(), record.id);
     }
+    const firstName = record.name.trim().split(/\\s+/)[0]?.toLocaleLowerCase();
+    if (firstName) firstNames.set(firstName, [...(firstNames.get(firstName) ?? []), record.id]);
+  }
+  // Screenplay cues commonly use a character's first name. Accept it only
+  // when that first name is unique across the declared canon character set.
+  for (const [name, ids] of firstNames) {
+    if (ids.length === 1 && !result.has(name)) result.set(name, ids[0]!);
   }
   return result;
 }
