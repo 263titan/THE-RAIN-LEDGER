@@ -1,0 +1,11 @@
+schema_version: 1
+project: THE-RAIN-LEDGER
+canon_status: development
+records:
+  - { id: CHR-NYASHA, type: character, path: characters/nyasha-chikowore.yml, status: proposed }
+  - { id: CHR-TAPIWA, type: character, path: characters/tapiwa.yml, status: proposed }
+  - { id: CHR-MAI-RUDO, type: character, path: characters/mai-rudo.yml, status: proposed }
+  - { id: CHR-GIDEON, type: character, path: characters/gideon-munyaradzi.yml, status: proposed }
+  - { id: CHR-KUDZAI, type: character, path: characters/kudzai.yml, status: proposed }
+  - { id: LOC-HARARE, type: location, path: locations/harare.yml, status: proposed }
+  - { id: SYS-MVURA, type: system, path: world-rules/mvura.yml, status: proposed }

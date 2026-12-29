@@ -1,0 +1,23 @@
+name: Continuity issue
+description: Report a possible contradiction or missing canon rule
+title: "[CANON] "
+labels: ["canon", "needs-review"]
+body:
+  - type: input
+    id: entity
+    attributes:
+      label: Entity or event ID
+    validations:
+      required: true
+  - type: textarea
+    id: conflict
+    attributes:
+      label: Conflicting statements and source files
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Novel and series impact
+    validations:
+      required: true

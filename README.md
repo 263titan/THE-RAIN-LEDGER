@@ -1,79 +1,39 @@
 # THE RAIN LEDGER
-### The Zimbabwean story universe
+### A Zimbabwean story universe — novel, television and narrative technology
 
-> **The rain remembers what the world has forgotten.**
+> The rain remembers what the world has forgotten.
 
-A long-running creative production repository for developing **The Rain Ledger** as both an original novel and a television series, supported by a carefully scoped narrative-engine and visual-development platform.
-
-**Status:** Foundation / pre-production  
-**Canon status:** Development draft — nothing is locked until accepted in the canon register.  
-**Primary setting:** Zimbabwe, near-future (working year 2038).  
-**Working title:** The Rain Ledger (Shona subtitle: *Mutambo Wemvura*, provisional; linguistic review required).
-
----
+**Stage:** Foundation / pre-production · **Canon:** Development draft · **Setting:** Zimbabwe, near-future (working year 2038).
 
 ## Start here
+1. [Project charter](docs/PROJECT_CHARTER.md)
+2. [Creative bible](docs/CREATIVE_BIBLE.md)
+3. [Canon rules](docs/CANON_AND_CONTINUITY.md)
+4. [Workflow](docs/WORKFLOW.md)
+5. [Roadmap](docs/ROADMAP.md)
+6. [Architecture](docs/ARCHITECTURE.md)
+7. [Technology policy](docs/TECHNOLOGY_POLICY.md)
 
-1. Read [the project charter](docs/PROJECT_CHARTER.md).
-2. Read [the creative bible](docs/CREATIVE_BIBLE.md).
-3. Review [the canon rules](docs/CANON_AND_CONTINUITY.md) before changing story facts.
-4. Follow [the workflow](docs/WORKFLOW.md) for every writing session.
-5. Use [the roadmap](docs/ROADMAP.md) to choose the next small deliverable.
-6. Record decisions in [the decision log](docs/DECISION_LOG.md).
-
-## Two creative deliverables, one canon
-
-| Division | Deliverable | Source of truth |
+## One canon, two productions
+| Division | Deliverable | Home |
 |---|---|---|
-| Novel | A complete, edited, publishable novel | `stories/novel/` |
-| Television | A series bible, season arcs, episode outlines and production-ready scripts | `stories/series/` |
-| Shared universe | Characters, places, timeline, rules, objects and glossary | `canon/` |
-| Story Engine | Validation, continuity queries and narrative tooling | `packages/` |
-| Visual Studio | Interactive maps and 3D location/concept explorations | `apps/studio/` |
+| Novel | Complete, edited manuscript | stories/novel/ |
+| Television | Series bible, seasons, episode outlines and scripts | stories/series/ |
+| Shared universe | Characters, places, timeline, rules, glossary | canon/ |
+| Story Engine | Validation and narrative utilities | packages/ |
+| Visual Studio | Interactive maps and 3D visual development | apps/studio/ |
+| Production | Research, locations, pitch and production planning | production/ |
 
-The novel and series may adapt events differently, but they must declare their continuity relationship. No silent contradictions.
+## Principles
+- Finish creative milestones before expanding software.
+- Approved canon is the source of truth; proposals are not facts.
+- Verify Zimbabwean geography, language, history and culture with reliable sources and local readers.
+- Track rights and provenance for external assets.
+- Keep tasks small, visible and finishable.
+- No secrets, private data or unlicensed media in Git.
 
-## Technology principles
+## Technology
+TypeScript/Next.js is the main workspace; Node.js LTS and pnpm manage it; Three.js provides 3D; WebGPU is progressive with WebGL2 fallback; Rust and Go are conditional tools, not mandatory services. See the architecture and technology policy.
 
-- **TypeScript + Next.js**: primary web application and creative workspace.
-- **Node.js LTS + pnpm**: JavaScript runtime and reproducible workspace management.
-- **Rust**: deterministic, testable narrative validation and graph algorithms when profiling proves they are needed.
-- **Go**: optional integration/worker services only when a separately deployable service is justified.
-- **Three.js**: 3D scene and location visualization.
-- **WebGPU with WebGL2 fallback**: progressive rendering, never a requirement for reading or writing.
-- **Tailwind CSS**: interface styling.
-- **Markdown + YAML/JSON schemas**: portable, reviewable story source files.
-
-Do not add a language or service merely because it is fashionable. See [the architecture](docs/ARCHITECTURE.md) and [technology policy](docs/TECHNOLOGY_POLICY.md).
-
-## Repository map
-
-```text
-apps/                 Web studio and future production tools
-canon/                Authoritative shared story-world facts
-docs/                 Project governance, architecture and handbooks
-packages/             Reusable schemas, story engine and tooling
-stories/novel/        Novel manuscript and editorial materials
-stories/series/       Series bible, seasons, episodes and scripts
-production/           Research, locations, visual and production planning
-assets/               Rights-cleared reference assets and metadata
-scripts/              Repeatable maintenance and validation commands
-.github/              Issue templates, pull-request template and CI
-```
-
-## Non-negotiable project habits
-
-- Work in small, finishable milestones.
-- Make a dated decision record when canon or architecture changes.
-- Keep research separate from fictional facts.
-- Never present invented Zimbabwean history, language, law or geography as verified fact.
-- Preserve a source and rights note for every external asset.
-- Validate before merging; use pull requests for meaningful changes.
-- Keep secrets, private personal data and unlicensed media out of Git.
-- Prefer a finished chapter or episode over an elaborate unfinished tool.
-
-## Current first milestone
-
-Create a reliable story foundation: approved premise, character records, world rules, chronology, novel outline, series format, and a repeatable continuity review. The software platform follows the creative workflow rather than delaying it.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [the definition of done](docs/DEFINITION_OF_DONE.md).
+## First milestone
+Approve the premise, MVURA rules, character records, timeline, novel outline and series format. The software must serve the writing, never postpone it.

@@ -1,0 +1,8 @@
+id: LOC-HARARE
+name: Harare
+kind: real_world_city
+country: Zimbabwe
+status: proposed
+story_use: Nyasha's home and investigation starting point
+research_required: [neighbourhood details and routes, transport and street-life authenticity, infrastructure and communications]
+sources: []

@@ -1,0 +1,9 @@
+id: SYS-MVURA
+name: MVURA
+status: proposed
+kind: fictional national water-and-weather intelligence network
+public_purpose: rainfall forecasting and water-resource planning
+hidden_layer: Memory Engine (proposed)
+known_anomalies: [recordings of events that have not happened, signals associated with Lake Kariba (proposed)]
+rules: { mechanism: unresolved, input_data: unresolved, capabilities: unresolved, limits: unresolved, costs: unresolved, failure_modes: unresolved, access_control: unresolved }
+continuity_warning: Do not use plot-critical capabilities until rules are approved.

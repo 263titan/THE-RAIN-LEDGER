@@ -1,0 +1,29 @@
+name: Story task
+description: A small, finishable writing or development task
+title: "[STORY] "
+labels: ["story"]
+body:
+  - type: input
+    id: deliverable
+    attributes:
+      label: Deliverable
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and canon dependencies
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: Next physical action
+    validations:
+      required: true
