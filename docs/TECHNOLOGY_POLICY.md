@@ -4,9 +4,9 @@
 | Layer | Baseline | Policy |
 |---|---|---|
 | Web | Next.js 16.5.x / React 19.3.x | Stable, App Router |
-| Language | TypeScript 7.x | Pin and test ecosystem compatibility |
-| Runtime | Node.js 26.15.1 LTS | Production LTS, never alpha |
-| Package manager | pnpm 12.x | Pin exact via packageManager |
+| Language | TypeScript 7.1.2 | Stable compiler target; add it as a locked dev dependency before enabling static type-check CI |
+| Runtime | Node.js 26.15.1 LTS | Node 26.x in CI; package engines enforce the minimum supported baseline |
+| Package manager | pnpm 12.31.0 | Exact version installed by the CI action; committed workspace lockfile governs dependencies |
 | CSS | Tailwind 4.3.x | Official Next integration |
 | 3D | Three.js 0.188.x | WebGPU renderer + WebGL2 fallback |
 | Rust | 1.101.0 stable | No nightly in production |
@@ -17,7 +17,7 @@
 - Keep every workflow action, CI tool, runtime and dependency on the latest stable release that is compatible with the project and supported by its upstream maintainers.
 - Prefer full-length commit-SHA pins for third-party GitHub Actions. Dependabot must propose weekly GitHub Actions updates so SHA pins do not become stale; include the upstream action version in the adjacent comment when pinning.
 - Use the latest supported GitHub-hosted runner image (ubuntu-latest where Linux is sufficient). Do not pin obsolete runner images or runtime versions without a documented compatibility reason.
-- Pin application dependencies through exact package-manager metadata and committed lockfiles. Do not use unbounded dependency ranges in production.
+- Pin the CI package-manager executable to an exact tested version in the workflow; pin application dependencies through the committed lockfile. Do not use unbounded dependency ranges in production.
 - Never blindly auto-merge dependency or action updates. Require the repository's full CI suite, review release notes and breaking changes, and merge only after green checks.
 - Remove deprecated, archived, unmaintained or vulnerable actions and packages promptly; replace them with maintained upstream alternatives.
 - Review security advisories and dependency update PRs as part of routine maintenance. A failed update is a signal to resolve compatibility, not a reason to leave dependencies indefinitely outdated.
@@ -45,3 +45,6 @@ Official references:
 - https://www.npmjs.com/package/tailwindcss
 - https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API
 - https://go.dev/dl/
+
+
+The first Story Engine slice uses Node's native TypeScript type-stripping support for execution and tests. This is not a substitute for static type checking; add a locked TypeScript compiler dependency and CI type-check step before declaring the engine's public API stable.

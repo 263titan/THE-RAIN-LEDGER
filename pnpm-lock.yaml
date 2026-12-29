@@ -1,0 +1,14 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+  .: {}
+  packages/story-core:
+    dependencies:
+      '@rain-ledger/story-schema':
+        specifier: workspace:*
+        version: link:../story-schema
+  packages/story-schema: {}

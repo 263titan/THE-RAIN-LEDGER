@@ -1,0 +1,14 @@
+{
+  "name": "@rain-ledger/story-schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./record.schema.json": "./schema/record.schema.json"
+  },
+  "types": "./src/index.ts",
+  "engines": {
+    "node": ">=26.15.1"
+  }
+}

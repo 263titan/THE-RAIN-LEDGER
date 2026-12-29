@@ -1,3 +1,4 @@
+# Dependabot configuration
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -8,3 +9,15 @@ updates:
     labels:
       - dependencies
       - ci
+
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /packages/story-core
+      - /packages/story-schema
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - packages
