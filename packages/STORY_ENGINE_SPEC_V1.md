@@ -1,5 +1,5 @@
 # Story Engine — Functional Specification v1
-**Status:** Product specification only; no engine implementation is claimed.  
+**Status:** Functional specification v1. The normalized-record core and first deterministic analysis engines are implemented incrementally; source parsing, CLI and reporting remain unimplemented.  
 **Primary user:** Project creator / novelist / television story editor.  
 **Primary goal:** Catch continuity errors early and make the shared canon reusable across a novel and series without automating creative judgement.
 
