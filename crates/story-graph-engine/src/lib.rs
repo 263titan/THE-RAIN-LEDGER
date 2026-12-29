@@ -125,12 +125,11 @@ fn cyclic_nodes(graph: &IndexedGraph, components: &[Vec<String>]) -> Vec<String>
     for component in components {
         if component.len() > 1 {
             cyclic.extend(component.iter().cloned());
-        } else if let Some(id) = component.first() {
-            if let Ok(index) = graph.ids.binary_search(id) {
-                if graph.forward[index].iter().any(|(target, _)| *target == index) {
-                    cyclic.insert(id.clone());
-                }
-            }
+        } else if let Some(id) = component.first()
+            && let Ok(index) = graph.ids.binary_search(id)
+            && graph.forward[index].iter().any(|(target, _)| *target == index)
+        {
+            cyclic.insert(id.clone());
         }
     }
     cyclic.into_iter().collect()
