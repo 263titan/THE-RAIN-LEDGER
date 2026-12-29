@@ -55,7 +55,7 @@ function characterLookup(records: readonly CanonRecord[]): Map<string, string> {
     for (const name of [record.name, ...(character.aliases ?? [])]) {
       result.set(name.trim().toLocaleLowerCase(), record.id);
     }
-    const firstName = record.name.trim().split(/\\s+/)[0]?.toLocaleLowerCase();
+    const firstName = record.name.trim().split(/\s+/)[0]?.toLocaleLowerCase();
     if (firstName) firstNames.set(firstName, [...(firstNames.get(firstName) ?? []), record.id]);
   }
   // Screenplay cues commonly use a character's first name. Accept it only
