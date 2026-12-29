@@ -69,6 +69,14 @@ export function validateCanonRecords(input: unknown): ValidationIssue[] {
     }
 
     if (typeof value.id === "string" && value.id.trim().length > 0) {
+      if (!/^[A-Z][A-Z0-9_-]*$/.test(value.id)) {
+        issues.push({
+          severity: "error",
+          code: "INVALID_ID_FORMAT",
+          path: `${basePath}.id`,
+          message: "Stable IDs must start with an uppercase letter and contain only uppercase letters, digits, underscores or hyphens."
+        });
+      }
       const firstIndex = ids.get(value.id);
       if (firstIndex !== undefined) {
         issues.push({
@@ -98,7 +106,13 @@ export function validateCanonRecords(input: unknown): ValidationIssue[] {
 
     relationships.forEach((relationship: unknown, relationshipIndex: number) => {
       const path = `records[${index}].relationships[${relationshipIndex}]`;
-      if (!isObject(relationship) || typeof relationship.target_id !== "string" || relationship.target_id.trim() === "") {
+      if (
+        !isObject(relationship) ||
+        typeof relationship.type !== "string" ||
+        relationship.type.trim() === "" ||
+        typeof relationship.target_id !== "string" ||
+        relationship.target_id.trim() === ""
+      ) {
         issues.push({
           severity: "error",
           code: "INVALID_RELATIONSHIP",
@@ -118,11 +132,11 @@ export function validateCanonRecords(input: unknown): ValidationIssue[] {
     });
   }
 
-  return issues.sort((a, b) =>
-    a.path.localeCompare(b.path) ||
-    a.code.localeCompare(b.code) ||
-    a.message.localeCompare(b.message)
-  );
+  return issues.sort((a, b) => {
+    const left = [a.path, a.code, a.message].join("\\u0000");
+    const right = [b.path, b.code, b.message].join("\\u0000");
+    return left < right ? -1 : left > right ? 1 : 0;
+  });
 }
 
 export function hasValidationErrors(issues: readonly ValidationIssue[]): boolean {
