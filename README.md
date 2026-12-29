@@ -3,16 +3,18 @@
 
 > The rain remembers what the world has forgotten.
 
-**Stage:** Foundation / pre-production · **Canon:** Development draft · **Setting:** Zimbabwe, near-future (working year 2038).
+**Stage:** Creative development / pre-production · **Canon:** Proposed, awaiting creator approval · **Setting:** Zimbabwe, working year 2038.
 
 ## Start here
-1. [Project charter](docs/PROJECT_CHARTER.md)
+1. [Master Story Bible v1](docs/MASTER_STORY_BIBLE_V1.md)
+2. [Project charter](docs/PROJECT_CHARTER.md)
 2. [Creative bible](docs/CREATIVE_BIBLE.md)
 3. [Canon rules](docs/CANON_AND_CONTINUITY.md)
-4. [Workflow](docs/WORKFLOW.md)
-5. [Roadmap](docs/ROADMAP.md)
-6. [Architecture](docs/ARCHITECTURE.md)
-7. [Technology policy](docs/TECHNOLOGY_POLICY.md)
+4. [Continuity matrix](docs/CONTINUITY_MATRIX_V1.md)
+5. [Workflow](docs/WORKFLOW.md)
+6. [Roadmap](docs/ROADMAP.md)
+7. [Architecture](docs/ARCHITECTURE.md)
+8. [Technology policy](docs/TECHNOLOGY_POLICY.md)
 
 ## One canon, two productions
 | Division | Deliverable | Home |
@@ -35,5 +37,5 @@
 ## Technology
 TypeScript/Next.js is the main workspace; Node.js LTS and pnpm manage it; Three.js provides 3D; WebGPU is progressive with WebGL2 fallback; Rust and Go are conditional tools, not mandatory services. See the architecture and technology policy.
 
-## First milestone
-Approve the premise, MVURA rules, character records, timeline, novel outline and series format. The software must serve the writing, never postpone it.
+## Current milestone
+Review and approve the Master Story Bible v1, resolve continuity questions, then lock the premise and proceed to the full novel synopsis and pilot beat sheet. The software must serve the writing, never postpone it.
