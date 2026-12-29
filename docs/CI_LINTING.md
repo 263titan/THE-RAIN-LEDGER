@@ -5,7 +5,7 @@ All workflows run on pushes to `main`, pull requests and manual dispatches.
 They are read-only: they report issues and never auto-format or rewrite source.
 
 | Workflow | Toolchain | Scope | Behaviour |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Super-Linter | v9.0.0, immutable commit pin | Markdown, YAML, JSON, HTML, Bash, EditorConfig and GitHub Actions | Changed-file validation |
 | ESLint | ESLint 10.17.0, @eslint/js 10.0.1, typescript-eslint 8.79.0 | JavaScript and TypeScript | Recommended rules |
 | Clippy | Current stable Rust via rustup | Cargo workspaces | All targets/features; warnings are errors |
