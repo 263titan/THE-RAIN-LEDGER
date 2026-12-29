@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://263titan.github.io/THE-RAIN-LEDGER/schemas/canon-record-v1.json",
+  "title": "THE RAIN LEDGER canon record",
+  "description": "A structured, source-traceable record. This schema does not promote proposed facts to approved canon.",
+  "type": "object",
+  "required": ["id", "type", "name", "status", "source_path"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "pattern": "^[A-Z][A-Z0-9_-]*$" },
+    "type": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["idea", "proposed", "draft", "approved", "retired"]
+    },
+    "source_path": { "type": "string", "minLength": 1 },
+    "first_appearance": { "type": "string", "minLength": 1 },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "target_id"],
+        "properties": {
+          "type": { "type": "string", "minLength": 1 },
+          "target_id": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "facts": { "type": "object" },
+    "reviewed_on": { "type": "string", "format": "date" },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}
