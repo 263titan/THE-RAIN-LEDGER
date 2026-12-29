@@ -1,0 +1,57 @@
+name: ShellCheck
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shellcheck-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: ShellCheck 0.12.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Detect shell scripts
+        id: shell
+        shell: bash
+        run: |
+          if find . -type f -name '*.sh' -not -path './.git/*' -print -quit | grep -q .; then
+            echo "has_shell=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_shell=false" >> "$GITHUB_OUTPUT"
+            echo "No standalone shell scripts found; ShellCheck is skipped until shell scripts are introduced."
+          fi
+
+      - name: Install verified ShellCheck 0.12.0
+        if: steps.shell.outputs.has_shell == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/shellcheck-v0.12.0.tar.xz"
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz \
+            --output "$archive"
+          echo "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754  $archive" | sha256sum --check --strict
+          tar -xJf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/shellcheck-v0.12.0" >> "$GITHUB_PATH"
+
+      - name: Lint shell scripts
+        if: steps.shell.outputs.has_shell == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          find . -type f -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -r shellcheck --severity=warning
