@@ -1,0 +1,13 @@
+{
+  "name": "the-rain-ledger",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "scripts": {
+    "check": "node scripts/check-foundation.mjs",
+    "test": "node --experimental-strip-types --test packages/story-core/test/*.test.ts"
+  }
+}
