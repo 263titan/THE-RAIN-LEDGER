@@ -12,7 +12,7 @@ export type SourceFormat = "yaml" | "markdown" | "fountain" | "novel" | "televis
 
 export interface SourceProvenance {
   /** Repository-relative path, never an absolute machine path. */
-  source_path: string;
+  source_path?: string;
   source_format?: SourceFormat;
   /** One-based inclusive line range when the adapter can identify it. */
   start_line?: number;
@@ -27,6 +27,7 @@ export interface CanonRelationship {
 }
 
 export interface CanonRecord extends SourceProvenance {
+  source_path: string;
   id: string;
   type: string;
   name: string;
