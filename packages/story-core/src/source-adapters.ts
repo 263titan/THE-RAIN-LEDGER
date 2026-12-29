@@ -86,8 +86,14 @@ export function ingestMarkdownScenes(
     const lines = source.content.split(/\r?\n/);
     const headings: Array<{ line: number; level: number; title: string }> = [];
     lines.forEach((line, index) => {
-      const match = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
-      if (match) headings.push({ line: index + 1, level: match[1].length, title: match[2].trim() });
+      const trimmed = line.trimStart();
+      let level = 0;
+      while (level < trimmed.length && trimmed[level] === "#" && level < 7) level += 1;
+      if (level >= 1 && level <= 6 && /\s/.test(trimmed[level] ?? "")) {
+        let title = trimmed.slice(level).trim();
+        while (title.endsWith("#")) title = title.slice(0, -1).trimEnd();
+        if (title) headings.push({ line: index + 1, level, title });
+      }
     });
 
     const chapterHeadings = headings.filter((heading) =>
@@ -133,7 +139,18 @@ export function ingestMarkdownScenes(
   return { items: scenes, diagnostics: diagnostics.sort((a, b) => compareText(a.path, b.path) || (a.line ?? 0) - (b.line ?? 0) || compareText(a.code, b.code)) };
 }
 
-const FOUNTAIN_SCENE_HEADING = /^(?:INT\.|EXT\.|EST\.|INT\.?\/EXT\.?|I\/E\.)\s+.+$/i;
+function isFountainSceneHeading(value: string): boolean {
+  const upper = value.toLocaleUpperCase();
+  const prefixes = ["INT./EXT.", "INT/EXT", "INT.", "EXT.", "EST.", "I/E."];
+  for (const prefix of prefixes) {
+    if (!upper.startsWith(prefix)) continue;
+    const remainder = value.slice(prefix.length);
+    if (remainder.length > 0 && /\s/.test(remainder[0] ?? "") && remainder.trim().length > 0) {
+      return true;
+    }
+  }
+  return false;
+}
 const FOUNTAIN_TRANSITIONS = /^(?:CUT TO:|SMASH CUT TO:|FADE IN:|FADE OUT\.|DISSOLVE TO:|MATCH CUT TO:|END TEASER\.)$/i;
 const FOUNTAIN_NON_CUES = /^(?:CONT'D|CONTINUED|V\.O\.|O\.S\.|PRE-LAP)$/i;
 
@@ -149,7 +166,7 @@ export function ingestFountainScenes(
   for (const source of [...sources].sort((a, b) => compareText(a.path, b.path))) {
     const lines = source.content.split(/\r?\n/);
     const starts = lines.flatMap((line, index) =>
-      FOUNTAIN_SCENE_HEADING.test(line.trim()) ? [{ line: index + 1, title: line.trim() }] : []
+      isFountainSceneHeading(line.trim()) ? [{ line: index + 1, title: line.trim() }] : []
     );
     if (starts.length === 0) {
       diagnostics.push({ severity: "warning", code: "NO_FOUNTAIN_SCENES", path: source.path, message: "No Fountain scene headings were found." });
@@ -164,7 +181,7 @@ export function ingestFountainScenes(
         const value = line.trim();
         if (/^[A-Z][A-Z0-9 .()'-]{1,40}$/.test(value) && !FOUNTAIN_TRANSITIONS.test(value) && !FOUNTAIN_NON_CUES.test(value)) {
           const next = body[offset + 1]?.trim() ?? "";
-          if (next && !next.startsWith("(") && !FOUNTAIN_SCENE_HEADING.test(next)) cueNames.push(value);
+          if (next && !next.startsWith("(") && !isFountainSceneHeading(next)) cueNames.push(value);
         }
       });
       const matchedIds = idsForNames(cueNames, lookup);
