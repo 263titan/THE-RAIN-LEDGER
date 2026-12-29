@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101916">
+  <meta name="description" content="THE RAIN LEDGER — a Zimbabwean story universe in development.">
+  <title>THE RAIN LEDGER</title>
+  <style>
+    :root { color-scheme: dark; --ink: #f1eee5; --muted: #b8c0b8; --accent: #c5a56a; --line: #39443e; --panel: #18221e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #101916; color: var(--ink); font: 16px/1.65 Georgia, "Times New Roman", serif; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    .shell { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header { min-height: 76vh; display: grid; align-content: center; padding: 90px 0 80px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 75% 25%, #30433a 0, #101916 58%); }
+    .eyebrow { color: var(--accent); font: 700 12px/1.4 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { max-width: 850px; margin: 24px 0 18px; font: 500 clamp(48px, 9vw, 104px)/.94 Georgia, serif; letter-spacing: -.055em; }
+    .tagline { max-width: 660px; color: var(--muted); font-size: clamp(19px, 2.5vw, 25px); }
+    .meta { margin-top: 34px; color: var(--muted); font: 12px system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    main { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; padding: 76px 0 88px; }
+    h2 { margin: 0 0 16px; font-size: 28px; font-weight: 500; }
+    p { color: var(--muted); }
+    .card { padding: 26px; border: 1px solid var(--line); background: var(--panel); }
+    .links { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; }
+    .links a { font-family: system-ui, sans-serif; font-size: 14px; }
+    footer { padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font: 12px system-ui, sans-serif; }
+    @media (max-width: 720px) { main { grid-template-columns: 1fr; gap: 34px; } header { min-height: 65vh; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <div class="eyebrow">An original Zimbabwean story universe</div>
+      <h1>THE RAIN<br>LEDGER</h1>
+      <p class="tagline">The rain remembers what the world has forgotten.</p>
+      <div class="meta">Novel · Television · Narrative technology · Working setting: Zimbabwe, 2038</div>
+    </div>
+  </header>
+  <main class="shell">
+    <section>
+      <div class="eyebrow">The story</div>
+      <h2>Who gets to write the future?</h2>
+      <p>In a near-future Zimbabwe, a sound-restoration technician follows a damaged recording toward the voice of her missing father—and into a water-intelligence network whose warnings may be shaping the disasters they claim to predict.</p>
+      <p>THE RAIN LEDGER is being developed as two distinct works—a novel and an eight-episode television drama—sharing one carefully governed canon.</p>
+    </section>
+    <aside class="card">
+      <div class="eyebrow">Project desk</div>
+      <h2>Follow the development</h2>
+      <ul class="links">
+        <li><a href="https://github.com/263titan/THE-RAIN-LEDGER">Repository and project updates ↗</a></li>
+        <li><a href="https://github.com/263titan/THE-RAIN-LEDGER/blob/main/docs/MASTER_STORY_BIBLE_V1.md">Master Story Bible ↗</a></li>
+        <li><a href="https://github.com/263titan/THE-RAIN-LEDGER/blob/main/docs/ROADMAP.md">Development roadmap ↗</a></li>
+        <li><a href="https://github.com/263titan/THE-RAIN-LEDGER/blob/main/docs/TECHNOLOGY_POLICY.md">Technology policy ↗</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer><div class="shell">THE RAIN LEDGER · Creative development · Canon and technical status are documented in the repository.</div></footer>
+</body>
+</html>
