@@ -168,8 +168,9 @@ export function buildTimeline(events: readonly StoryEvent[]): TimelineResult {
   });
 
   const sorted = [...events].sort((a, b) => {
-    const dateA = a.story_date ?? "9999-99-99";
-    const dateB = b.story_date ?? "9999-99-99";
+    // Invalid dates are diagnostic data, never chronological anchors.
+    const dateA = isValidStoryDate(a.story_date) ? a.story_date! : "9999-99-99";
+    const dateB = isValidStoryDate(b.story_date) ? b.story_date! : "9999-99-99";
     return compareText(dateA, dateB) ||
       (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER) ||
       compareText(a.id, b.id);
