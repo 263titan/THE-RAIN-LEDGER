@@ -58,7 +58,9 @@ class StoryRuntimeTests(unittest.IsolatedAsyncioTestCase):
     async def test_file_changes_cannot_escape_repository(self):
         with self.assertRaises(ValueError):
             ProposedFileChange("../outside.txt", "escape", "diff")
-        change = ProposedFileChange("src/story.py", "safe", "--- a/src/story.py\n+++ b/src/story.py")
+        change = ProposedFileChange(
+            "src/story.py", "safe", "--- a/src/story.py\n+++ b/src/story.py"
+        )
         self.assertTrue(change.path.startswith("src/"))
 
 
