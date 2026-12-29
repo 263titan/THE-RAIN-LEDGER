@@ -3,33 +3,36 @@
 
 > The rain remembers what the world has forgotten.
 
-**Stage:** Creative development / pre-production · **Canon:** Proposed, awaiting creator approval · **Setting:** Zimbabwe, working year 2038.
+**Stage:** Creative development / pre-production · **Canon:** Core creative direction approved 29 December 2026 · **Setting:** Zimbabwe, working year 2038.
 
 ## Start here
 1. [Master Story Bible v1](docs/MASTER_STORY_BIBLE_V1.md)
-2. [Project charter](docs/PROJECT_CHARTER.md)
-2. [Creative bible](docs/CREATIVE_BIBLE.md)
-3. [Canon rules](docs/CANON_AND_CONTINUITY.md)
-4. [Continuity matrix](docs/CONTINUITY_MATRIX_V1.md)
-5. [Workflow](docs/WORKFLOW.md)
-6. [Roadmap](docs/ROADMAP.md)
-7. [Architecture](docs/ARCHITECTURE.md)
-8. [Technology policy](docs/TECHNOLOGY_POLICY.md)
+2. [Decision log](docs/DECISION_LOG.md)
+3. [Novel synopsis](stories/novel/synopsis-v1.md)
+4. [Novel manuscript](stories/novel/manuscript/)
+5. [Series bible](stories/series/SERIES_BIBLE_V1.md)
+6. [Season one](stories/series/season-01/)
+7. [Continuity matrix](docs/CONTINUITY_MATRIX_V1.md)
+8. [Roadmap](docs/ROADMAP.md)
+9. [Architecture](docs/ARCHITECTURE.md)
+10. [Technology policy](docs/TECHNOLOGY_POLICY.md)
 
 ## One canon, two productions
 | Division | Deliverable | Home |
 |---|---|---|
-| Novel | Complete, edited manuscript | stories/novel/ |
-| Television | Series bible, seasons, episode outlines and scripts | stories/series/ |
-| Shared universe | Characters, places, timeline, rules, glossary | canon/ |
-| Story Engine | Validation and narrative utilities | packages/ |
-| Visual Studio | Interactive maps and 3D visual development | apps/studio/ |
-| Production | Research, locations, pitch and production planning | production/ |
+| Novel | Complete, edited manuscript | `stories/novel/` |
+| Television | Series bible, seasons, episode outlines and scripts | `stories/series/` |
+| Shared universe | Characters, places, timeline, rules, glossary | `canon/` |
+| Story Engine | Validation and narrative utilities | `packages/` |
+| Visual Studio | Interactive maps and 3D visual development | `apps/studio/` |
+| Production | Research, locations, pitch and production planning | `production/` |
 
 ## Principles
-- Finish creative milestones before expanding software.
+- The core creative direction is approved; drafts remain subject to continuity, factual and editorial review.
 - Approved canon is the source of truth; proposals are not facts.
 - Verify Zimbabwean geography, language, history and culture with reliable sources and local readers.
+- Keep the novel and series distinct in storytelling while preserving shared world rules.
+- Finish creative milestones before expanding software.
 - Track rights and provenance for external assets.
 - Keep tasks small, visible and finishable.
 - No secrets, private data or unlicensed media in Git.
@@ -38,4 +41,4 @@
 TypeScript/Next.js is the main workspace; Node.js LTS and pnpm manage it; Three.js provides 3D; WebGPU is progressive with WebGL2 fallback; Rust and Go are conditional tools, not mandatory services. See the architecture and technology policy.
 
 ## Current milestone
-Review and approve the Master Story Bible v1, resolve continuity questions, then lock the premise and proceed to the full novel synopsis and pilot beat sheet. The software must serve the writing, never postpone it.
+Creator-approved direction. Active work: detailed novel scene architecture, television series bible, then full pilot screenplay and sequential novel drafting. Software must serve the writing, never postpone it.
