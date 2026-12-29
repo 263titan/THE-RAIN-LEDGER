@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://263titan.github.io/THE-RAIN-LEDGER/schemas/narrative-dataset-v1.json",
+  "title": "THE RAIN LEDGER narrative dataset v1",
+  "description": "Versioned normalized narrative data shared by source adapters and deterministic analysis engines.",
+  "type": "object",
+  "required": ["schema_version", "records"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "records": {
+      "type": "array",
+      "items": { "$ref": "canon-record-v1.json" }
+    },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+    "scenes": { "type": "array", "items": { "$ref": "#/$defs/scene" } },
+    "clues": { "type": "array", "items": { "$ref": "#/$defs/clue" } },
+    "reveals": { "type": "array", "items": { "$ref": "#/$defs/reveal" } },
+    "novel_facts": { "type": "array", "items": { "$ref": "#/$defs/fact" } },
+    "television_facts": { "type": "array", "items": { "$ref": "#/$defs/fact" } }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_path": { "type": "string", "minLength": 1 },
+        "source_format": { "enum": ["yaml", "markdown", "fountain", "novel", "television", "unknown"] },
+        "start_line": { "type": "integer", "minimum": 1 },
+        "end_line": { "type": "integer", "minimum": 1 },
+        "source_anchor": { "type": "string", "minLength": 1 }
+      }
+    },
+    "event": {
+      "allOf": [
+        { "$ref": "#/$defs/provenance" },
+        {
+          "type": "object",
+          "required": ["id"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "story_date": { "type": "string", "format": "date" },
+            "order": { "type": "number" },
+            "title": { "type": "string" },
+            "location_id": { "type": "string" },
+            "participant_ids": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      ]
+    },
+    "scene": {
+      "allOf": [
+        { "$ref": "#/$defs/provenance" },
+        {
+          "type": "object",
+          "required": ["id", "format", "order", "character_ids"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "format": { "enum": ["novel", "television"] },
+            "order": { "type": "number" },
+            "title": { "type": "string" },
+            "chapter_id": { "type": "string" },
+            "episode_id": { "type": "string" },
+            "character_ids": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      ]
+    },
+    "clue": {
+      "allOf": [
+        { "$ref": "#/$defs/provenance" },
+        {
+          "type": "object",
+          "required": ["id", "seeded_in_scene", "reveal_id"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "seeded_in_scene": { "type": "string", "minLength": 1 },
+            "reveal_id": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "reveal": {
+      "allOf": [
+        { "$ref": "#/$defs/provenance" },
+        {
+          "type": "object",
+          "required": ["id", "occurs_in_scene"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "occurs_in_scene": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "fact": {
+      "allOf": [
+        { "$ref": "#/$defs/provenance" },
+        {
+          "type": "object",
+          "required": ["entity_id", "key", "value"],
+          "properties": {
+            "entity_id": { "type": "string", "minLength": 1 },
+            "key": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}
