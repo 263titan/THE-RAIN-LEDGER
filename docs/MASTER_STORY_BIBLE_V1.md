@@ -13,7 +13,7 @@
 When an experimental water-intelligence network begins broadcasting recordings of events that have not yet happened, a Harare sound-restoration specialist follows the voice of her missing father into a system that is not predicting the future so much as quietly deciding which future Zimbabwe is allowed to have.
 
 ## 2. The logline
-In a near-future Zimbabwe strained by drought and unequal access to water, Nyasha Chikowore, a gifted sound-restoration technician, receives a damaged radio recording in the voice of her father, who vanished sixteen years earlier. The recording describes a village tragedy before it occurs. As Nyasha investigates, she discovers that MVURA, a national water-forecasting network, has been using recordings of ordinary citizens to model and manipulate public behaviour. But a handful of audio fragments contain details no database could know. To uncover the truth, Nyasha must decide whether exposing the system will save the country—or unleash a catastrophe its creators have spent years containing.
+In a near-future Zimbabwe strained by drought and unequal access to water, Nyasha Chikowore, a gifted sound-restoration technician, receives a damaged radio recording in the voice of her father, who vanished seventeen years earlier. The recording describes a village tragedy before it occurs. As Nyasha investigates, she discovers that MVURA, a national water-forecasting network, has been using recordings of ordinary citizens to model and manipulate public behaviour. But a handful of audio fragments contain details no database could know. To uncover the truth, Nyasha must decide whether exposing the system will save the country—or unleash a catastrophe its creators have spent years containing.
 
 ## 3. The original hook
 The mystery is not simply “who can hear the future?” It is “who gets to write the future after hearing it?” The technology begins as a public good: forecasting rainfall, managing reservoirs and preventing water disasters. Its hidden use turns forecasts into instruments of power. Communities are moved, warnings are withheld, resources are redirected and people begin acting out the outcomes they were told to expect.
@@ -35,7 +35,7 @@ The story moves between Harare, a drought-pressured settlement in the Gokwe regi
 ## 5. Central characters
 
 ### Nyasha Chikowore — protagonist
-29. Harare-based sound-restoration and radio repair specialist. Brilliant at recovering meaning from damaged recordings; less capable of trusting living people. Her father disappeared when she was thirteen (the age and date must be reconciled with the earlier provisional record before approval). She wants to know what happened to him. She needs to accept that a recovered recording is evidence, not the same thing as truth.
+29. Harare-based sound-restoration and radio repair specialist. Brilliant at recovering meaning from damaged recordings; less capable of trusting living people. Her father disappeared when she was twelve. The exact date remains provisional until birthdays and chronology are confirmed. She wants to know what happened to him. She needs to accept that a recovered recording is evidence, not the same thing as truth.
 
 **Contradiction:** She restores other people's voices while avoiding difficult conversations with her mother.  
 **Competence:** Listening, audio repair, signal comparison, patient observation.  
