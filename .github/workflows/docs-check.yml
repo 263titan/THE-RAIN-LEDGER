@@ -30,7 +30,7 @@ jobs:
             stories/series/series-bible.md
           )
           for path in "${files[@]}"; do
-            status="$(curl -sS -o /dev/null -w '%{http_code}' \
+            status="$(curl --retry 3 --retry-delay 2 -sS -o /dev/null -w '%{http_code}' \
               -H "Accept: application/vnd.github+json" \
               -H "Authorization: Bearer $GH_TOKEN" \
               "https://api.github.com/repos/$GH_REPOSITORY/contents/$path?ref=$GH_REF")"
