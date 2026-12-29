@@ -7,7 +7,7 @@ import {
   validateClueRevealOrder,
   type EngineDiagnostic
 } from "./engines.ts";
-import { hasValidationErrors, validateCanonRecords, type ValidationIssue } from "./index.ts";
+import { hasValidationErrors, validateNarrativeDataset, type ValidationIssue } from "./index.ts";
 
 export type StoryDataset = NarrativeDataset;
 
@@ -41,7 +41,7 @@ export interface StoryAnalysisReport {
  * The pipeline is read-only: it never mutates or promotes canon records.
  */
 export function analyseStory(dataset: StoryDataset): StoryAnalysisReport {
-  const validation = validateCanonRecords(dataset.records);
+  const validation = validateNarrativeDataset(dataset);
   const graph = buildRelationshipGraph(dataset.records);
   const timeline = buildTimeline(dataset.events ?? []);
   const scenes = dataset.scenes ?? [];
