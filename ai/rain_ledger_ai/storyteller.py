@@ -41,7 +41,11 @@ class Storyteller:
     def _grounded_fallback(event: StoryEvent, style: str) -> str:
         cast = ", ".join(event.character_ids) if event.character_ids else "The scene"
         place = f" at {event.location_id}" if event.location_id else ""
-        provisional = " This moment remains provisional." if event.canon_status == "proposed" else ""
+        provisional = (
+            " This moment remains provisional."
+            if event.canon_status == "proposed"
+            else ""
+        )
         return f"[{style}] {cast}{place}: {event.description}{provisional}"
 
 
