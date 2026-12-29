@@ -1,4 +1,4 @@
-import { NARRATIVE_SCHEMA_VERSION, type CanonRecord, type NarrativeDataset } from "@rain-ledger/story-schema";
+import { NARRATIVE_SCHEMA_VERSION, type CanonRecord } from "@rain-ledger/story-schema";
 
 export type IssueSeverity = "error" | "warning";
 
@@ -185,7 +185,7 @@ export function validateNarrativeDataset(input: unknown): ValidationIssue[] {
 
   const ids = new Set<string>();
   const recordTypes = new Map<string, string>();
-  for (const [index, record] of records.entries()) {
+  for (const record of records) {
     if (isObject(record) && typeof record.id === "string") {
       ids.add(record.id);
       if (typeof record.type === "string") recordTypes.set(record.id, record.type);
