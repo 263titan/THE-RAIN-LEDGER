@@ -73,7 +73,13 @@ function compareText(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-function isValidStoryDate(value: string | undefined): boolean {\n  if (value === undefined || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;\n  const parsed = new Date(`${value}T00:00:00.000Z`);\n  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;\n}\n\nfunction sortDiagnostics(items: EngineDiagnostic[]): EngineDiagnostic[] {
+function isValidStoryDate(value: string | undefined): boolean {
+  if (value === undefined || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function sortDiagnostics(items: EngineDiagnostic[]): EngineDiagnostic[] {
   return items.sort((a, b) =>
     compareText(a.path, b.path) ||
     compareText(a.code, b.code) ||
