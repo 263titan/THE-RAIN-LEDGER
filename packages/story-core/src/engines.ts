@@ -1,4 +1,19 @@
-import type { CanonRecord } from "@rain-ledger/story-schema";
+import type {
+  CanonRecord,
+  ClueRecord,
+  ContinuityFact,
+  RevealRecord,
+  StoryEvent,
+  StoryScene
+} from "@rain-ledger/story-schema";
+
+export type {
+  ClueRecord,
+  ContinuityFact,
+  RevealRecord,
+  StoryEvent,
+  StoryScene
+} from "@rain-ledger/story-schema";
 
 export type EngineSeverity = "error" | "warning" | "info";
 
@@ -21,30 +36,9 @@ export interface RelationshipGraph {
   edges: readonly GraphEdge[];
 }
 
-export interface StoryEvent {
-  id: string;
-  story_date?: string;
-  order?: number;
-  title?: string;
-  location_id?: string;
-  participant_ids?: readonly string[];
-  source_path?: string;
-}
-
 export interface TimelineResult {
   events: readonly StoryEvent[];
   diagnostics: readonly EngineDiagnostic[];
-}
-
-export interface StoryScene {
-  id: string;
-  format: "novel" | "television";
-  order: number;
-  title?: string;
-  chapter_id?: string;
-  episode_id?: string;
-  character_ids: readonly string[];
-  source_path?: string;
 }
 
 export interface CharacterAppearance {
@@ -53,19 +47,6 @@ export interface CharacterAppearance {
   scene_id: string;
   order: number;
   title?: string;
-  source_path?: string;
-}
-
-export interface ClueRecord {
-  id: string;
-  seeded_in_scene: string;
-  reveal_id: string;
-  source_path?: string;
-}
-
-export interface RevealRecord {
-  id: string;
-  occurs_in_scene: string;
   source_path?: string;
 }
 
@@ -272,13 +253,6 @@ export function validateClueRevealOrder(
   }
 
   return sortDiagnostics(diagnostics);
-}
-
-export interface ContinuityFact {
-  entity_id: string;
-  key: string;
-  value: unknown;
-  source_path?: string;
 }
 
 export interface AdaptationDifference {
