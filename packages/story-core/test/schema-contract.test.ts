@@ -34,7 +34,7 @@ test("dataset validator reports unsupported versions and broken cross-document r
       id: "SCN-01",
       format: "novel",
       order: 1,
-      character_ids: ["CHR-MISSING"]
+      character_ids: ["LOC-HARARE", "CHR-MISSING"]
     }],
     reveals: [],
     clues: [{
