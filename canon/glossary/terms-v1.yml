@@ -1,0 +1,15 @@
+status: proposed
+terms:
+  - term: MVURA
+    type: fictional_system
+    meaning: National water-and-weather intelligence network in the story.
+    language_note: Shona-derived naming; confirm appropriateness with a fluent Zimbabwean language reviewer before locking.
+  - term: Memory Engine
+    type: fictional_subsystem
+    meaning: Experimental audio anomaly analysis layer within MVURA.
+  - term: Rain Ledger
+    type: metaphor_and_project_title
+    meaning: A record of water, prediction, memory and the human cost of decisions.
+  - term: Listening Project
+    type: fictional_programme
+    meaning: Public-facing community audio collection programme whose recordings later become training material.
