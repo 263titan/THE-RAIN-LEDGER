@@ -269,7 +269,9 @@ export function ingestYamlCanon(sources: readonly SourceFile[]): IngestionResult
       continue;
     }
 
-    const { id: _id, name: _name, status: _status, ...facts } = value;
+    const facts = Object.fromEntries(
+      Object.entries(value).filter(([key]) => key !== "id" && key !== "name" && key !== "status")
+    );
     records.push({
       id,
       type: entry.type,
