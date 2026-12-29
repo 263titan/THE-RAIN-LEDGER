@@ -117,7 +117,7 @@ export function validateCanonRecords(input: unknown): ValidationIssue[] {
           severity: "error",
           code: "INVALID_RELATIONSHIP",
           path,
-          message: "Relationship must contain a non-empty target_id."
+          message: "Relationship must contain non-empty type and target_id values."
         });
         return;
       }
