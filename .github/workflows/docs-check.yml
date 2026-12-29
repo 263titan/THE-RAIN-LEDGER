@@ -1,0 +1,25 @@
+name: Repository checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required project documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f README.md
+          test -f docs/PROJECT_CHARTER.md
+          test -f docs/CANON_AND_CONTINUITY.md
+          test -f docs/WORKFLOW.md
+          test -f docs/TECHNOLOGY_POLICY.md
+          test -f canon/canon-register.yml
+          test -f stories/novel/outline.yml
+          test -f stories/series/series-bible.md
