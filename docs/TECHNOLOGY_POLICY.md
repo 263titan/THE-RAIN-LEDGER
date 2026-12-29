@@ -4,9 +4,9 @@
 | Layer | Baseline | Policy |
 |---|---|---|
 | Web | Next.js 16.5.x / React 19.3.x | Stable, App Router |
-| Language | TypeScript 7.x | Pin and test ecosystem compatibility |
-| Runtime | Node.js 26.15.1 LTS | Production LTS, never alpha |
-| Package manager | pnpm 12.x | Pin exact via packageManager |
+| Language | TypeScript 7.1.2 | Stable compiler target; add it as a locked dev dependency before enabling static type-check CI |
+| Runtime | Node.js 26.15.1 LTS | Node 26.x in CI; package engines enforce the minimum supported baseline |
+| Package manager | pnpm 12.31.0 | Exact packageManager pin and committed workspace lockfile |
 | CSS | Tailwind 4.3.x | Official Next integration |
 | 3D | Three.js 0.188.x | WebGPU renderer + WebGL2 fallback |
 | Rust | 1.101.0 stable | No nightly in production |
@@ -45,3 +45,6 @@ Official references:
 - https://www.npmjs.com/package/tailwindcss
 - https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API
 - https://go.dev/dl/
+
+
+The first Story Engine slice uses Node's native TypeScript type-stripping support for execution and tests. This is not a substitute for static type checking; add a locked TypeScript compiler dependency and CI type-check step before declaring the engine's public API stable.
