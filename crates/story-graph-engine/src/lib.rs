@@ -120,6 +120,22 @@ fn strong_components(graph: &IndexedGraph) -> Vec<Vec<String>> {
     components
 }
 
+fn cyclic_nodes(graph: &IndexedGraph, components: &[Vec<String>]) -> Vec<String> {
+    let mut cyclic = BTreeSet::new();
+    for component in components {
+        if component.len() > 1 {
+            cyclic.extend(component.iter().cloned());
+        } else if let Some(id) = component.first() {
+            if let Ok(index) = graph.ids.binary_search(id) {
+                if graph.forward[index].iter().any(|(target, _)| *target == index) {
+                    cyclic.insert(id.clone());
+                }
+            }
+        }
+    }
+    cyclic.into_iter().collect()
+}
+
 fn page_rank(graph: &IndexedGraph, options: &GraphOptions) -> BTreeMap<String, f64> {
     let n = graph.ids.len();
     if n == 0 { return BTreeMap::new(); }
@@ -169,11 +185,13 @@ pub fn analyze_graph(nodes: &[String], edges: &[GraphEdge], options: &GraphOptio
         return Err(GraphError::InvalidOptions);
     }
     let graph = indexed_graph(nodes, edges)?;
-    let (topological_order, cyclic_nodes) = topological(&graph);
+    let components = strong_components(&graph);
+    let cyclic_nodes = cyclic_nodes(&graph, &components);
+    let (topological_order, _blocked_by_cycle) = topological(&graph);
     Ok(GraphAnalysis {
         node_count: graph.ids.len(), edge_count: edges.len(),
         weakly_connected_components: weak_components(&graph),
-        strongly_connected_components: strong_components(&graph),
+        strongly_connected_components: components,
         pagerank: page_rank(&graph, options), topological_order, cyclic_nodes,
     })
 }
@@ -221,7 +239,7 @@ mod tests {
         let edges = vec![edge("A", "B", 1.0), edge("B", "A", 1.0), edge("B", "C", 1.0)];
         let report = analyze_graph(&nodes, &edges, &GraphOptions::default()).unwrap();
         assert_eq!(report.topological_order, None);
-        assert_eq!(report.cyclic_nodes, vec!["A", "B", "C"]);
+        assert_eq!(report.cyclic_nodes, vec!["A", "B"]);
         assert!(report.strongly_connected_components.iter().any(|part| part == &vec!["A", "B"]));
     }
     #[test]
