@@ -7,7 +7,7 @@ import {
   validateClueRevealOrder,
   type EngineDiagnostic
 } from "./engines.ts";
-import { hasValidationErrors, validateNarrativeDataset, type ValidationIssue } from "./index.ts";
+import { hasValidationErrors, validateNarrativeDataset, type ValidationIssue } from "./validation.ts";
 
 export type StoryDataset = NarrativeDataset;
 
