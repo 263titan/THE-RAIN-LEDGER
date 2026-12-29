@@ -1,7 +1,7 @@
 import asyncio
 import unittest
 
-from rain_ledger_ai.coding import CodingAgent, CodingPlan, ProposedFileChange
+from rain_ledger_ai.coding import CodingAgent, ProposedFileChange
 from rain_ledger_ai.models import StoryEvent
 from rain_ledger_ai.storyteller import Storyteller
 from rain_ledger_ai.visualizer import WorldProjector
