@@ -132,11 +132,14 @@ export function validateCanonRecords(input: unknown): ValidationIssue[] {
     });
   }
 
-  return issues.sort((a, b) => {
-    const left = [a.path, a.code, a.message].join("\\u0000");
-    const right = [b.path, b.code, b.message].join("\\u0000");
-    return left < right ? -1 : left > right ? 1 : 0;
-  });
+  const compare = (left: string, right: string): number =>
+    left < right ? -1 : left > right ? 1 : 0;
+
+  return issues.sort((a, b) =>
+    compare(a.path, b.path) ||
+    compare(a.code, b.code) ||
+    compare(a.message, b.message)
+  );
 }
 
 export function hasValidationErrors(issues: readonly ValidationIssue[]): boolean {
