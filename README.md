@@ -1,5 +1,5 @@
 # THE RAIN LEDGER
-### A Zimbabwean story universe — novel, television and narrative technology
+## A Zimbabwean story universe — novel, television and narrative technology
 
 > The rain remembers what the world has forgotten.
 
@@ -19,7 +19,7 @@
 
 ## One canon, two productions
 | Division | Deliverable | Home |
-|---|---|---|
+| --- | --- | --- |
 | Novel | Complete, edited manuscript | `stories/novel/` |
 | Television | Series bible, seasons, episode outlines and scripts | `stories/series/` |
 | Shared universe | Characters, places, timeline, rules, glossary | `canon/` |
