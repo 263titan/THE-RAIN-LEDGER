@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   lint:
-    name: Clippy (stable Rust)
+    name: Rust 1.101.0 format, tests and Clippy
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -25,27 +25,24 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Detect Rust workspace
-        id: rust
-        shell: bash
-        run: |
-          if find . -type f -name Cargo.toml -not -path './.git/*' -print -quit | grep -q .; then
-            echo "has_rust=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_rust=false" >> "$GITHUB_OUTPUT"
-            echo "No Cargo.toml found; Clippy is ready for future Rust components and is skipped for this TypeScript-only workspace."
-          fi
-
-      - name: Install current stable Rust and Clippy
-        if: steps.rust.outputs.has_rust == 'true'
-        uses: actions-rust-lang/setup-rust-toolchain@23c10d771b62557e99cde09d24786a05f5cc582d # stable action commit
+      - name: Install pinned Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@23c10d771b62557e99cde09d24786a05f5cc582d # pinned action commit
         with:
-          toolchain: stable
-          components: clippy
+          toolchain: 1.101.0
+          components: clippy,rustfmt
           cache: true
 
-      - name: Run Clippy
-        if: steps.rust.outputs.has_rust == 'true'
+      - name: Verify toolchain
         run: |
           rustc --version
-          cargo clippy --all-targets --all-features -- -D warnings
+          cargo --version
+          rustfmt --version
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Rust engine tests
+        run: cargo test --workspace --locked
+
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
