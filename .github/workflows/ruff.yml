@@ -1,0 +1,49 @@
+name: Ruff
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ruff-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Ruff 0.17.8
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Detect Python sources
+        id: python
+        shell: bash
+        run: |
+          if find . -type f -name '*.py' -not -path './.git/*' -not -path '*/.venv/*' -print -quit | grep -q .; then
+            echo "has_python=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_python=false" >> "$GITHUB_OUTPUT"
+            echo "No Python source files found; Ruff is skipped until Python code is introduced."
+          fi
+
+      - name: Install Ruff
+        if: steps.python.outputs.has_python == 'true'
+        run: python3 -m pip install --disable-pip-version-check --no-cache-dir ruff==0.17.8
+
+      - name: Lint Python
+        if: steps.python.outputs.has_python == 'true'
+        run: ruff check .
+
+      - name: Check Python formatting
+        if: steps.python.outputs.has_python == 'true'
+        run: ruff format --check .
