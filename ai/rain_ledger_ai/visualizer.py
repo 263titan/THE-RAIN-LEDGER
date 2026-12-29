@@ -57,4 +57,3 @@ class WorldProjector:
                 yield await queue.get()
         finally:
             self._subscribers.discard(queue)
-
