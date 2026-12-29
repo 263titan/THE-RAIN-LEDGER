@@ -10,16 +10,32 @@ jobs:
   foundation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Verify required project documents
+      - name: Verify required project documents through GitHub Contents API
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_REF: ${{ github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
-          test -f README.md
-          test -f docs/PROJECT_CHARTER.md
-          test -f docs/CANON_AND_CONTINUITY.md
-          test -f docs/WORKFLOW.md
-          test -f docs/TECHNOLOGY_POLICY.md
-          test -f canon/canon-register.yml
-          test -f stories/novel/outline.yml
-          test -f stories/series/series-bible.md
+          files=(
+            README.md
+            docs/PROJECT_CHARTER.md
+            docs/CANON_AND_CONTINUITY.md
+            docs/WORKFLOW.md
+            docs/TECHNOLOGY_POLICY.md
+            canon/canon-register.yml
+            stories/novel/outline.yml
+            stories/series/series-bible.md
+          )
+          for path in "${files[@]}"; do
+            status="$(curl --retry 3 --retry-delay 2 -sS -o /dev/null -w '%{http_code}' \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/$GH_REPOSITORY/contents/$path?ref=$GH_REF")"
+            if [[ "$status" != "200" ]]; then
+              echo "Required file missing or unreadable: $path (HTTP $status)"
+              exit 1
+            fi
+            echo "OK: $path"
+          done
