@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from contextlib import suppress
 from collections.abc import AsyncIterator
 
 from .models import StoryEvent, StorySnapshot
@@ -29,10 +30,8 @@ class WorldProjector:
             self._revision += 1
             for queue in tuple(self._subscribers):
                 if queue.full():
-                    try:
+                    with suppress(asyncio.QueueEmpty):
                         queue.get_nowait()
-                    except asyncio.QueueEmpty:
-                        pass
                 queue.put_nowait(event)
             return self.snapshot()
 
