@@ -1,4 +1,4 @@
-import { NARRATIVE_SCHEMA_VERSION, type CanonRecord } from "@rain-ledger/story-schema";
+import { NARRATIVE_SCHEMA_VERSION } from "@rain-ledger/story-schema";
 
 export type IssueSeverity = "error" | "warning";
 
@@ -179,7 +179,7 @@ export function validateNarrativeDataset(input: unknown): ValidationIssue[] {
       path: "records",
       message: "Narrative datasets must contain a records array."
     });
-    return issues.sort((a, b) => a.path.localeCompare(b.path) || a.code.localeCompare(b.code));
+    return issues.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
   }
   issues.push(...validateCanonRecords(records));
 
@@ -190,7 +190,7 @@ export function validateNarrativeDataset(input: unknown): ValidationIssue[] {
       ids.add(record.id);
       if (typeof record.type === "string") recordTypes.set(record.id, record.type);
     }
-    }
+  }
 
   const validateArray = (field: string): Array<Record<string, unknown>> => {
     const value = input[field];
