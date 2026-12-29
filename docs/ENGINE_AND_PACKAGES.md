@@ -34,7 +34,8 @@ The Story Engine is a deterministic, read-only multi-language platform built aro
 | Adaptation continuity | Compare declared novel and television facts | Initial |
 | Analysis pipeline | Compose independent engines into one report | Initial |
 | Source adapters | YAML, Markdown and Fountain parsing with provenance | Implemented |
-| Native Rust graph analysis | Components, PageRank, cycle analysis and weighted paths | Implemented library; transport pending |\n| CLI/reporting | Commands, Markdown and JSON diagnostics | Planned |
+| Native Rust graph analysis | Components, PageRank, cycle analysis and weighted paths | Implemented library; transport pending |
+| CLI/reporting | Commands, Markdown and JSON diagnostics | Planned |
 | Studio integration | Read-only browser and graph visualisation | Later |
 
 ## Dependency direction
