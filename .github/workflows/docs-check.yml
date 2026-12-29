@@ -1,7 +1,7 @@
 name: Repository checks
 on:
   push:
-    branches: [main]
+    branches: [main, "story/**"]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -24,6 +24,7 @@ jobs:
             docs/CANON_AND_CONTINUITY.md
             docs/WORKFLOW.md
             docs/TECHNOLOGY_POLICY.md
+            docs/MASTER_STORY_BIBLE_V1.md
             canon/canon-register.yml
             stories/novel/outline.yml
             stories/series/series-bible.md
