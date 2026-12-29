@@ -1,28 +1,15 @@
-import type { CanonRecord } from "@rain-ledger/story-schema";
+import { NARRATIVE_SCHEMA_VERSION, type NarrativeDataset } from "@rain-ledger/story-schema";
 import {
   buildAppearanceIndex,
   buildRelationshipGraph,
   buildTimeline,
   compareAdaptationFacts,
   validateClueRevealOrder,
-  type ClueRecord,
-  type ContinuityFact,
-  type EngineDiagnostic,
-  type RevealRecord,
-  type StoryEvent,
-  type StoryScene
+  type EngineDiagnostic
 } from "./engines.ts";
 import { hasValidationErrors, validateCanonRecords, type ValidationIssue } from "./index.ts";
 
-export interface StoryDataset {
-  records: readonly CanonRecord[];
-  events?: readonly StoryEvent[];
-  scenes?: readonly StoryScene[];
-  clues?: readonly ClueRecord[];
-  reveals?: readonly RevealRecord[];
-  novel_facts?: readonly ContinuityFact[];
-  television_facts?: readonly ContinuityFact[];
-}
+export type StoryDataset = NarrativeDataset;
 
 export interface AnalysisSummary {
   record_count: number;
@@ -38,7 +25,7 @@ export interface AnalysisSummary {
 }
 
 export interface StoryAnalysisReport {
-  schema_version: "1.0";
+  schema_version: typeof NARRATIVE_SCHEMA_VERSION;
   validation: readonly ValidationIssue[];
   graph: ReturnType<typeof buildRelationshipGraph>;
   timeline: ReturnType<typeof buildTimeline>;
@@ -76,7 +63,7 @@ export function analyseStory(dataset: StoryDataset): StoryAnalysisReport {
   const engineWarnings = engineDiagnostics.filter((item) => item.severity === "warning").length;
 
   return {
-    schema_version: "1.0",
+    schema_version: NARRATIVE_SCHEMA_VERSION,
     validation,
     graph,
     timeline,
