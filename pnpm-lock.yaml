@@ -1,5 +1,12 @@
 lockfileVersion: '9.0'
 
+packageManagerDependencies:
+  pnpm:
+    specifier: 12.31.0
+    version: 12.31.0
+---
+lockfileVersion: '9.0'
+
 settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
