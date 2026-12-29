@@ -21,7 +21,11 @@ Core library must not depend on Next.js, browser APIs, network services or datab
 ## Reliability
 Validate imports; version schemas; migrate structure explicitly; test story rules; export Markdown/JSON/Fountain; back up repository and production assets separately. Git history is the first audit trail.
 
-## Package workspace\n\nThe initial pnpm workspace contains `@rain-ledger/story-schema` and `@rain-ledger/story-core`. The core is a deterministic, read-only validator over normalized records; source adapters and static type-checking are explicit next gates.\n\n## Stages
+## Package workspace
+
+The initial pnpm workspace contains `@rain-ledger/story-schema` and `@rain-ledger/story-core`. The core is a deterministic, read-only validator over normalized records; source adapters and static type-checking are explicit next gates.
+
+## Stages
 1. Documents only.
 2. Local CLI validation.
 3. Read-only canon browser.
