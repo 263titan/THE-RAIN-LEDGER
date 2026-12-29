@@ -1,0 +1,51 @@
+name: Clippy
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clippy-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Clippy (stable Rust)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Detect Rust workspace
+        id: rust
+        shell: bash
+        run: |
+          if find . -type f -name Cargo.toml -not -path './.git/*' -print -quit | grep -q .; then
+            echo "has_rust=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_rust=false" >> "$GITHUB_OUTPUT"
+            echo "No Cargo.toml found; Clippy is ready for future Rust components and is skipped for this TypeScript-only workspace."
+          fi
+
+      - name: Install current stable Rust and Clippy
+        if: steps.rust.outputs.has_rust == 'true'
+        uses: actions-rust-lang/setup-rust-toolchain@23c10d771b62557e99cde09d24786a05f5cc582d # stable action commit
+        with:
+          toolchain: stable
+          components: clippy
+          cache: true
+
+      - name: Run Clippy
+        if: steps.rust.outputs.has_rust == 'true'
+        run: |
+          rustc --version
+          cargo clippy --all-targets --all-features -- -D warnings
