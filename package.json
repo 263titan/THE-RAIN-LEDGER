@@ -8,6 +8,6 @@
   },
   "scripts": {
     "check": "node scripts/check-foundation.mjs",
-    "test": "node --experimental-strip-types --test packages/story-core/test/*.test.ts"
+    "test": "node --test packages/story-core/test/*.test.ts"
   }
 }
