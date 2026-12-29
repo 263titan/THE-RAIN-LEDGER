@@ -23,7 +23,7 @@
 | Novel | Complete, edited manuscript | `stories/novel/` |
 | Television | Series bible, seasons, episode outlines and scripts | `stories/series/` |
 | Shared universe | Characters, places, timeline, rules, glossary | `canon/` |
-| Story Engine | Validation and narrative utilities | `packages/` |
+| Story Engine | Canon validation, ingestion and deterministic narrative analysis | `packages/` + `crates/` |\n| THE-RAIN-LEDGER-ai | AI storyteller, live-world event projection and supervised coding assistant | `ai/` |
 | Visual Studio | Interactive maps and 3D visual development | `apps/studio/` |
 | Production | Research, locations, pitch and production planning | `production/` |
 
@@ -38,7 +38,7 @@
 - No secrets, private data or unlicensed media in Git.
 
 ## Technology
-TypeScript/Next.js is the main workspace; Node.js LTS and pnpm manage it; Three.js provides 3D; WebGPU is progressive with WebGL2 fallback; Rust and Go are conditional tools, not mandatory services. See the architecture and technology policy.
+TypeScript/Next.js is the application workspace; Node.js LTS and pnpm manage it. Python powers THE-RAIN-LEDGER-ai (storytelling, world events and coding plans); Rust powers heavy deterministic graph analysis. Three.js provides 3D; WebGPU is progressive with WebGL2 fallback. See the architecture and technology policy.
 
 ## Current milestone
 Creator-approved direction. Active work: detailed novel scene architecture, television series bible, then full pilot screenplay and sequential novel drafting. Software must serve the writing, never postpone it.
