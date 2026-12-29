@@ -37,6 +37,16 @@ test("rejects missing required fields and unknown statuses", () => {
   assert.equal(hasValidationErrors(issues), true);
 });
 
+test("rejects malformed IDs and relationship records", () => {
+  const issues = validateCanonRecords([{
+    ...validRecord,
+    id: "bad id",
+    relationships: [{ target_id: "CHR-NYASHA" }]
+  }]);
+  assert.ok(issues.some((issue) => issue.code === "INVALID_ID_FORMAT"));
+  assert.ok(issues.some((issue) => issue.code === "INVALID_RELATIONSHIP"));
+});
+
 test("rejects non-array input without throwing", () => {
   const issues = validateCanonRecords(null);
   assert.equal(issues[0]?.code, "INPUT_NOT_ARRAY");
