@@ -50,3 +50,13 @@ Creator-approved direction. Active work: detailed novel scene architecture, tele
 - Run `pnpm install --frozen-lockfile`, `pnpm check` and `pnpm test` before proposing changes.
 - The public landing page source is isolated in `site/`; GitHub Pages deploys only that directory from `main`.
 - See [engine and packages](docs/ENGINE_AND_PACKAGES.md), [release policy](docs/RELEASE_AND_VERSIONING.md) and [deployment policy](docs/DEPLOYMENT.md).
+
+## Community and rights
+
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contributing guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Accessibility statement](ACCESSIBILITY.md)
+- [Proprietary rights notice](LICENSE)
+
+Unless a separate written agreement says otherwise, THE RAIN LEDGER materials are proprietary and all rights are reserved. Repository visibility does not grant reuse or adaptation rights.
