@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - main
-      - "story/**"
-      - "platform/**"
-      - "engine/**"
   pull_request:
   workflow_dispatch:
 
