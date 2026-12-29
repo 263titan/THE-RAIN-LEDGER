@@ -2,14 +2,15 @@
 
 ## Current implementation status
 
-The Story Engine is a deterministic, read-only TypeScript platform built around one shared, versioned narrative contract.
+The Story Engine is a deterministic, read-only multi-language platform built around one shared, versioned narrative contract.
 
 - `@rain-ledger/story-schema` is the authoritative contract package. It defines schema version `1.0`, canon records, character and location record types, events, scenes, clues, reveals, adaptation facts and source provenance.
 - JSON Schema 2020-12 is published for both individual canon records and complete narrative datasets.
 - `@rain-ledger/story-core` consumes the shared schema types. It validates normalized canon records and provides independent relationship, timeline, appearance, clue/reveal and adaptation-analysis engines.
 - `analyseStory()` is a convenience orchestrator over the independent engines. It accepts the shared versioned dataset and returns a deterministic aggregate report; it does not own the entity contracts or engine implementations.
 - Tests cover deterministic output, malformed dates, missing references, ordering warnings, adaptation differences, shared schema exports and preservation of canon status.
-- Source parsing is not yet claimed as complete. The normalized contract includes source path, format, line range and source anchor fields so adapters can preserve provenance.
+- Source ingestion is implemented for YAML canon registers, Markdown manuscript scenes and Fountain screenplay scenes, preserving source provenance and refusing to infer character appearances from prose.
+- The Rust 1.101.0 native graph engine provides weak/strong components, weighted PageRank, cycle-aware topological analysis and weighted shortest paths for heavier graph workloads.
 
 ## Architecture invariants
 
@@ -32,8 +33,8 @@ The Story Engine is a deterministic, read-only TypeScript platform built around 
 | Clue/reveal | Explicit seed/reveal references and order checks | Initial |
 | Adaptation continuity | Compare declared novel and television facts | Initial |
 | Analysis pipeline | Compose independent engines into one report | Initial |
-| Source adapters | YAML, Markdown and Fountain parsing with provenance | Planned |
-| CLI/reporting | Commands, Markdown and JSON diagnostics | Planned |
+| Source adapters | YAML, Markdown and Fountain parsing with provenance | Implemented |
+| Native Rust graph analysis | Components, PageRank, cycle analysis and weighted paths | Implemented library; transport pending |\n| CLI/reporting | Commands, Markdown and JSON diagnostics | Planned |
 | Studio integration | Read-only browser and graph visualisation | Later |
 
 ## Dependency direction
@@ -44,7 +45,7 @@ Adapters depend on the schema contract and produce normalized records. Engines c
 
 ## Package rules
 
-- TypeScript is the first implementation language.
+- TypeScript provides the primary schema, ingestion and orchestration APIs; Rust 1.101.0 provides the computational graph-analysis library.
 - Packages use explicit names, exports, versions and Node engine requirements.
 - Internal dependencies use pnpm workspace references.
 - `pnpm-lock.yaml` is committed and CI uses frozen-lockfile installs.
@@ -59,7 +60,7 @@ Adapters depend on the schema contract and produce normalized records. Engines c
 2. Implement Markdown and Fountain adapters with source-line provenance; integrate a maintained YAML parser through the locked workspace dependency process.
 3. Add strict static type-checking and runtime schema validation to CI.
 4. Validate the existing canon register without changing canon status.
-5. Add timeline, appearance, clue and adaptation reports over parsed source data.
-6. Add a CLI with stable exit codes and machine-readable output.
+5. Run timeline, appearance, clue and adaptation reports over parsed source data.
+6. Add a CLI/Node bridge with stable exit codes and machine-readable output for the native Rust engine.
 7. Add fixture-based regression tests and performance baselines.
 8. Add a read-only browser only after the CLI and data contracts are stable.
