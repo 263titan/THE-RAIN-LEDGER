@@ -31,6 +31,7 @@ jobs:
           node-version: "26.15.1"
 
       - name: Install pinned lint tools
+        # zizmor: ignore[adhoc-packages] -- ESLint is a CI-only toolchain, exact direct versions are pinned; no application dependencies or lockfiles are modified.
         run: npm install --no-save --package-lock=false --ignore-scripts eslint@10.17.0 @eslint/js@10.0.1 typescript-eslint@8.79.0
 
       - name: Lint JavaScript and TypeScript
