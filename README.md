@@ -23,7 +23,8 @@
 | Novel | Complete, edited manuscript | `stories/novel/` |
 | Television | Series bible, seasons, episode outlines and scripts | `stories/series/` |
 | Shared universe | Characters, places, timeline, rules, glossary | `canon/` |
-| Story Engine | Canon validation, ingestion and deterministic narrative analysis | `packages/` + `crates/` |\n| THE-RAIN-LEDGER-ai | AI storyteller, live-world event projection and supervised coding assistant | `ai/` |
+| Story Engine | Canon validation, ingestion and deterministic narrative analysis | `packages/` + `crates/` |
+| THE-RAIN-LEDGER-ai | AI storyteller, live-world event projection and supervised coding assistant | `ai/` |
 | Visual Studio | Interactive maps and 3D visual development | `apps/studio/` |
 | Production | Research, locations, pitch and production planning | `production/` |
 
