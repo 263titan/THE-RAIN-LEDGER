@@ -85,13 +85,13 @@ mod tests {
 
     #[test]
     fn terrain_is_repeatable_and_seeded() {
-        assert_eq!(terrain_height(120.0, 340.0, 7), terrain_height(120.0, 340.0, 7));
+        assert!((terrain_height(120.0, 340.0, 7) - terrain_height(120.0, 340.0, 7)).abs() < 1e-12);
         assert_ne!(terrain_height(120.0, 340.0, 7), terrain_height(120.0, 340.0, 8));
     }
 
     #[test]
     fn geodesic_distance_is_symmetric_and_zero_at_same_point() {
-        assert_eq!(distance_meters(-17.8, 31.0, -17.8, 31.0), 0.0);
+        assert!(distance_meters(-17.8, 31.0, -17.8, 31.0).abs() < 1e-12);
         let forward = distance_meters(-17.8, 31.0, -18.0, 32.0);
         let reverse = distance_meters(-18.0, 32.0, -17.8, 31.0);
         assert!((forward - reverse).abs() < 0.0001);

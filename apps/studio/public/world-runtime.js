@@ -314,7 +314,7 @@ function buildLandscape(scene, root, shadows, location, math) {
   groundMat.albedoColor = new Color3(0.48, 0.38, 0.25);
   groundMat.roughness = 1;
   groundMat.albedoTexture = makeTexture(scene, "stone", 441);
-  const ground = MeshBuilder.CreateGround("terrain-mesh", { width: 420, height: 420, subdivisions: 100 }, scene);
+  const ground = MeshBuilder.CreateGround("terrain-mesh", { width: 420, height: 420, subdivisions: 100, updatable: true }, scene);
   const positions = ground.getVerticesData("position");
   for (let index = 0; index < positions.length; index += 3) {
     positions[index + 1] = math.terrainHeight(positions[index], positions[index + 2], 37) * 0.38;
