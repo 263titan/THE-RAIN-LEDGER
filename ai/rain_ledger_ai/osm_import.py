@@ -2,6 +2,7 @@
 
 Source geometry remains in WGS84. Rust performs local-metre projection at runtime.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -25,11 +26,7 @@ ATTRIBUTION = "© OpenStreetMap contributors"
 def build_query(bbox: tuple[float, float, float, float]) -> str:
     south, west, north, east = bbox
     bounds = f"{south},{west},{north},{east}"
-    return (
-        "[out:json][timeout:60];"
-        f"(way[\"highway\"]({bounds});way[\"building\"]({bounds}););"
-        "out geom;"
-    )
+    return f'[out:json][timeout:60];(way["highway"]({bounds});way["building"]({bounds}););out geom;'
 
 
 def _valid_coordinate(point: dict[str, Any]) -> bool:

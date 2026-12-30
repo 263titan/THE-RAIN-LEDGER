@@ -1,4 +1,5 @@
 """Tests for the OpenStreetMap geometry conversion boundary."""
+
 from rain_ledger_ai.osm_import import convert_osm, element_to_feature
 
 BBOX = (-17.84, 31.03, -17.81, 31.07)
