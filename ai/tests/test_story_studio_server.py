@@ -8,7 +8,7 @@ import unittest
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 
-from rain_ledger_ai.server import STORE, StoryStudioHandler
+from rain_ledger_ai.server import EventStore, StoryStudioHandler
 
 
 class StoryStudioServerTests(unittest.TestCase):
@@ -34,6 +34,21 @@ class StoryStudioServerTests(unittest.TestCase):
         result = json.loads(response.read())
         connection.close()
         return response.status, result
+
+    def test_event_store_revision_cursor(self) -> None:
+        store = EventStore(limit=3)
+        first = store.publish(
+            StoryEvent(
+                event_id="cursor-one", event_type="test", title="One", description="One"
+            )
+        )
+        store.publish(
+            __import__("rain_ledger_ai.models", fromlist=["StoryEvent"]).StoryEvent(
+                event_id="cursor-two", event_type="test", title="Two", description="Two"
+            )
+        )
+        batch = store.wait_for_revision(first["revision"], timeout=0.01)
+        self.assertEqual([revision for revision, _ in batch], [2])
 
     def test_health_and_snapshot(self) -> None:
         status, health = self.request("GET", "/api/health")
