@@ -64,7 +64,9 @@ class OpenAICompatibleNarrationProvider:
         try:
             content = result["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError) as error:
-            raise RuntimeError("The narration provider returned an unsupported response.") from error
+            raise RuntimeError(
+                "The narration provider returned an unsupported response."
+            ) from error
         if not isinstance(content, str) or not content.strip():
             raise RuntimeError("The narration provider returned empty narration.")
         return content.strip()
