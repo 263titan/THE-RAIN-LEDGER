@@ -190,9 +190,12 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
                 self.wfile.write(b": keep-alive\n\n")
                 self.wfile.flush()
                 continue
-            for _, event in batch:
+            for event_revision, event in batch:
+                revision = event_revision
                 payload = json.dumps(event.to_dict(), ensure_ascii=False)
-                self.wfile.write(f"event: story-event\ndata: {payload}\n\n".encode())
+                self.wfile.write(
+                    f"id: {revision}\nevent: story-event\ndata: {payload}\n\n".encode()
+                )
             self.wfile.flush()
 
 
