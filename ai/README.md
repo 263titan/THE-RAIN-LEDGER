@@ -47,13 +47,22 @@ Run the local HTTP and Server-Sent Events bridge from the repository root:
 PYTHONPATH=ai python -m rain_ledger_ai.server
 ```
 
-The API binds to loopback at `127.0.0.1:8787` and provides health, world snapshot, live event stream, proposed-event publishing and narration endpoints. Event history is bounded and in-memory in this development server. Public event writes cannot create or promote approved canon. Production use requires a separate authenticated HTTPS service, durable storage, origin controls and rate limiting.
+The API binds to loopback at `127.0.0.1:8787` and provides health, world snapshot,
+live event stream, proposed-event publishing and narration endpoints. Event
+history is bounded and in-memory in this development server. Public event writes
+cannot create or promote approved canon. Production use requires a separate
+authenticated HTTPS service, durable storage, origin controls and rate limiting.
 
-The browser experience is in `apps/studio/public/`. It uses Three.js for the interactive scene and can run in demo mode without the API or model credentials.
+The browser experience is in `apps/studio/public/`. It uses Three.js for the
+interactive scene and can run in demo mode without the API or model credentials.
 
 ## Provider integration
 
-An OpenAI-compatible chat-completions adapter is available for the Storyteller. Configure `RAIN_LEDGER_LLM_ENDPOINT` (HTTPS), `RAIN_LEDGER_LLM_API_KEY` and `RAIN_LEDGER_LLM_MODEL` on the API server. All three are required. Secrets are never sent to the browser. If unset, narration uses the deterministic grounded fallback. The coding planner remains provider-neutral and human-supervised.
+An OpenAI-compatible chat-completions adapter is available for the Storyteller.
+Configure `RAIN_LEDGER_LLM_ENDPOINT` (HTTPS), `RAIN_LEDGER_LLM_API_KEY` and
+`RAIN_LEDGER_LLM_MODEL` on the API server. All three are required. Secrets are
+never sent to the browser. If unset, narration uses the deterministic grounded
+fallback. The coding planner remains provider-neutral and human-supervised.
 
 ## Development
 

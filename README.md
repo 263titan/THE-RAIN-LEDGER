@@ -40,7 +40,7 @@
 - No secrets, private data or unlicensed media in Git.
 
 ## Technology
-TypeScript/Next.js is the application workspace; Node.js LTS and pnpm manage it. Python powers THE-RAIN-LEDGER-ai (storytelling, world events and coding plans); Rust powers heavy deterministic graph analysis. Three.js provides 3D; WebGPU is progressive with WebGL2 fallback. See the architecture and technology policy.
+TypeScript/Next.js is the application workspace; Node.js LTS and pnpm manage it. Python powers THE-RAIN-LEDGER-ai (storytelling, world events and coding plans); Rust powers heavy deterministic graph analysis. Three.js provides 3D; WebGPU is progressive with WebGL2 fallback. Go remains a conditional tool, not a mandatory service. See the architecture and technology policy.
 
 ## Current milestone
 Creator-approved direction. Active work: detailed novel scene architecture, television series bible, then full pilot screenplay and sequential novel drafting. Software must serve the writing, never postpone it.
