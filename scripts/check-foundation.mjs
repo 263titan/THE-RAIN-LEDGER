@@ -8,7 +8,11 @@ const requiredFiles = [
   "docs/DEPLOYMENT.md",
   "packages/story-schema/schema/record.schema.json",
   "packages/story-core/src/index.ts",
-  "site/index.html"
+  "site/index.html",
+  "site/story/index.html",
+  "site/formats/index.html",
+  "site/assets/site.css",
+  "site/assets/site.js"
 ];
 
 for (const file of requiredFiles) {
@@ -25,7 +29,7 @@ if (!Array.isArray(schema.required) || !schema.required.includes("id")) {
 }
 
 const site = await readFile("site/index.html", "utf8");
-if (!site.includes("<title>THE RAIN LEDGER</title>")) {
+if (!/<title>\s*THE RAIN LEDGER\b[^<]*<\/title>/i.test(site)) {
   throw new Error("Pages site is missing its document title.");
 }
 
