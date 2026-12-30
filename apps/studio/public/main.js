@@ -1,7 +1,7 @@
 /* global window, document, performance, requestAnimationFrame, crypto, EventSource */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { locations, createEnvironment } from "./environments.js";
+import { locations, createEnvironment, atmosphereProfiles } from "./environments.js";
 
 const LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const API_BASE = (window.RAIN_LEDGER_API || (LOCAL_HOST ? "http://127.0.0.1:8787" : "")).replace(/\/$/, "");
@@ -13,7 +13,7 @@ const demoEvents = [
 let events = [...demoEvents];
 let selectedLocation = locations[0];
 let showLabels = true;
-let scene, camera, renderer, controls, worldGroup, environmentGroup, raycaster, pointer;
+let scene, camera, renderer, controls, worldGroup, environmentGroup, raycaster, pointer, keyLight, rimLight;
 const markerMeshes = new Map();
 const canvasHost = document.querySelector("#world-canvas");
 const $ = (selector) => document.querySelector(selector);
@@ -82,10 +82,10 @@ function initWorld() {
   scene.add(environmentGroup);
   scene.add(worldGroup);
   scene.add(new THREE.HemisphereLight(0xa9c6c0, 0x1b211c, 2.0));
-  const keyLight = new THREE.DirectionalLight(0xe4c69a, 2.4);
+  keyLight = new THREE.DirectionalLight(0xe4c69a, 2.4);
   keyLight.position.set(-5, 12, 8);
   scene.add(keyLight);
-  const rimLight = new THREE.PointLight(0x6e9c9a, 22, 22);
+  rimLight = new THREE.PointLight(0x6e9c9a, 22, 22);
   rimLight.position.set(5, 5, -5);
   scene.add(rimLight);
   addLocations();
@@ -126,10 +126,19 @@ function onWorldClick(event) {
   const location = locations.find((item) => item.id === hit.object.userData.locationId);
   if (location) selectLocation(location.id);
 }
+function applyEnvironmentAtmosphere(kind) {
+  const profile = atmosphereProfiles[kind];
+  if (!profile || !scene) return;
+  scene.fog = new THREE.FogExp2(profile.fogColor, profile.fog);
+  if (keyLight) { keyLight.color.setHex(profile.lightColor); keyLight.intensity = profile.lightIntensity; }
+  if (rimLight) { rimLight.color.setHex(profile.rimColor); rimLight.intensity = profile.rimIntensity; }
+  $("#world-coordinates").textContent = `${selectedLocation.environmentLabel} · ${profile.note}`;
+}
 function selectLocation(id) {
   const location = locations.find((item) => item.id === id);
   if (!location) return;
   selectedLocation = location;
+  applyEnvironmentAtmosphere(location.environment);
   $("#world-title").textContent = location.name;
   $("#selected-name").textContent = location.name;
   $("#selected-description").textContent = location.description;

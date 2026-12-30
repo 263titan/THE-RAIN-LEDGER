@@ -14,6 +14,20 @@ export const locations = [
   ["floodplain","THE FLOODPLAIN","Fictional / water route","A fictional lowland crossed by old water routes and newer boundaries; not mapped to a real settlement.","floodplain",[3.5,0.2,6.2],0x9b8060]
 ].map(([id,name,short,description,kind,position,color])=>({id,name,short,description,environment:kind,environmentLabel:name+" / SCHEMATIC VIEW — NOT TO SCALE",position,color,size:0.95}));
 
+export const atmosphereProfiles = {
+  great: { fog: 0.014, fogColor: 0xc3a77b, lightColor: 0xf1d3a0, lightIntensity: 2.8, rimColor: 0xc18c54, rimIntensity: 12, note: "Warm granite, dry-season grass and long late-afternoon shadows." },
+  falls: { fog: 0.043, fogColor: 0x789b91, lightColor: 0xc4ddd0, lightIntensity: 1.8, rimColor: 0x65aaa0, rimIntensity: 24, note: "Cool humid air, rainforest greens and drifting waterfall spray." },
+  harare: { fog: 0.022, fogColor: 0x89918c, lightColor: 0xe8d4b5, lightIntensity: 2.2, rimColor: 0x8aa9aa, rimIntensity: 17, note: "Urban haze, hard pavement bounce and a dense commercial street rhythm." },
+  masvingo: { fog: 0.017, fogColor: 0xb1a080, lightColor: 0xf0d4a4, lightIntensity: 2.5, rimColor: 0xb19a70, rimIntensity: 13, note: "Open plateau light, dusty ochre ground and lower-rise town massing." },
+  mutare: { fog: 0.034, fogColor: 0x718d7d, lightColor: 0xd2dfce, lightIntensity: 1.9, rimColor: 0x6caa8c, rimIntensity: 20, note: "Eastern Highlands greens, layered ridgelines and softer mist-filtered light." },
+  gweru: { fog: 0.018, fogColor: 0x9a927d, lightColor: 0xe7d1a8, lightIntensity: 2.35, rimColor: 0xa79a7b, rimIntensity: 14, note: "Midlands plateau openness and restrained civic-commercial streetscape." },
+  bulawayo: { fog: 0.016, fogColor: 0xb09a78, lightColor: 0xf0d1a0, lightIntensity: 2.55, rimColor: 0xb19a70, rimIntensity: 14, note: "Broad avenues, mature shade trees and a warmer, drier atmosphere." },
+  chivhu: { fog: 0.015, fogColor: 0xb09a72, lightColor: 0xf1d2a0, lightIntensity: 2.6, rimColor: 0xb28b5f, rimIntensity: 12, note: "Roadside dust, open sky and a small-town service-corridor feel." },
+  kariba: { fog: 0.025, fogColor: 0x72969a, lightColor: 0xd3e0d0, lightIntensity: 2.1, rimColor: 0x64a8ad, rimIntensity: 19, note: "Broad water reflections, rocky shore and humid lakeside light." },
+  gokwe: { fog: 0.018, fogColor: 0xa49a70, lightColor: 0xe9d2a2, lightIntensity: 2.4, rimColor: 0x9ca66c, rimIntensity: 13, note: "Cultivated earth, homestead shade and open rural-seasonal light." },
+  floodplain: { fog: 0.031, fogColor: 0x617e78, lightColor: 0xc4d2c3, lightIntensity: 1.8, rimColor: 0x61918c, rimIntensity: 18, note: "Fictional wetland atmosphere; not a mapped real-world site." }
+};
+
 const mat=(color,roughness=0.9)=>new THREE.MeshStandardMaterial({color,roughness});
 function box(g,x,y,z,w,h,d,c){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y+h/2,z);g.add(m);return m;}
 function tree(g,x,z,s=1,c=0x58784d){const t=new THREE.Mesh(new THREE.CylinderGeometry(.08*s,.13*s,1*s,7),mat(0x594735));t.position.set(x,.5*s,z);g.add(t);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.62*s,1),mat(c));crown.position.set(x,1.2*s,z);crown.scale.y=.8;g.add(crown);}
@@ -21,6 +35,11 @@ function hills(g,c=0x58664c){for(let i=0;i<7;i++){const m=new THREE.Mesh(new THR
 function city(g,kind){
   const p={harare:[0xb4a58d,0x89928f,0x71858a],masvingo:[0xb49b77,0xa68c6b,0x9b927e],mutare:[0xb9b39c,0x969d8d,0x7d9086],gweru:[0xb8aa8d,0xa39880,0x8d918b],bulawayo:[0xc0b49b,0xa99d87,0x92958f]}[kind];
   box(g,0,0,0,22,.05,2.2,0x343936);box(g,0,0,0,2.2,.05,18,0x343936);
+ box(g,0,.05,1.32,22,.1,.34,0x77766e);box(g,0,.05,-1.32,22,.1,.34,0x77766e);box(g,1.32,.05,0,.34,.1,18,0x77766e);box(g,-1.32,.05,0,.34,.1,18,0x77766e);
+ for(let i=-9;i<=9;i+=2){box(g,i,.06,0,.72,.025,.045,0xd0c7a4);box(g,0,.06,i,.045,.025,.72,0xd0c7a4);}
+ const vehicle=(x,z,angle,color)=>{const v=new THREE.Group();box(v,0,.08,0,1.05,.32,.5,color);box(v,0,.4,-.015,.58,.28,.43,0x52666a);v.position.set(x,0,z);v.rotation.y=angle;g.add(v);};
+ vehicle(-4,-.55,0,0xb8b8ad);vehicle(4,.55,Math.PI,0x8a9a9a);vehicle(.55,-5,Math.PI/2,0x6d8b77);
+ if(kind==="harare"){vehicle(-7,2,0,0x8b9c82);vehicle(7,-2,Math.PI,0xc2a36f);}
   const blocks=kind==="harare"?[[-7,-5,2.2,5,4],[-3,-5,1.8,4,3],[3,-5,2,6,5],[7,-5,2,4,3.5],[-7,4,2.3,5,4.5],[-3,4,1.7,4,3],[3,4,2,5,3.5],[7,4,2.2,4,4]]:[[-7,-5,1.8,5,2.3],[-3,-5,1.5,4,1.9],[3,-5,1.7,5,2.2],[7,-5,1.6,4,2],[-7,4,1.8,5,2.3],[-3,4,1.5,4,2],[3,4,1.8,5,2.2],[7,4,1.5,4,2]];
   blocks.forEach(([x,z,w,d,h],i)=>{box(g,x,0.06,z,w,h,d,kind==="harare"&&h>3.4?p[2]:i%2?p[0]:p[1]);if(kind==="harare"&&h>3.4)box(g,x,h*.55,z+d/2+.02,w*.78,h*.75,.04,0x526d78);else box(g,x,.1,z+d/2+.04,w*.7,.65,.05,0x68756e);});
   for(let i=0;i<8;i++){tree(g,kind==="bulawayo"||kind==="harare"?-6.5:-9.3,-7+i*2,.75);tree(g,kind==="bulawayo"||kind==="harare"?6.5:9.3,-6.5+i*2,.72);}
