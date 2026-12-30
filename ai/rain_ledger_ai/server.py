@@ -103,8 +103,8 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
             self._send_json(404, {"error": "not found"})
 
     def do_OPTIONS(self) -> None:
-        self._send_cors_headers()
         self.send_response(204)
+        self._send_cors_headers()
         self.send_header("Content-Length", "0")
         self.end_headers()
 
@@ -129,6 +129,8 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
                 if isinstance(event_data.get("character_ids"), list):
                     event_data["character_ids"] = tuple(event_data["character_ids"])
                 event = StoryEvent(**event_data)
+                if event.canon_status not in {"proposed", "non_canon"}:
+                    raise ValueError("The public event API cannot create or promote approved canon.")
                 snapshot = STORE.publish(event)
                 self._send_json(201, {"event": event.to_dict(), "revision": snapshot["revision"]})
                 return
@@ -148,6 +150,7 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
                         "narration": narration,
                         "provider": "configured-model" if provider else "grounded-fallback",
                         "canon_status": event.canon_status,
+                        "narration_status": "non_canon",
                     },
                 )
                 return
