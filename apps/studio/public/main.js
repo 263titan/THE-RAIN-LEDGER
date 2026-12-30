@@ -71,6 +71,10 @@ function initWorld() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(canvasHost.clientWidth, canvasHost.clientHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   canvasHost.appendChild(renderer.domElement);
   controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 0, 0);
@@ -85,6 +89,13 @@ function initWorld() {
   scene.add(new THREE.HemisphereLight(0xa9c6c0, 0x1b211c, 2.0));
   keyLight = new THREE.DirectionalLight(0xe4c69a, 2.4);
   keyLight.position.set(-5, 12, 8);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.left = -16;
+  keyLight.shadow.camera.right = 16;
+  keyLight.shadow.camera.top = 16;
+  keyLight.shadow.camera.bottom = -16;
+  keyLight.shadow.bias = -0.00035;
   scene.add(keyLight);
   rimLight = new THREE.PointLight(0x6e9c9a, 22, 22);
   rimLight.position.set(5, 5, -5);
