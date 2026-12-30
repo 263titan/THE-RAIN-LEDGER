@@ -59,9 +59,9 @@ jobs:
 
       - name: Install and bundle the Babylon.js world runtime
         shell: bash
-        run: |
+        run: | # zizmor: ignore[adhoc-packages] -- exact dependency versions are pinned in package.json; CI only bundles the private app and publishes no package
           set -euo pipefail
-          npm install --prefix apps/studio --package-lock=false --no-audit --no-fund # zizmor: ignore[adhoc-packages] -- pinned exact versions in package.json; ephemeral CI install is bundled and never published as a dependency artifact
+          npm install --prefix apps/studio --package-lock=false --no-audit --no-fund
           npm run --prefix apps/studio build
 
       - name: Validate public site and local links
