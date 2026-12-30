@@ -240,7 +240,9 @@ renderLocations();
 renderEvents();
 connectLiveWorld();
 initWorld().catch((error) => {
-  console.error("World renderer initialization failed", error);
-  $("#connection-label").textContent = "WORLD ENGINE / INITIALIZATION ERROR";
-  toast("The 3D renderer could not start on this device.");
+  const detail = error instanceof Error ? error.message : String(error);
+  console.error("World renderer initialization failed:", error);
+  $("#connection-label").textContent = "WORLD ENGINE / STARTUP FAILED";
+  $("#world-canvas").setAttribute("aria-label", "3D renderer unavailable. " + detail);
+  toast("3D renderer failed: " + detail.slice(0, 150));
 });
