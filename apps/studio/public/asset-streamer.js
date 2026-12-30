@@ -1,3 +1,4 @@
+/* global window */
 import { SceneLoader } from "@babylonjs/core/Loading/sceneLoader.js";
 import "@babylonjs/loaders/glTF/index.js";
 const SAFE_ASSET_ID = /^[a-z0-9][a-z0-9-]{1,79}$/;
