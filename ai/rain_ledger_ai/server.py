@@ -182,9 +182,7 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
         self._send_cors_headers()
         self.end_headers()
         revision = STORE.snapshot()["revision"]
-        self.wfile.write(
-            f"event: ready\ndata: {json.dumps({'revision': revision})}\n\n".encode()
-        )
+        self.wfile.write(f"event: ready\ndata: {json.dumps({'revision': revision})}\n\n".encode())
         self.wfile.flush()
         while True:
             batch = STORE.wait_for_revision(revision)
