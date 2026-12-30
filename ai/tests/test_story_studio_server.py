@@ -43,7 +43,7 @@ class StoryStudioServerTests(unittest.TestCase):
             )
         )
         store.publish(
-            __import__("rain_ledger_ai.models", fromlist=["StoryEvent"]).StoryEvent(
+            StoryEvent(
                 event_id="cursor-two", event_type="test", title="Two", description="Two"
             )
         )
@@ -74,6 +74,21 @@ class StoryStudioServerTests(unittest.TestCase):
         status, result = self.request("POST", "/api/events", event)
         self.assertEqual(status, 400)
         self.assertIn("duplicate", result["error"])
+
+    def test_public_event_api_cannot_promote_canon(self) -> None:
+        status, result = self.request(
+            "POST",
+            "/api/events",
+            {
+                "event_id": "blocked-canon-event",
+                "event_type": "test",
+                "title": "Attempted canon promotion",
+                "description": "This must not be accepted as canon.",
+                "canon_status": "approved",
+            },
+        )
+        self.assertEqual(status, 400)
+        self.assertIn("cannot create or promote", result["error"])
 
     def test_narration_fallback_is_grounded(self) -> None:
         status, result = self.request(
