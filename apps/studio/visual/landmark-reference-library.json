@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "project": "THE RAIN LEDGER",
   "title": "Zimbabwe landmark, streetscape and signage reference library",
   "status": "research_index_only",
@@ -10,6 +10,27 @@
     "needs_conservation_review",
     "fictional_or_unspecified"
   ],
+  "urban_reference_protocol": {
+    "required_views": [
+      "street-level eye-height view in both directions",
+      "intersection and road geometry",
+      "building frontage and skyline context",
+      "public transport and pedestrian activity",
+      "street furniture, signals and road markings"
+    ],
+    "required_evidence": [
+      "named public viewpoint or road segment",
+      "source URL or asset identifier",
+      "capture date or explicitly unknown",
+      "photographer or source",
+      "licence and evidence of permitted production use",
+      "local reviewer and review date"
+    ],
+    "signage_rule": "Record only signage visible in an identified reference. Do not invent business names, official emblems, route numbers, municipal marks or transport liveries.",
+    "transport_rule": "Identify vehicle type and operator only when supported by the reference; otherwise use unbranded generic vehicles.",
+    "geometry_rule": "Do not infer precise road widths, building dimensions or street alignments from oblique photos. Label approximate blockouts as schematic.",
+    "privacy_rule": "Use public-facing streets and landmarks. Do not publish private homes, workshops or sensitive addresses."
+  },
   "entries": [
     {
       "id": "great-zimbabwe-great-enclosure",
@@ -60,38 +81,67 @@
     {
       "id": "harare-cbd-streetscape",
       "environment": "harare-cbd",
-      "subject": "CBD street grid, verified building silhouettes, public transport and road furniture",
+      "subject": "Harare CBD street grid, recognisable public buildings, intersections, public transport and road furniture",
       "verification_status": "needs_local_photo_verification",
       "sources": [],
-      "viewpoint": "street-level viewpoints and road names not yet established",
+      "viewpoint": "named street segments and public viewpoints not yet established",
       "capture_date": "unknown",
       "licence": "no visual assets licensed",
       "production_use": false,
-      "notes": "Do not attach Nyasha's workshop to a real street or building; story address remains unspecified."
+      "notes": "Build a recognisable skyline and street-level scene only after identifying public viewpoints and verifying current buildings, road geometry and transport. Do not attach Nyasha's workshop to a real street or building; story address remains unspecified."
     },
     {
-      "id": "mutare-eastern-highlands",
+      "id": "mutare-cbd-eastern-highlands",
       "environment": "mutare-cbd",
-      "subject": "Eastern Highlands skyline and CBD relationship",
-      "verification_status": "research_anchor",
-      "sources": [],
-      "viewpoint": "needs named local viewpoints and current photo verification",
-      "capture_date": "unknown",
-      "licence": "no visual assets licensed",
-      "production_use": false,
-      "notes": "Do not substitute generic mountain cones for verified ridgeline silhouettes in final asset work."
-    },
-    {
-      "id": "masvingo-gweru-bulawayo-urban",
-      "environment": "multiple-cities",
-      "subject": "Distinct civic, commercial, residential and transport streetscapes",
+      "subject": "Mutare CBD and its verified relationship to the Eastern Highlands ridgeline",
       "verification_status": "needs_local_photo_verification",
       "sources": [],
-      "viewpoint": "street-level and landmark references required for each city",
+      "viewpoint": "named CBD viewpoints and ridge sightlines not yet established",
       "capture_date": "unknown",
       "licence": "no visual assets licensed",
       "production_use": false,
-      "notes": "Avoid invented signage, business names, road markings or transport liveries."
+      "notes": "Verify the visible mountain profile from actual public viewpoints. Do not substitute generic mountain cones for a documented ridgeline."
+    },
+    {
+      "id": "masvingo-cbd-streetscape",
+      "environment": "masvingo-cbd",
+      "subject": "Masvingo civic and commercial centre, street layout, building frontage and transport",
+      "verification_status": "needs_local_photo_verification",
+      "sources": [
+        {
+          "name": "Masvingo City Council",
+          "url": "https://masvingocity.org.zw/about-us/"
+        }
+      ],
+      "viewpoint": "specific street segments and landmarks still require current photo verification",
+      "capture_date": "unknown",
+      "licence": "council page for research only; no image reuse rights recorded",
+      "production_use": false,
+      "notes": "Keep the CBD distinct from Great Zimbabwe, which is outside the city. Do not invent named buildings or signage."
+    },
+    {
+      "id": "gweru-cbd-streetscape",
+      "environment": "gweru",
+      "subject": "Gweru civic and commercial streets, intersections, public transport and Midlands urban character",
+      "verification_status": "needs_local_photo_verification",
+      "sources": [],
+      "viewpoint": "named street segments and public viewpoints not yet established",
+      "capture_date": "unknown",
+      "licence": "no visual assets licensed",
+      "production_use": false,
+      "notes": "Research a city-specific street composition and building mix; avoid reusing Harare or Bulawayo geometry."
+    },
+    {
+      "id": "bulawayo-cbd-streetscape",
+      "environment": "bulawayo",
+      "subject": "Bulawayo CBD avenues, civic and commercial buildings, street trees and transport",
+      "verification_status": "needs_local_photo_verification",
+      "sources": [],
+      "viewpoint": "named avenue segments and public viewpoints not yet established",
+      "capture_date": "unknown",
+      "licence": "no visual assets licensed",
+      "production_use": false,
+      "notes": "Verify avenue widths, building facades, street trees and transport from identifiable public viewpoints; do not assume a generic broad-road layout is accurate."
     },
     {
       "id": "story-unspecified-locations",
