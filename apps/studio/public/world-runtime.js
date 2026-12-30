@@ -246,6 +246,7 @@ function buildCity(scene, root, shadows, location, wet) {
   const seed = location.id.split("").reduce((sum, char) => sum + char.charCodeAt(0), 0);
   const random = randomFor(seed);
   const mats = createMaterials(scene, wet);
+  box(scene, root, shadows, "district-ground-collision-surface", [260, 0.32, 260], [0, -0.34, 0], mats.stone, true);
   box(scene, root, shadows, "asphalt-carriageway", [profile.road, 0.18, 190], [0, -0.1, 8], mats.asphalt, true);
   for (const side of [-1, 1]) {
     box(scene, root, shadows, "granite-kerb", [0.42, 0.32, 190], [side * (profile.road / 2 + 0.2), 0.04, 8], mats.stone);
@@ -401,6 +402,7 @@ export async function createWorldRenderer(canvas, callbacks = {}) {
   camera.applyGravity = true;
   camera.checkCollisions = true;
   camera.ellipsoid = new Vector3(0.42, 0.9, 0.42);
+  camera.ellipsoidOffset = new Vector3(0, -0.85, 0);
   camera.minZ = 0.12;
   camera.fov = 0.92;
   scene.activeCamera = camera;
@@ -431,9 +433,8 @@ export async function createWorldRenderer(canvas, callbacks = {}) {
     }
   }
   function clearWorld() {
-    root.getChildMeshes().forEach((mesh) => mesh.dispose(false, false));
-    root.getChildTransformNodes().forEach((node) => node.dispose(false, false));
     scene.lights.filter((light) => light.parent === root).forEach((light) => light.dispose());
+    root.getChildren().forEach((node) => node.dispose(false, false));
     if (district) {
       const materials = Object.values(district.materials).flat();
       [...new Set(materials)].forEach((mat) => mat.dispose(true, true));
@@ -463,7 +464,13 @@ export async function createWorldRenderer(canvas, callbacks = {}) {
     selectLocation: build,
     setSeason(value) { season = value; if (selected && PROFILES[selected.id]) build(selected); updateLighting(); },
     setTimeOfDay(value) { time = TIMES[value] ? value : "day"; updateLighting(); },
-    setLabels(value) { void value; },
+    setLabels(value) {
+      const visible = Boolean(value);
+      [".world-label", ".world-coordinates"].forEach((selector) => {
+        const element = document.querySelector(selector);
+        if (element) element.style.opacity = visible ? "1" : "0";
+      });
+    },
     zoom(factor) { camera.fov = clamp(camera.fov * factor, 0.38, 1.3); },
     reset() { camera.position.set(0, 1.75, -48); camera.setTarget(new Vector3(0, 1.7, 0)); camera.fov = 0.92; },
     dispose() { window.removeEventListener("resize", resize); scene.dispose(); engine.dispose(); },

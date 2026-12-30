@@ -208,8 +208,8 @@ function createProposal(title, description) {
 $("#reset-camera").addEventListener("click", () => {
   worldRenderer?.reset();
 });
-$("#zoom-in").addEventListener("click", () => { camera.position.multiplyScalar(0.86); });
-$("#zoom-out").addEventListener("click", () => { camera.position.multiplyScalar(1.16); });
+$("#zoom-in").addEventListener("click", () => { worldRenderer?.zoom(0.86); });
+$("#zoom-out").addEventListener("click", () => { worldRenderer?.zoom(1.16); });
 $("#season-toggle").addEventListener("click", (event) => {
   seasonMode = seasonMode === "dry" ? "wet" : "dry";
   event.currentTarget.textContent = `SEASON: ${seasonMode.toUpperCase()}`;
