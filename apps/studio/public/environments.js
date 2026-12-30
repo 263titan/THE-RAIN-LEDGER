@@ -48,7 +48,32 @@ function city(g,kind){
 function buildGreat(g){
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(23,18),mat(0x9b875f));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;g.add(ground);
   const hill=new THREE.Mesh(new THREE.IcosahedronGeometry(4.2,2),mat(0x706b5d));hill.position.set(-6,1.5,-2);hill.scale.set(1.15,.72,.9);g.add(hill);
-  for(let i=0;i<36;i++){const a=i/36*Math.PI*2,b=(i+1)/36*Math.PI*2,x=Math.cos(a)*5.2,z=Math.sin(a)*3.5,nx=Math.cos(b)*5.2,nz=Math.sin(b)*3.5;const m=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(nx-x,nz-z)+.06,.82,.48),mat(0x8e8775));m.position.set((x+nx)/2,.42,(z+nz)/2);m.rotation.y=-Math.atan2(nz-z,nx-x);g.add(m);}
+  // Staggered dry-stone courses give the Great Enclosure a block-built silhouette.
+  const wallSegments=52;
+  for(let course=0;course<3;course++){
+    for(let i=0;i<wallSegments;i++){
+      if(course===1 && (i===0 || i===1 || i===wallSegments-1))continue;
+      const a=(i+(course%2)*0.5)/wallSegments*Math.PI*2;
+      const b=(i+1+(course%2)*0.5)/wallSegments*Math.PI*2;
+      const x=Math.cos(a)*5.2,z=Math.sin(a)*3.5;
+      const nx=Math.cos(b)*5.2,nz=Math.sin(b)*3.5;
+      const length=Math.hypot(nx-x,nz-z)+0.035;
+      const stone=new THREE.Mesh(new THREE.BoxGeometry(length,0.27,0.52),mat(course===2?0x918a78:0x898272));
+      stone.position.set((x+nx)/2,0.15+course*0.275,(z+nz)/2);
+      stone.rotation.y=-Math.atan2(nz-z,nx-x);
+      g.add(stone);
+    }
+  }
+  // Low inner passage wall; keep the masonry dry-stacked with no mortar.
+  for(let i=0;i<36;i++){
+    const a=i/36*Math.PI*2,b=(i+1)/36*Math.PI*2;
+    const x=Math.cos(a)*3.75,z=Math.sin(a)*2.35;
+    const nx=Math.cos(b)*3.75,nz=Math.sin(b)*2.35;
+    const stone=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(nx-x,nz-z)+0.04,0.38,0.42),mat(0x756f62));
+    stone.position.set((x+nx)/2,0.2,(z+nz)/2);
+    stone.rotation.y=-Math.atan2(nz-z,nx-x);
+    g.add(stone);
+  }
   const tower=new THREE.Mesh(new THREE.CylinderGeometry(.42,.78,2.25,12),mat(0x8d826d));tower.position.set(0,1.12,.2);g.add(tower);
   for(let i=0;i<8;i++){const rock=new THREE.Mesh(new THREE.IcosahedronGeometry(.7+(i%3)*.15,1),mat(0x777365));rock.position.set(-9+(i%4)*1.7,.5+(i%2)*.3,-5+Math.floor(i/4)*2);g.add(rock);}
   for(let i=0;i<10;i++)tree(g,-10+(i%5)*5,5+Math.floor(i/5)*2,.65,0x657d48);

@@ -140,11 +140,9 @@ function selectLocation(id) {
   const location = locations.find((item) => item.id === id);
   if (!location) return;
   selectedLocation = location;
-  applyEnvironmentAtmosphere(location.environment);
   $("#world-title").textContent = location.name;
   $("#selected-name").textContent = location.name;
   $("#selected-description").textContent = location.description;
-  $("#world-coordinates").textContent = location.environmentLabel;
   applyEnvironmentAtmosphere(location.environment);
   if (environmentGroup) {
     scene.remove(environmentGroup);
@@ -156,7 +154,6 @@ function selectLocation(id) {
   const marker = markerMeshes.get(id);
   if (marker) {
     controls.target.set(...location.position);
-    $("#world-coordinates").textContent = location.environmentLabel;
   }
 }
 function renderLocations() {
