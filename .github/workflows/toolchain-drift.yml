@@ -1,0 +1,58 @@
+name: CI Toolchain Release Drift
+
+on:
+  schedule:
+    - cron: "13 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolchain-drift
+  cancel-in-progress: true
+
+jobs:
+  verify-latest-releases:
+    name: Verify pinned GitHub Actions releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare pinned versions with upstream latest releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          while read -r repository expected; do
+            [[ -z "$repository" ]] && continue
+            actual="$(gh api "repos/$repository/releases/latest" --jq '.tag_name')"
+            printf '%-42s pinned=%-12s latest=%s\n' "$repository" "$expected" "$actual"
+            if [[ "$actual" != "$expected" ]]; then
+              echo "::error title=Outdated CI action::$repository is pinned to $expected; upstream latest is $actual. Review and update the immutable commit SHA."
+              exit_code=1
+            fi
+          done <<'VERSIONS'
+          actions/checkout v7.0.1
+          actions/setup-node v7.2.0
+          actions/setup-python v7.1.0
+          actions/setup-go v7.1.0
+          pnpm/action-setup v6.1.1
+          actions-rust-lang/setup-rust-toolchain v2.0.2
+          super-linter/super-linter v9.0.0
+          actions/configure-pages v6.0.0
+          actions/upload-pages-artifact v5.0.1
+          actions/deploy-pages v5.0.1
+          actions/dependency-review-action v5.0.1
+          aquasecurity/trivy-action v0.36.0
+          anchore/sbom-action v0.24.4
+          VERSIONS
+          if [[ "${exit_code:-0}" != "0" ]]; then
+            exit "$exit_code"
+          fi
+          echo "All tracked GitHub Actions match their latest upstream release tags."
