@@ -36,4 +36,6 @@ local-metre conversion.
 
 ## Building asset replacement
 
-Footprints provide plot/building placement only. They do not provide facades, floor counts, interiors, materials or photogrammetry. The existing GLB asset streamer remains gated on explicit production approval and licence evidence. Do not substitute a generated box for a missing building model and label it as an accurate building. The next asset pass must match each selected GLB to a footprint/building identifier and include source, author, licence, evidence URL, location verification, LODs and PBR texture metadata.
+Footprints provide plot/building placement only. They do not provide facades, floor counts, interiors, materials or photogrammetry. The existing GLB asset streamer remains gated on explicit production approval and licence evidence.
+
+Do not substitute a generated box for a missing building model and label it as an accurate building. The next asset pass must match each selected GLB to a footprint/building identifier and include source, author, licence, evidence URL, location verification, LODs and PBR texture metadata.
