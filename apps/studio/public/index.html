@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d12">
+    <meta name="description" content="Enter the living world of The Rain Ledger. Explore places, follow events and hear the story unfold.">
+    <title>THE RAIN LEDGER — World Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="The Rain Ledger World Studio home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span><strong>THE RAIN LEDGER</strong><small>WORLD STUDIO / 01</small></span>
+        </a>
+        <div class="topbar-center"><span class="live-dot"></span><span id="connection-label">LOCAL WORLD / DEMO MODE</span></div>
+        <div class="topbar-actions">
+          <button class="quiet-button" id="reset-camera" type="button">RESET VIEW</button>
+          <a class="exit-link" href="../" aria-label="Project home">PROJECT ↗</a>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="left-panel panel">
+          <div class="eyebrow">WORLD DIRECTORY</div>
+          <h1>Explore the<br><em>living record.</em></h1>
+          <p class="intro">Every place holds a trace. Every event leaves a mark.</p>
+          <div class="section-heading"><span>LOCATIONS</span><span id="location-count">03</span></div>
+          <div class="location-list" id="location-list" aria-label="Story locations"></div>
+          <div class="panel-divider"></div>
+          <div class="section-heading"><span>WORLD STATE</span><span class="state-pill">READ ONLY</span></div>
+          <div class="stat-grid">
+            <div><strong id="stat-characters">04</strong><span>CHARACTERS</span></div>
+            <div><strong id="stat-events">03</strong><span>RECORDED EVENTS</span></div>
+            <div><strong id="stat-revision">03</strong><span>REVISION</span></div>
+          </div>
+          <div class="canon-note"><span class="lock-icon">⌑</span><span><strong>Canon is protected</strong><small>Exploration never changes approved story facts.</small></span></div>
+        </aside>
+
+        <section class="world-panel" aria-label="Interactive three-dimensional story world">
+          <div class="world-label"><span class="eyebrow">ZIMBABWE / STORY WORLD</span><strong id="world-title">THE FLOODPLAIN</strong></div>
+          <div id="world-canvas" role="img" aria-label="Interactive 3D model of a fictional Zimbabwean landscape. Drag to orbit and scroll to zoom."></div>
+          <div class="world-controls"><span>DRAG TO ORBIT</span><span>SCROLL TO ZOOM</span><span>SELECT A PLACE TO TRACE ITS HISTORY</span></div>
+          <div class="world-coordinates" id="world-coordinates">17°49' S · 31°03' E / FICTIONALIZED</div>
+          <div class="world-tools">
+            <button id="zoom-in" type="button" aria-label="Zoom in">＋</button>
+            <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button id="toggle-labels" type="button" aria-pressed="true">LABELS ON</button>
+          </div>
+          <div class="selection-card" id="selection-card">
+            <span class="eyebrow">SELECTED LOCATION</span>
+            <strong id="selected-name">THE FLOODPLAIN</strong>
+            <p id="selected-description">A lowland crossed by old water routes and newer boundaries.</p>
+          </div>
+        </section>
+
+        <aside class="right-panel panel">
+          <div class="eyebrow">THE STORYTELLER</div>
+          <h2>Listen to<br><em>the world.</em></h2>
+          <p class="intro">Ask about a place or follow the events that shaped it.</p>
+          <div class="narration-card">
+            <div class="narration-top"><span class="sound-mark">≋</span><span class="state-pill" id="narrator-mode">GROUNDED MODE</span></div>
+            <p id="narration-output">“The rain does not erase a footprint. It decides which ones will remain.”</p>
+            <span class="narration-source" id="narration-source">WORLD STUDIO / OPENING THOUGHT</span>
+          </div>
+          <label class="field-label" for="story-question">ASK THE STORYTELLER</label>
+          <textarea id="story-question" rows="3" maxlength="500" placeholder="What happened here?"></textarea>
+          <button class="primary-button" id="ask-storyteller" type="button">ASK THE STORYTELLER <span>↗</span></button>
+          <div class="panel-divider"></div>
+          <div class="section-heading"><span>RECENT EVENTS</span><span id="event-count">03</span></div>
+          <div class="event-list" id="event-list"></div>
+          <div class="panel-divider"></div>
+          <div class="section-heading"><span>EXPERIMENT</span><span class="state-pill proposed">PROPOSED</span></div>
+          <p class="small-copy">Explore a possibility without rewriting the official record.</p>
+          <button class="outline-button" id="propose-event" type="button">CREATE ALTERNATE EVENT <span>＋</span></button>
+        </aside>
+      </main>
+      <footer class="footer"><span>© THE RAIN LEDGER · PROPRIETARY STORY WORLD</span><span>EXPERIMENTAL EXPERIENCE / NOT OFFICIAL CANON</span></footer>
+    </div>
+    <dialog id="proposal-dialog">
+      <form method="dialog" id="proposal-form">
+        <div class="eyebrow">ALTERNATE POSSIBILITY</div>
+        <h2>What if the record<br><em>had turned?</em></h2>
+        <label class="field-label" for="proposal-title">EVENT TITLE</label>
+        <input id="proposal-title" maxlength="100" required placeholder="A different kind of rain">
+        <label class="field-label" for="proposal-description">WHAT HAPPENS?</label>
+        <textarea id="proposal-description" rows="4" maxlength="1000" required placeholder="Describe a possibility. It will remain proposed, never canon."></textarea>
+        <div class="dialog-actions">
+          <button class="quiet-button" value="cancel">CANCEL</button>
+          <button class="primary-button" id="save-proposal" value="default">SAVE POSSIBILITY</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
