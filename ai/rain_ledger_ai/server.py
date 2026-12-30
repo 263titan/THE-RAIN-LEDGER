@@ -29,10 +29,7 @@ class EventStore:
             if event.event_id in self._ids:
                 raise ValueError(f"duplicate event_id: {event.event_id}")
             if len(self._events) == self._events.maxlen:
-                removed_revision, _ = self._events[0]
                 self._ids.discard(self._events[0][1].event_id)
-            else:
-                removed_revision = 0
             self._revision += 1
             self._events.append((self._revision, event))
             self._ids.add(event.event_id)
@@ -76,6 +73,7 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self._send_cors_headers()
         self.end_headers()
         self.wfile.write(body)
 
@@ -103,6 +101,25 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
             self._stream_events()
         else:
             self._send_json(404, {"error": "not found"})
+
+    def do_OPTIONS(self) -> None:
+        self._send_cors_headers()
+        self.send_response(204)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _send_cors_headers(self) -> None:
+        origin = self.headers.get("Origin", "")
+        allowed = {
+            "http://localhost:4173",
+            "http://127.0.0.1:4173",
+            *filter(None, os.environ.get("RAIN_LEDGER_ALLOWED_ORIGINS", "").split(",")),
+        }
+        if origin in allowed:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
 
     def do_POST(self) -> None:
         try:
@@ -145,6 +162,7 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/event-stream; charset=utf-8")
         self.send_header("Cache-Control", "no-cache, no-transform")
         self.send_header("Connection", "keep-alive")
+        self._send_cors_headers()
         self.end_headers()
         revision = STORE.snapshot()["revision"]
         self.wfile.write(
@@ -166,7 +184,7 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
 def main() -> None:
     host = os.environ.get("RAIN_LEDGER_API_HOST", "127.0.0.1")
     port = int(os.environ.get("RAIN_LEDGER_API_PORT", "8787"))
-    if host not in {"127.0.0.1", "localhost", "::1"}:
+    if host not in {"127.0.0.1", "localhost"}:
         raise RuntimeError(
             "The development API binds to loopback only. Use an authenticated production gateway."
         )
