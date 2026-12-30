@@ -6,6 +6,7 @@ import {
 } from "@babylonjs/core";
 import { WebGPUEngine } from "@babylonjs/core/Engines/webgpuEngine.js";
 import { loadWorldMath } from "./world-math.js";
+import { createAssetStreamer } from "./asset-streamer.js";
 
 const PROFILES = {
   "harare-cbd": { road: 18, floors: [5, 15], towers: 0.72, trees: 4, style: "capital" },
@@ -372,6 +373,7 @@ export async function createWorldRenderer(canvas, callbacks = {}) {
   }
   if (!engine) engine = new Engine(canvas, true, { antialias: true, stencil: true, preserveDrawingBuffer: false });
   const scene = new Scene(engine);
+  const assetStreamer = createAssetStreamer(scene);
   scene.collisionsEnabled = true;
   scene.gravity = new Vector3(0, -0.22, 0);
   scene.clearColor = new Color3(0.06, 0.09, 0.11).toColor4(1);
@@ -474,6 +476,8 @@ export async function createWorldRenderer(canvas, callbacks = {}) {
     },
     zoom(factor) { camera.fov = clamp(camera.fov * factor, 0.38, 1.3); },
     reset() { camera.position.set(0, 1.75, -48); camera.setTarget(new Vector3(0, 1.7, 0)); camera.fov = 0.92; },
-    dispose() { window.removeEventListener("resize", resize); scene.dispose(); engine.dispose(); },
+    loadApprovedAsset: assetStreamer.load,
+    unloadAsset: assetStreamer.unload,
+    dispose() { assetStreamer.dispose(); window.removeEventListener("resize", resize); scene.dispose(); engine.dispose(); },
   };
 }
