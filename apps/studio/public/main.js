@@ -1,14 +1,10 @@
 /* global window, document, performance, requestAnimationFrame, crypto, EventSource */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { locations, createEnvironment } from "./environments.js";
 
 const LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const API_BASE = (window.RAIN_LEDGER_API || (LOCAL_HOST ? "http://127.0.0.1:8787" : "")).replace(/\/$/, "");
-const locations = [
-  { id: "floodplain", name: "THE FLOODPLAIN", short: "Lowland / water route", description: "A lowland crossed by old water routes and newer boundaries.", position: [-4, 0.3, 1], color: 0x9b8060, size: 1.05 },
-  { id: "archive", name: "THE ARCHIVE", short: "Records / memory", description: "A guarded record room where the past is catalogued, not settled.", position: [0.2, 0.45, -1.5], color: 0x9d9a7a, size: 0.82 },
-  { id: "ridge", name: "THE RIDGE", short: "High ground / signal", description: "A high point overlooking the valley and the routes below.", position: [3.8, 1.3, -0.5], color: 0x7e9a8d, size: 0.95 },
-];
 const demoEvents = [
   { event_id: "demo-001", title: "The signal returns", description: "A signal appears in the rain ledger once more.", event_type: "signal", occurred_at: "2038-03-12T08:00:00Z", location_id: "ridge", canon_status: "non_canon", character_ids: [], scene_id: null },
   { event_id: "demo-002", title: "A page out of place", description: "A page is found where the record says none should remain.", event_type: "discovery", occurred_at: "2038-03-13T10:30:00Z", location_id: "archive", canon_status: "non_canon", character_ids: [], scene_id: "S01E01" },
@@ -17,7 +13,7 @@ const demoEvents = [
 let events = [...demoEvents];
 let selectedLocation = locations[0];
 let showLabels = true;
-let scene, camera, renderer, controls, worldGroup, raycaster, pointer;
+let scene, camera, renderer, controls, worldGroup, environmentGroup, raycaster, pointer;
 const markerMeshes = new Map();
 const canvasHost = document.querySelector("#world-canvas");
 const $ = (selector) => document.querySelector(selector);
@@ -116,6 +112,8 @@ function initWorld() {
   controls.minDistance = 5;
   controls.maxDistance = 28;
   worldGroup = new THREE.Group();
+  environmentGroup = createEnvironment(selectedLocation.environment);
+  scene.add(environmentGroup);
   scene.add(worldGroup);
   scene.add(new THREE.HemisphereLight(0xa9c6c0, 0x1b211c, 2.0));
   const keyLight = new THREE.DirectionalLight(0xe4c69a, 2.4);
@@ -124,7 +122,6 @@ function initWorld() {
   const rimLight = new THREE.PointLight(0x6e9c9a, 22, 22);
   rimLight.position.set(5, 5, -5);
   scene.add(rimLight);
-  addTerrain();
   addLocations();
   raycaster = new THREE.Raycaster();
   pointer = new THREE.Vector2();
@@ -170,11 +167,18 @@ function selectLocation(id) {
   $("#world-title").textContent = location.name;
   $("#selected-name").textContent = location.name;
   $("#selected-description").textContent = location.description;
+  $("#world-coordinates").textContent = location.environmentLabel;
+  if (environmentGroup) {
+    scene.remove(environmentGroup);
+    environmentGroup.traverse((node) => { if (node.geometry) node.geometry.dispose(); if (node.material) { if (Array.isArray(node.material)) node.material.forEach((item) => item.dispose()); else node.material.dispose(); } });
+    environmentGroup = createEnvironment(location.environment);
+    scene.add(environmentGroup);
+  }
   document.querySelectorAll(".location-item").forEach((item) => item.classList.toggle("active", item.dataset.id === id));
   const marker = markerMeshes.get(id);
   if (marker) {
     controls.target.set(...location.position);
-    $("#world-coordinates").textContent = "STORY COORDINATES / FICTIONALIZED";
+    $("#world-coordinates").textContent = location.environmentLabel;
   }
 }
 function renderLocations() {
