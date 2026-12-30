@@ -77,10 +77,10 @@ jobs:
                   relative = unquote(parsed.path)
                   if not relative:
                       continue
-                  if relative == "studio" or relative.startswith("studio/"):
-                      target = studio_root / relative.removeprefix("studio").lstrip("/")
-                  else:
-                      target = (html_file.parent / relative).resolve()
+                  target = (html_file.parent / relative).resolve()
+                  studio_mount = root / "studio"
+                  if target == studio_mount or studio_mount in target.parents:
+                      target = studio_root / target.relative_to(studio_mount)
                   if target.is_dir():
                       target = target / "index.html"
                   allowed = (root, studio_root)
