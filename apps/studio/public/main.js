@@ -10,7 +10,7 @@ const locations = [
   { id: "ridge", name: "THE RIDGE", short: "High ground / signal", description: "A high point overlooking the valley and the routes below.", position: [3.8, 1.3, -0.5], color: 0x7e9a8d, size: 0.95 },
 ];
 const demoEvents = [
-  { event_id: "demo-001", title: "The signal returns", description: "A signal appears in the rain ledger once more.", event_type: "signal", occurred_at: "2038-03-12T08:00:00Z", location_id: "ridge", canon_status: "approved", character_ids: [], scene_id: null },
+  { event_id: "demo-001", title: "The signal returns", description: "A signal appears in the rain ledger once more.", event_type: "signal", occurred_at: "2038-03-12T08:00:00Z", location_id: "ridge", canon_status: "non_canon", character_ids: [], scene_id: null },
   { event_id: "demo-002", title: "A page out of place", description: "A page is found where the record says none should remain.", event_type: "discovery", occurred_at: "2038-03-13T10:30:00Z", location_id: "archive", canon_status: "non_canon", character_ids: [], scene_id: "S01E01" },
   { event_id: "demo-003", title: "Water changes course", description: "The floodplain reveals a route that the maps no longer show.", event_type: "world", occurred_at: "2038-03-14T06:15:00Z", location_id: "floodplain", canon_status: "non_canon", character_ids: [], scene_id: "S01E02" },
 ];
