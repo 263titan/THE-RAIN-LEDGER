@@ -50,6 +50,10 @@ class StoryStudioServerTests(unittest.TestCase):
         batch = store.wait_for_revision(first["revision"], timeout=0.01)
         self.assertEqual([revision for revision, _ in batch], [2])
 
+    def test_event_store_requires_positive_history_limit(self) -> None:
+        with self.assertRaises(ValueError):
+            EventStore(limit=0)
+
     def test_health_and_snapshot(self) -> None:
         status, health = self.request("GET", "/api/health")
         self.assertEqual(status, 200)
@@ -89,6 +93,22 @@ class StoryStudioServerTests(unittest.TestCase):
         )
         self.assertEqual(status, 400)
         self.assertIn("cannot create or promote", result["error"])
+
+    def test_invalid_event_fields_are_rejected(self) -> None:
+        status, result = self.request(
+            "POST",
+            "/api/events",
+            {
+                "event_id": "invalid-character-event",
+                "event_type": "test",
+                "title": "Invalid character data",
+                "description": "Character IDs must be a list of strings.",
+                "character_ids": [7],
+                "canon_status": "proposed",
+            },
+        )
+        self.assertEqual(status, 400)
+        self.assertIn("character_ids", result["error"])
 
     def test_narration_fallback_is_grounded(self) -> None:
         status, result = self.request(
