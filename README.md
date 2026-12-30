@@ -18,6 +18,7 @@
 10. [Technology policy](docs/TECHNOLOGY_POLICY.md)
 
 ## One canon, two productions
+
 | Division | Deliverable | Home |
 | --- | --- | --- |
 | Novel | Complete, edited manuscript | `stories/novel/` |
