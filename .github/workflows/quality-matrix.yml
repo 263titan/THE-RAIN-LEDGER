@@ -138,8 +138,8 @@ jobs:
       - name: ESLint
         if: matrix.suite == 'eslint'
         shell: bash
+        # zizmor: ignore[adhoc-packages] -- exact CI-only lint tools; no application dependencies or lockfiles are modified.
         run: |
-          # zizmor: ignore[adhoc-packages] -- exact CI-only lint tools; no application dependencies or lockfiles are modified.
           npm install --no-save --package-lock=false --ignore-scripts eslint@10.17.0 @eslint/js@10.0.1 typescript-eslint@8.79.0
           npx --no-install eslint .
 
