@@ -33,7 +33,7 @@ jobs:
       - name: Install actionlint v1.7.12
         run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
       - name: Lint every workflow
-        run: "${{ env.GOPATH }}/bin/actionlint -color"
+        run: "$(go env GOPATH)/bin/actionlint -color"
 
   zizmor:
     name: GitHub Actions security analysis
