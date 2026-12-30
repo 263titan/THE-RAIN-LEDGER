@@ -1,7 +1,6 @@
 """Download and validate an OpenStreetMap extract for the Harare CBD.
 
-The importer deliberately keeps source geometry in WGS84. Projection into the
-local metre grid is performed by the Rust world-math runtime at scene load.
+Source geometry remains in WGS84. Rust performs local-metre projection at runtime.
 """
 from __future__ import annotations
 
@@ -33,18 +32,20 @@ def build_query(bbox: tuple[float, float, float, float]) -> str:
     )
 
 
-def _valid_lon_lat(point: dict[str, Any], bbox: tuple[float, float, float, float]) -> bool:
-    south, west, north, east = bbox
+def _valid_coordinate(point: dict[str, Any]) -> bool:
     lat = point.get("lat")
     lon = point.get("lon")
     return (
         isinstance(lat, (int, float))
         and isinstance(lon, (int, float))
-        and south <= lat <= north
-        and west <= lon <= east
         and -90 <= lat <= 90
         and -180 <= lon <= 180
     )
+
+
+def _inside_bbox(point: dict[str, Any], bbox: tuple[float, float, float, float]) -> bool:
+    south, west, north, east = bbox
+    return south <= point["lat"] <= north and west <= point["lon"] <= east
 
 
 def element_to_feature(
@@ -59,7 +60,9 @@ def element_to_feature(
     geometry = element.get("geometry", [])
     if len(geometry) < (2 if is_road else 4):
         return None
-    if not all(_valid_lon_lat(point, bbox) for point in geometry):
+    if not all(_valid_coordinate(point) for point in geometry):
+        return None
+    if not any(_inside_bbox(point, bbox) for point in geometry):
         return None
 
     coordinates = [[point["lon"], point["lat"]] for point in geometry]
@@ -167,8 +170,10 @@ def main() -> int:
         return 2
 
     try:
-        raw = json.loads(args.input.read_text(encoding="utf-8")) if args.input else fetch_extract(
-            build_query(bbox)
+        raw = (
+            json.loads(args.input.read_text(encoding="utf-8"))
+            if args.input
+            else fetch_extract(build_query(bbox))
         )
         collection, counts = convert_osm(raw, bbox)
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -184,11 +189,12 @@ def main() -> int:
             "attribution": ATTRIBUTION,
             "retrieved_at": datetime.now(UTC).isoformat(),
             "coordinate_reference_system": "EPSG:4326",
-            "bbox_south_west_north_east": list(bbox),
+            "selection_bbox_south_west_north_east": list(bbox),
             "counts": counts,
             "geometry_policy": (
-                "Road ways are LineStrings; closed building ways are Polygon footprints. "
-                "Incomplete or out-of-bounds ways are rejected, never approximated."
+                "Keep complete OSM ways selected by the bbox, including vertices beyond "
+                "the bbox, so roads and building rings are not cut at tile edges. "
+                "Reject invalid coordinates, incomplete ways and unclosed building rings."
             ),
         }
         args.output.with_suffix(".manifest.json").write_text(

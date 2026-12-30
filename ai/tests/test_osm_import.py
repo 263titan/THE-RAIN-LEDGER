@@ -20,6 +20,22 @@ def test_road_way_becomes_wgs84_linestring() -> None:
     assert feature["properties"]["feature_kind"] == "road_centreline"
 
 
+def test_complete_way_preserves_vertices_beyond_selection_bbox() -> None:
+    way = {
+        "id": 102,
+        "tags": {"highway": "primary"},
+        "geometry": [
+            {"lat": -17.85, "lon": 31.02},
+            {"lat": -17.83, "lon": 31.04},
+            {"lat": -17.80, "lon": 31.08},
+        ],
+    }
+    feature = element_to_feature(way, BBOX)
+    assert feature is not None
+    assert feature["geometry"]["coordinates"][0] == [31.02, -17.85]
+    assert feature["geometry"]["coordinates"][-1] == [31.08, -17.80]
+
+
 def test_closed_building_way_becomes_polygon() -> None:
     ring = [
         {"lat": -17.83, "lon": 31.04},
@@ -43,11 +59,11 @@ def test_open_building_ring_is_rejected() -> None:
     assert element_to_feature({"id": 303, "tags": {"building": "yes"}, "geometry": ring}, BBOX) is None
 
 
-def test_out_of_bbox_geometry_is_rejected() -> None:
+def test_geometry_outside_selection_bbox_is_rejected() -> None:
     way = {
         "id": 404,
         "tags": {"highway": "residential"},
-        "geometry": [{"lat": -17.83, "lon": 31.04}, {"lat": -17.80, "lon": 31.05}],
+        "geometry": [{"lat": -17.90, "lon": 31.04}, {"lat": -17.89, "lon": 31.05}],
     }
     assert element_to_feature(way, BBOX) is None
 
