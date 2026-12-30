@@ -42,6 +42,7 @@ jobs:
           from urllib.parse import urlsplit, unquote
 
           root = Path("site").resolve()
+          studio_root = Path("apps/studio/public").resolve()
           required = [
               "index.html",
               "story/index.html",
@@ -53,6 +54,8 @@ jobs:
               path = root / name
               if not path.is_file() or path.stat().st_size == 0:
                   raise SystemExit(f"Missing or empty public site asset: {name}")
+          if not (studio_root / "index.html").is_file():
+              raise SystemExit("Missing World Studio entry point")
 
           class Links(HTMLParser):
               def __init__(self):
@@ -74,23 +77,26 @@ jobs:
                   relative = unquote(parsed.path)
                   if not relative:
                       continue
-                  target = (html_file.parent / relative).resolve()
+                  if relative == "studio" or relative.startswith("studio/"):
+                      target = studio_root / relative.removeprefix("studio").lstrip("/")
+                  else:
+                      target = (html_file.parent / relative).resolve()
                   if target.is_dir():
                       target = target / "index.html"
-                  if root not in target.parents and target != root:
-                      errors.append(f"{html_file}: path escapes site/: {value}")
+                  allowed = (root, studio_root)
+                  if not any(base == target or base in target.parents for base in allowed):
+                      errors.append(f"{html_file}: path escapes public directories: {value}")
                   elif not target.is_file():
                       errors.append(f"{html_file}: missing local target: {value}")
           if errors:
-              raise SystemExit("\\n".join(errors))
-          print("Public pages, assets and relative links validated.")
+              raise SystemExit("\n".join(errors))
+          print("Public pages, Studio entry point, assets and relative links validated.")
           PY
 
       - name: Build public site artifact
         shell: bash
         run: |
           set -euo pipefail
-          test -s apps/studio/public/index.html
           rm -rf _site
           mkdir -p _site/studio
           cp -a site/. _site/
@@ -102,6 +108,8 @@ jobs:
           test -s _site/studio/index.html
           test -s _site/assets/site.css
           test -s _site/assets/site.js
+          test -s _site/robots.txt
+          test -s _site/sitemap.xml
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
