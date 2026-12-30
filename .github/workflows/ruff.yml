@@ -1,3 +1,4 @@
+---
 name: Ruff and Python AI tests
 
 on:
@@ -34,7 +35,9 @@ jobs:
         run: python --version
 
       - name: Install Ruff
-        run: python -m pip install --disable-pip-version-check --no-cache-dir ruff==0.17.8
+        run: >-
+          python -m pip install --disable-pip-version-check --no-cache-dir
+          ruff==0.17.8
 
       - name: Lint Python AI
         working-directory: ai
