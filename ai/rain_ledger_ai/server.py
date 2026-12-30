@@ -62,6 +62,7 @@ MAX_BODY_BYTES = 64 * 1024
 
 class StoryStudioHandler(BaseHTTPRequestHandler):
     server_version = "RainLedgerStudio/0.1"
+    protocol_version = "HTTP/1.1"
 
     def log_message(self, format: str, *args: object) -> None:
         if os.environ.get("RAIN_LEDGER_HTTP_LOG") == "1":
