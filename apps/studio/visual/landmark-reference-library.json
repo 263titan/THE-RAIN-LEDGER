@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "project": "THE RAIN LEDGER",
+  "title": "Zimbabwe landmark, streetscape and signage reference library",
+  "status": "research_index_only",
+  "policy": "This register records documentary research targets and provenance requirements. It does not grant rights to reproduce protected logos, signs, photographs, maps or building designs. Do not treat a location as visually verified until the named viewpoint and source evidence have been reviewed.",
+  "verification_states": [
+    "research_anchor",
+    "needs_local_photo_verification",
+    "needs_conservation_review",
+    "fictional_or_unspecified"
+  ],
+  "entries": [
+    {
+      "id": "great-zimbabwe-great-enclosure",
+      "environment": "great-zimbabwe",
+      "subject": "Great Enclosure elliptical dry-stone wall, inner passage and conical tower",
+      "verification_status": "research_anchor",
+      "sources": [
+        {
+          "name": "UNESCO World Heritage Centre",
+          "url": "https://whc.unesco.org/en/list/364/"
+        },
+        {
+          "name": "National Museums and Monuments of Zimbabwe",
+          "url": "https://www.nmmz.co.zw/southern-region-masvingo/"
+        },
+        {
+          "name": "The Metropolitan Museum of Art",
+          "url": "https://www.metmuseum.org/essays/great-zimbabwe"
+        }
+      ],
+      "viewpoint": "requires site-specific photo reference",
+      "capture_date": "not_applicable_to_text_research",
+      "licence": "source pages for research only; no image reuse rights recorded",
+      "production_use": false,
+      "notes": "No mortar or fantasy masonry. Conservation and local cultural review required before detailed asset production."
+    },
+    {
+      "id": "victoria-falls-zambezi-gorge",
+      "environment": "victoria-falls",
+      "subject": "Zambezi waterfall sheet, basalt gorge, spray and rainforest",
+      "verification_status": "research_anchor",
+      "sources": [
+        {
+          "name": "UNESCO World Heritage Centre",
+          "url": "https://whc.unesco.org/en/list/509"
+        },
+        {
+          "name": "Zimbabwe Parks and Wildlife Management Authority",
+          "url": "https://www.zimparks.org.zw/victoria-falls-national-park/"
+        }
+      ],
+      "viewpoint": "Zimbabwe-side viewpoint must be specified per reference",
+      "capture_date": "not_applicable_to_text_research",
+      "licence": "source pages for research only; no image reuse rights recorded",
+      "production_use": false,
+      "notes": "Seasonal water and spray must be represented as variable, not fixed."
+    },
+    {
+      "id": "harare-cbd-streetscape",
+      "environment": "harare-cbd",
+      "subject": "CBD street grid, verified building silhouettes, public transport and road furniture",
+      "verification_status": "needs_local_photo_verification",
+      "sources": [],
+      "viewpoint": "street-level viewpoints and road names not yet established",
+      "capture_date": "unknown",
+      "licence": "no visual assets licensed",
+      "production_use": false,
+      "notes": "Do not attach Nyasha's workshop to a real street or building; story address remains unspecified."
+    },
+    {
+      "id": "mutare-eastern-highlands",
+      "environment": "mutare-cbd",
+      "subject": "Eastern Highlands skyline and CBD relationship",
+      "verification_status": "research_anchor",
+      "sources": [],
+      "viewpoint": "needs named local viewpoints and current photo verification",
+      "capture_date": "unknown",
+      "licence": "no visual assets licensed",
+      "production_use": false,
+      "notes": "Do not substitute generic mountain cones for verified ridgeline silhouettes in final asset work."
+    },
+    {
+      "id": "masvingo-gweru-bulawayo-urban",
+      "environment": "multiple-cities",
+      "subject": "Distinct civic, commercial, residential and transport streetscapes",
+      "verification_status": "needs_local_photo_verification",
+      "sources": [],
+      "viewpoint": "street-level and landmark references required for each city",
+      "capture_date": "unknown",
+      "licence": "no visual assets licensed",
+      "production_use": false,
+      "notes": "Avoid invented signage, business names, road markings or transport liveries."
+    },
+    {
+      "id": "story-unspecified-locations",
+      "environment": "chivhu-kariba-gokwe",
+      "subject": "Novel locations with incomplete exact-site information",
+      "verification_status": "fictional_or_unspecified",
+      "sources": [],
+      "viewpoint": "not established by current canon",
+      "capture_date": "not_applicable",
+      "licence": "not_applicable",
+      "production_use": false,
+      "notes": "Gokwe settlement and exact Lake Kariba shore access remain unspecified; do not invent canon geography."
+    }
+  ]
+}

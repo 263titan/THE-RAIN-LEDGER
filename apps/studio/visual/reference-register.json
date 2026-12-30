@@ -16,7 +16,15 @@
       "source": "Adobe Stock",
       "media_type": "image/jpeg",
       "status": "selected_unlicensed",
-      "production_use": false
+      "production_use": false,
+      "creator": "unknown_pending_licence_record",
+      "capture_date": "unknown",
+      "viewpoint": "as described in asset title; not independently verified",
+      "licence": "not_purchased_or_verified",
+      "licence_evidence": null,
+      "attribution_requirements": "pending licence terms",
+      "verification_status": "catalogue_metadata_only",
+      "reviewed_at": "2026-12-30"
     },
     {
       "asset_id": "339843662",
@@ -29,7 +37,15 @@
       "source": "Adobe Stock",
       "media_type": "image/jpeg",
       "status": "selected_unlicensed",
-      "production_use": false
+      "production_use": false,
+      "creator": "unknown_pending_licence_record",
+      "capture_date": "unknown",
+      "viewpoint": "as described in asset title; not independently verified",
+      "licence": "not_purchased_or_verified",
+      "licence_evidence": null,
+      "attribution_requirements": "pending licence terms",
+      "verification_status": "catalogue_metadata_only",
+      "reviewed_at": "2026-12-30"
     },
     {
       "asset_id": "519743880",
@@ -42,7 +58,15 @@
       "source": "Adobe Stock",
       "media_type": "image/jpeg",
       "status": "selected_unlicensed",
-      "production_use": false
+      "production_use": false,
+      "creator": "unknown_pending_licence_record",
+      "capture_date": "unknown",
+      "viewpoint": "as described in asset title; not independently verified",
+      "licence": "not_purchased_or_verified",
+      "licence_evidence": null,
+      "attribution_requirements": "pending licence terms",
+      "verification_status": "catalogue_metadata_only",
+      "reviewed_at": "2026-12-30"
     },
     {
       "asset_id": "68820845",
@@ -54,7 +78,32 @@
       "source": "Adobe Stock",
       "media_type": "image/jpeg",
       "status": "selected_unlicensed",
-      "production_use": false
+      "production_use": false,
+      "creator": "unknown_pending_licence_record",
+      "capture_date": "unknown",
+      "viewpoint": "as described in asset title; not independently verified",
+      "licence": "not_purchased_or_verified",
+      "licence_evidence": null,
+      "attribution_requirements": "pending licence terms",
+      "verification_status": "catalogue_metadata_only",
+      "reviewed_at": "2026-12-30"
     }
-  ]
+  ],
+  "provenance_requirements": {
+    "required_for_every_asset": [
+      "asset_id_or_stable_identifier",
+      "title_or_subject",
+      "source_or_creator",
+      "capture_date_or_unknown",
+      "viewpoint_or_location_scope",
+      "licence_name_and_version",
+      "licence_evidence_or_purchase_record",
+      "permitted_uses",
+      "attribution_requirements",
+      "verification_status",
+      "reviewed_at"
+    ],
+    "rule": "Unknown values must be recorded as unknown, never inferred. Unlicensed assets remain excluded from production.",
+    "current_selected_asset_note": "The four selected Adobe Stock references below remain selected_unlicensed; no production use is permitted."
+  }
 }

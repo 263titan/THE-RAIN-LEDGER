@@ -35,15 +35,29 @@ function hills(g,c=0x58664c){for(let i=0;i<7;i++){const m=new THREE.Mesh(new THR
 function city(g,kind){
   const p={harare:[0xb4a58d,0x89928f,0x71858a],masvingo:[0xb49b77,0xa68c6b,0x9b927e],mutare:[0xb9b39c,0x969d8d,0x7d9086],gweru:[0xb8aa8d,0xa39880,0x8d918b],bulawayo:[0xc0b49b,0xa99d87,0x92958f]}[kind];
   box(g,0,0,0,22,.05,2.2,0x343936);box(g,0,0,0,2.2,.05,18,0x343936);
- box(g,0,.05,1.32,22,.1,.34,0x77766e);box(g,0,.05,-1.32,22,.1,.34,0x77766e);box(g,1.32,.05,0,.34,.1,18,0x77766e);box(g,-1.32,.05,0,.34,.1,18,0x77766e);
- for(let i=-9;i<=9;i+=2){box(g,i,.06,0,.72,.025,.045,0xd0c7a4);box(g,0,.06,i,.045,.025,.72,0xd0c7a4);}
- const vehicle=(x,z,angle,color)=>{const v=new THREE.Group();box(v,0,.08,0,1.05,.32,.5,color);box(v,0,.4,-.015,.58,.28,.43,0x52666a);v.position.set(x,0,z);v.rotation.y=angle;g.add(v);};
- vehicle(-4,-.55,0,0xb8b8ad);vehicle(4,.55,Math.PI,0x8a9a9a);vehicle(.55,-5,Math.PI/2,0x6d8b77);
- if(kind==="harare"){vehicle(-7,2,0,0x8b9c82);vehicle(7,-2,Math.PI,0xc2a36f);}
+  box(g,0,.05,1.32,22,.1,.34,0x77766e);box(g,0,.05,-1.32,22,.1,.34,0x77766e);box(g,1.32,.05,0,.34,.1,18,0x77766e);box(g,-1.32,.05,0,.34,.1,18,0x77766e);
+  for(let i=-9;i<=9;i+=2){box(g,i,.06,0,.72,.025,.045,0xd0c7a4);box(g,0,.06,i,.045,.025,.72,0xd0c7a4);}
+  const vehicle=(x,z,angle,color)=>{const v=new THREE.Group();box(v,0,.08,0,1.05,.32,.5,color);box(v,0,.4,-.015,.58,.28,.43,0x52666a);v.position.set(x,0,z);v.rotation.y=angle;g.add(v);};
+  vehicle(-4,-.55,0,0xb8b8ad);vehicle(4,.55,Math.PI,0x8a9a9a);vehicle(.55,-5,Math.PI/2,0x6d8b77);
+  if(kind==="harare"){vehicle(-7,2,0,0x8b9c82);vehicle(7,-2,Math.PI,0xc2a36f);}
   const blocks=kind==="harare"?[[-7,-5,2.2,5,4],[-3,-5,1.8,4,3],[3,-5,2,6,5],[7,-5,2,4,3.5],[-7,4,2.3,5,4.5],[-3,4,1.7,4,3],[3,4,2,5,3.5],[7,4,2.2,4,4]]:[[-7,-5,1.8,5,2.3],[-3,-5,1.5,4,1.9],[3,-5,1.7,5,2.2],[7,-5,1.6,4,2],[-7,4,1.8,5,2.3],[-3,4,1.5,4,2],[3,4,1.8,5,2.2],[7,4,1.5,4,2]];
   blocks.forEach(([x,z,w,d,h],i)=>{box(g,x,0.06,z,w,h,d,kind==="harare"&&h>3.4?p[2]:i%2?p[0]:p[1]);if(kind==="harare"&&h>3.4)box(g,x,h*.55,z+d/2+.02,w*.78,h*.75,.04,0x526d78);else box(g,x,.1,z+d/2+.04,w*.7,.65,.05,0x68756e);});
   for(let i=0;i<8;i++){tree(g,kind==="bulawayo"||kind==="harare"?-6.5:-9.3,-7+i*2,.75);tree(g,kind==="bulawayo"||kind==="harare"?6.5:9.3,-6.5+i*2,.72);}
-  if(kind==="mutare")hills(g,0x47734f);if(kind==="masvingo"){const k=new THREE.Mesh(new THREE.IcosahedronGeometry(2,1),mat(0x746b56));k.position.set(10,1,-7);k.scale.set(1.3,.7,.8);g.add(k);}if(kind==="gweru"||kind==="bulawayo")hills(g,0x77775c);
+  if(kind==="mutare"){
+    // Layered Eastern Highlands ridges: foreground foothills, mid-range slopes and a distant skyline.
+    for(let layer=0;layer<3;layer++){
+      for(let i=0;i<8;i++){
+        const peak=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7+(i%3)*0.48,2),mat([0x557a58,0x496c52,0x3d604c][layer]));
+        peak.position.set(-12+i*3.35,0.7+layer*0.32,-10-layer*3.1+(i%2)*0.9);
+        peak.scale.set(1.15+(i%2)*0.3,0.9+(i%3)*0.18,0.72);
+        g.add(peak);
+      }
+    }
+    // A greener foothill transition ties the CBD to the mountain backdrop.
+    for(let i=0;i<9;i++)tree(g,-11+i*2.7,5+(i%3)*0.65,.72,0x557d50);
+  }
+  if(kind==="masvingo"){const k=new THREE.Mesh(new THREE.IcosahedronGeometry(2,1),mat(0x746b56));k.position.set(10,1,-7);k.scale.set(1.3,.7,.8);g.add(k);}
+  if(kind==="gweru"||kind==="bulawayo")hills(g,0x77775c);
 }
 function buildGreat(g){
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(23,18),mat(0x9b875f));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;g.add(ground);
@@ -80,7 +94,21 @@ function buildGreat(g){
 }
 function buildFalls(g){
   const river=new THREE.Mesh(new THREE.PlaneGeometry(22,5),new THREE.MeshStandardMaterial({color:0x4e9ca2,roughness:.2}));river.rotation.x=-Math.PI/2;river.position.set(0,.02,-4.5);g.add(river);
-  for(const s of [-1,1]){const cliff=new THREE.Mesh(new THREE.BoxGeometry(4.2,4.2,14),mat(0x514d45));cliff.position.set(s*5.2,1.9,1);g.add(cliff);for(let i=0;i<8;i++)tree(g,s*(7.5+i%2),-5+i*1.8,.85,0x47784e);}
+  for(const s of [-1,1]){
+    const cliff=new THREE.Mesh(new THREE.BoxGeometry(4.2,4.2,14),mat(0x514d45));
+    cliff.position.set(s*5.2,1.9,1);
+    g.add(cliff);
+    // Tall canopy, mid-storey crowns and low river-edge understory form layered rainforest.
+    for(let i=0;i<10;i++){
+      const z=-6+i*1.45;
+      tree(g,s*(7.35+(i%2)*0.55),z,1.05+(i%3)*0.12,[0x3e7048,0x47784e,0x568456][i%3]);
+      tree(g,s*(6.7+(i%3)*0.42),z+0.48,.56,0x527e50);
+      const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(.48+(i%2)*.12,1),mat(i%2?0x4e794c:0x63834e));
+      shrub.position.set(s*(5.1+(i%3)*.38),.36,z+.3);
+      shrub.scale.y=.62;
+      g.add(shrub);
+    }
+  }
   const sheet=new THREE.Mesh(new THREE.PlaneGeometry(7.3,4.5),new THREE.MeshStandardMaterial({color:0xb9d9d4,transparent:true,opacity:.82,side:THREE.DoubleSide}));sheet.position.set(0,2,-.2);g.add(sheet);
   const gorge=new THREE.Mesh(new THREE.BoxGeometry(8,1.1,3.2),mat(0x292f2e));gorge.position.set(0,0,1.7);g.add(gorge);
   const lower=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({color:0x397b83}));lower.rotation.x=-Math.PI/2;lower.position.set(0,-.08,5);g.add(lower);
