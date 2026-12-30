@@ -32,11 +32,64 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
+      - name: Validate public site and local links
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+
+          root = Path("site").resolve()
+          required = [
+              "index.html",
+              "story/index.html",
+              "formats/index.html",
+              "assets/site.css",
+              "assets/site.js",
+          ]
+          for name in required:
+              path = root / name
+              if not path.is_file() or path.stat().st_size == 0:
+                  raise SystemExit(f"Missing or empty public site asset: {name}")
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.values = []
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key in {"href", "src"} and value:
+                          self.values.append(value)
+
+          errors = []
+          for html_file in root.rglob("*.html"):
+              parser = Links()
+              parser.feed(html_file.read_text(encoding="utf-8"))
+              for value in parser.values:
+                  parsed = urlsplit(value)
+                  if parsed.scheme or parsed.netloc or value.startswith("#"):
+                      continue
+                  relative = unquote(parsed.path)
+                  if not relative:
+                      continue
+                  target = (html_file.parent / relative).resolve()
+                  if target.is_dir():
+                      target = target / "index.html"
+                  if root not in target.parents and target != root:
+                      errors.append(f"{html_file}: path escapes site/: {value}")
+                  elif not target.is_file():
+                      errors.append(f"{html_file}: missing local target: {value}")
+          if errors:
+              raise SystemExit("\\n".join(errors))
+          print("Public pages, assets and relative links validated.")
+          PY
+
       - name: Build public site artifact
         shell: bash
         run: |
           set -euo pipefail
-          test -s site/index.html
           test -s apps/studio/public/index.html
           rm -rf _site
           mkdir -p _site/studio
@@ -44,7 +97,11 @@ jobs:
           cp -a apps/studio/public/. _site/studio/
           touch _site/.nojekyll
           test -s _site/index.html
+          test -s _site/story/index.html
+          test -s _site/formats/index.html
           test -s _site/studio/index.html
+          test -s _site/assets/site.css
+          test -s _site/assets/site.js
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
