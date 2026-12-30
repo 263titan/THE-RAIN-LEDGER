@@ -1,42 +1,31 @@
 # THE RAIN LEDGER — World Studio
 
-A browser-based interactive 3D story-world explorer. The first scene is a deliberately fictionalized Zimbabwean landscape with selectable story locations, an event timeline, grounded narration and proposed alternate events.
+World Studio is being developed as a first-person, research-led Zimbabwean story world rather than a diorama viewer.
 
-## Run locally
+## Runtime architecture
 
-1. Serve `apps/studio/public` over HTTP:
-    `python -m http.server 4173 --directory apps/studio/public`
-2. Open `http://localhost:4173`.
-3. Start the Python API from the repository root:
-    `PYTHONPATH=ai python -m rain_ledger_ai.server`
-4. The browser automatically connects to `http://127.0.0.1:8787` when served from localhost. For another API origin, set `window.RAIN_LEDGER_API` before the module loads; allow that origin through `RAIN_LEDGER_ALLOWED_ORIGINS`.
+- Babylon.js 9.40.0 is the primary renderer. It attempts WebGPU first and falls back to WebGL 2.
+- Rust world mathematics compiles to WebAssembly for deterministic terrain functions, geodesic distance, tile indexing and level-of-detail decisions. A deterministic JavaScript fallback keeps the preview usable if the WASM asset is unavailable.
+- Python story intelligence provides read-only location context, approved-event counts, proposed-event separation and visual-accuracy warnings.
+- JavaScript modules coordinate the player camera, world streaming, lighting, materials, traffic and story UI.
+- glTF/GLB plus PBR assets are the intended path for licensed photogrammetry, authored architecture, vehicles, characters, props and interiors.
 
-The 3D scene uses Three.js 0.188.0 and OrbitControls from a pinned jsDelivr ESM distribution. It runs without model credentials and starts with clearly identified sample events.
+## Current controls
 
-## Interaction
+- Click the world canvas to capture pointer input.
+- Use W/A/S/D or arrow keys to move; use the mouse to look.
+- Use the location directory to switch environments.
+- Use season and time controls to inspect wet/dry and dawn/day/dusk/night lighting.
+- Canon remains read-only; alternate events are always proposed.
 
-- Drag to orbit; scroll to zoom; use the on-screen zoom and reset controls.
-- Select a marker or directory location to inspect it.
-- Select a timeline event to focus its location and read its supplied description.
-- Ask the Storyteller. The API uses a grounded fallback unless a provider is configured.
-- Create alternate events. They are always marked `proposed` and never promoted to canon.
+## Build and deploy
 
-## API and model provider
+The GitHub Pages workflow compiles the Rust world-math crate to wasm32-unknown-unknown, then publishes the WASM module alongside the static Studio app. Babylon.js is version-pinned in the import map. This is an early playable architecture foundation, not a photogrammetric or survey-accurate reconstruction.
 
-The local API exposes `GET /api/health`, `GET /api/snapshot`, `GET /api/events` (SSE), `POST /api/events` and `POST /api/narrate`.
+## Accuracy and asset rights
 
-The development server binds to loopback only and keeps events in memory. Do not expose it directly to the internet. A production deployment must place it behind authenticated HTTPS infrastructure and configure allowed origins, authentication, rate limits and durable storage.
+Procedural buildings are architectural studies, not verified reproductions of named buildings. No real shop names, official insignia, transport liveries, private addresses or unlicensed stock assets are introduced. Production assets must include a complete apps/studio/visual/asset-pipeline.schema.json manifest with provenance, licence evidence, location verification, LODs, texture sets and collision metadata.
 
-An OpenAI-compatible chat-completions provider can be configured server-side with:
+## Local development
 
-- `RAIN_LEDGER_LLM_ENDPOINT` — full HTTPS chat-completions endpoint
-- `RAIN_LEDGER_LLM_API_KEY` — secret API key
-- `RAIN_LEDGER_LLM_MODEL` — selected model identifier
-
-All three are required. Credentials are never sent to the browser. If unset, the grounded deterministic fallback is used.
-
-## Deployment
-
-The GitHub Pages workflow publishes this app under `/studio/` alongside the existing project site. Pages is static hosting; the live API must be deployed separately behind authentication and configured through `window.RAIN_LEDGER_API`.
-
-All locations and coordinates in this prototype are fictionalized placeholders pending approved canon-linked location data and editorial review.
+Serve apps/studio/public over HTTP. The Pages build compiles the Rust WASM asset; for a local run without it, the deterministic JavaScript fallback is used. Start the Python API with PYTHONPATH=ai python -m rain_ledger_ai.server.

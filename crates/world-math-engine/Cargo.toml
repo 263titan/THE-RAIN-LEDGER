@@ -1,0 +1,11 @@
+[package]
+name = "rain-ledger-world-math"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+license = "LicenseRef-Proprietary"
+description = "Deterministic spatial mathematics and terrain functions for The Rain Ledger world engine"
+
+[lib]
+name = "rain_ledger_world_math"
+crate-type = ["cdylib", "rlib"]

@@ -3,3 +3,7 @@ version = 4
 [[package]]
 name = "rain-ledger-graph-engine"
 version = "0.1.0"
+
+[[package]]
+name = "rain-ledger-world-math"
+version = "0.1.0"

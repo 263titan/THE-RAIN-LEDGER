@@ -9,10 +9,12 @@ import threading
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
+from urllib.parse import parse_qs, urlsplit
 
 from .models import StoryEvent
 from .providers import configured_narration_provider
 from .storyteller import Storyteller
+from .world_intelligence import build_world_context
 
 
 class EventStore:
@@ -104,6 +106,12 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
             self._send_json(200, STORE.snapshot())
         elif self.path == "/api/events":
             self._stream_events()
+        elif self.path.startswith("/api/world/context"):
+            location_id = parse_qs(urlsplit(self.path).query).get("location_id", [""])[0]
+            try:
+                self._send_json(200, build_world_context(location_id, STORE.snapshot()))
+            except ValueError as error:
+                self._send_json(400, {"error": str(error)})
         else:
             self._send_json(404, {"error": "not found"})
 

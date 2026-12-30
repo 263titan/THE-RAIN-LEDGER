@@ -1,7 +1,6 @@
 /* global window, document, performance, requestAnimationFrame, crypto, EventSource */
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { locations, createEnvironment, atmosphereProfiles } from "./environments.js";
+import { locations } from "./world-data.js";
+import { createWorldRenderer } from "./world-runtime.js";
 
 const LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const API_BASE = (window.RAIN_LEDGER_API || (LOCAL_HOST ? "http://127.0.0.1:8787" : "")).replace(/\/$/, "");
@@ -14,8 +13,8 @@ let events = [...demoEvents];
 let selectedLocation = locations[0];
 let showLabels = true;
 let seasonMode = "dry";
-let scene, camera, renderer, controls, worldGroup, environmentGroup, raycaster, pointer, keyLight, rimLight;
-const markerMeshes = new Map();
+let worldRenderer;
+let timeOfDay = "day";
 const canvasHost = document.querySelector("#world-canvas");
 const $ = (selector) => document.querySelector(selector);
 
@@ -25,127 +24,27 @@ function toast(message) {
   node.classList.add("show");
   window.setTimeout(() => node.classList.remove("show"), 2600);
 }
-function makeLabel(text) {
+async function initWorld() {
   const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 96;
-  const context = canvas.getContext("2d");
-  context.fillStyle = "#e8e6df";
-  context.font = "500 28px monospace";
-  context.fillText(text, 10, 56);
-  const texture = new THREE.CanvasTexture(canvas);
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
-  sprite.scale.set(3.1, 0.58, 1);
-  return sprite;
-}
-
-function addLocations() {
-  locations.forEach((location) => {
-    const group = new THREE.Group();
-    group.position.set(...location.position);
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(location.size * 0.7, location.size, 0.32, 7), new THREE.MeshStandardMaterial({ color: 0x46534a, roughness: 0.82 }));
-    base.position.y = 0.16;
-    group.add(base);
-    const beacon = new THREE.Mesh(new THREE.OctahedronGeometry(location.size * 0.42, 0), new THREE.MeshStandardMaterial({ color: location.color, emissive: location.color, emissiveIntensity: 0.24, roughness: 0.36, metalness: 0.2 }));
-    beacon.position.y = location.size * 0.9;
-    beacon.userData.locationId = location.id;
-    group.add(beacon);
-    const halo = new THREE.Mesh(new THREE.TorusGeometry(location.size * 0.72, 0.025, 6, 48), new THREE.MeshBasicMaterial({ color: location.color, transparent: true, opacity: 0.62 }));
-    halo.rotation.x = Math.PI / 2;
-    halo.position.y = 0.38;
-    group.add(halo);
-    const label = makeLabel(location.name);
-    label.position.y = location.size * 1.8;
-    label.visible = showLabels;
-    group.add(label);
-    markerMeshes.set(location.id, { group, beacon, halo, label });
-    worldGroup.add(group);
+  canvas.id = "rain-ledger-world";
+  canvas.setAttribute("aria-label", "Interactive first-person 3D Zimbabwe story world. Use WASD to walk and the mouse to look.");
+  canvasHost.replaceChildren(canvas);
+  worldRenderer = await createWorldRenderer(canvas, {
+    onEngineReady: (engineName) => {
+      $("#connection-label").textContent = "WORLD ENGINE / " + engineName;
+      $(".live-dot").classList.add("connected");
+    },
   });
+  worldRenderer.selectLocation(selectedLocation);
+  worldRenderer.setSeason(seasonMode);
+  worldRenderer.setTimeOfDay(timeOfDay);
+  worldRenderer.setLabels(showLabels);
 }
-function initWorld() {
-  scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x101b20, 0.027);
-  camera = new THREE.PerspectiveCamera(42, canvasHost.clientWidth / canvasHost.clientHeight, 0.1, 100);
-  camera.position.set(10, 9, 13);
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(canvasHost.clientWidth, canvasHost.clientHeight);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  canvasHost.appendChild(renderer.domElement);
-  controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 0, 0);
-  controls.enableDamping = true;
-  controls.maxPolarAngle = Math.PI * 0.48;
-  controls.minDistance = 5;
-  controls.maxDistance = 28;
-  worldGroup = new THREE.Group();
-  environmentGroup = createEnvironment(selectedLocation.environment);
-  scene.add(environmentGroup);
-  scene.add(worldGroup);
-  scene.add(new THREE.HemisphereLight(0xa9c6c0, 0x1b211c, 2.0));
-  keyLight = new THREE.DirectionalLight(0xe4c69a, 2.4);
-  keyLight.position.set(-5, 12, 8);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
-  keyLight.shadow.camera.left = -16;
-  keyLight.shadow.camera.right = 16;
-  keyLight.shadow.camera.top = 16;
-  keyLight.shadow.camera.bottom = -16;
-  keyLight.shadow.bias = -0.00035;
-  scene.add(keyLight);
-  rimLight = new THREE.PointLight(0x6e9c9a, 22, 22);
-  rimLight.position.set(5, 5, -5);
-  scene.add(rimLight);
-  addLocations();
-  raycaster = new THREE.Raycaster();
-  pointer = new THREE.Vector2();
-  renderer.domElement.addEventListener("pointerdown", onWorldClick);
-  window.addEventListener("resize", resizeWorld);
-  animate();
-}
-function animate() {
-  requestAnimationFrame(animate);
-  const time = performance.now() * 0.001;
-  markerMeshes.forEach(({ beacon, halo }, id) => {
-    const selected = selectedLocation.id === id;
-    beacon.position.y = locations.find((item) => item.id === id).size * 0.9 + Math.sin(time * 1.5 + id.length) * 0.06;
-    halo.scale.setScalar(selected ? 1.18 + Math.sin(time * 2) * 0.04 : 1);
-    halo.material.opacity = selected ? 0.95 : 0.42;
-  });
-  controls.update();
-  renderer.render(scene, camera);
-}
-function resizeWorld() {
-  if (!renderer) return;
-  const width = canvasHost.clientWidth;
-  const height = canvasHost.clientHeight;
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-  renderer.setSize(width, height);
-}
-function onWorldClick(event) {
-  const bounds = renderer.domElement.getBoundingClientRect();
-  pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
-  pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
-  const targets = [...markerMeshes.values()].map((item) => item.beacon);
-  const hit = raycaster.intersectObjects(targets)[0];
-  if (!hit) return;
-  const location = locations.find((item) => item.id === hit.object.userData.locationId);
-  if (location) selectLocation(location.id);
-}
-function applyEnvironmentAtmosphere(kind) {
-  const profile = atmosphereProfiles[kind];
-  if (!profile || !scene) return;
-  const wetSeason = seasonMode === "wet";
-  scene.fog = new THREE.FogExp2(wetSeason ? 0x789b91 : profile.fogColor, profile.fog * (wetSeason ? 1.35 : 0.88));
-  if (keyLight) { keyLight.color.setHex(wetSeason ? 0xc8d9d0 : profile.lightColor); keyLight.intensity = profile.lightIntensity * (wetSeason ? 0.86 : 1.05); }
-  if (rimLight) { rimLight.color.setHex(wetSeason ? 0x75b5a7 : profile.rimColor); rimLight.intensity = profile.rimIntensity * (wetSeason ? 1.25 : 0.9); }
-  $("#world-coordinates").textContent = `${selectedLocation.environmentLabel} · ${seasonMode.toUpperCase()} SEASON · ${profile.note}`;
+function applyEnvironmentAtmosphere() {
+  if (!worldRenderer) return;
+  worldRenderer.setSeason(seasonMode);
+  worldRenderer.setTimeOfDay(timeOfDay);
+  $("#world-coordinates").textContent = selectedLocation.environmentLabel + " · " + seasonMode.toUpperCase() + " SEASON · " + timeOfDay.toUpperCase();
 }
 function selectLocation(id) {
   const location = locations.find((item) => item.id === id);
@@ -154,18 +53,10 @@ function selectLocation(id) {
   $("#world-title").textContent = location.name;
   $("#selected-name").textContent = location.name;
   $("#selected-description").textContent = location.description;
-  applyEnvironmentAtmosphere(location.environment);
-  if (environmentGroup) {
-    scene.remove(environmentGroup);
-    environmentGroup.traverse((node) => { if (node.geometry) node.geometry.dispose(); if (node.material) { if (Array.isArray(node.material)) node.material.forEach((item) => item.dispose()); else node.material.dispose(); } });
-    environmentGroup = createEnvironment(location.environment);
-    scene.add(environmentGroup);
-  }
+  $("#world-coordinates").textContent = location.environmentLabel + " · STREET-LEVEL WORLD";
+  worldRenderer?.selectLocation(location);
+  applyEnvironmentAtmosphere();
   document.querySelectorAll(".location-item").forEach((item) => item.classList.toggle("active", item.dataset.id === id));
-  const marker = markerMeshes.get(id);
-  if (marker) {
-    controls.target.set(...location.position);
-  }
 }
 function renderLocations() {
   $("#location-count").textContent = String(locations.length).padStart(2, "0");
@@ -315,8 +206,7 @@ function createProposal(title, description) {
   }
 }
 $("#reset-camera").addEventListener("click", () => {
-  camera.position.set(10, 9, 13);
-  controls.target.set(0, 0, 0);
+  worldRenderer?.reset();
 });
 $("#zoom-in").addEventListener("click", () => { camera.position.multiplyScalar(0.86); });
 $("#zoom-out").addEventListener("click", () => { camera.position.multiplyScalar(1.16); });
@@ -324,11 +214,17 @@ $("#season-toggle").addEventListener("click", (event) => {
   seasonMode = seasonMode === "dry" ? "wet" : "dry";
   event.currentTarget.textContent = `SEASON: ${seasonMode.toUpperCase()}`;
   event.currentTarget.setAttribute("aria-pressed", String(seasonMode === "wet"));
-  applyEnvironmentAtmosphere(selectedLocation.environment);
+  applyEnvironmentAtmosphere();
+});
+$("#time-toggle").addEventListener("click", (event) => {
+  const cycle = ["day", "dusk", "night", "dawn"];
+  timeOfDay = cycle[(cycle.indexOf(timeOfDay) + 1) % cycle.length];
+  event.currentTarget.textContent = "TIME: " + timeOfDay.toUpperCase();
+  applyEnvironmentAtmosphere();
 });
 $("#toggle-labels").addEventListener("click", (event) => {
   showLabels = !showLabels;
-  markerMeshes.forEach(({ label }) => { label.visible = showLabels; });
+  worldRenderer?.setLabels(showLabels);
   event.currentTarget.textContent = showLabels ? "LABELS ON" : "LABELS OFF";
   event.currentTarget.setAttribute("aria-pressed", String(showLabels));
 });
@@ -340,7 +236,11 @@ $("#proposal-form").addEventListener("submit", (event) => {
   $("#proposal-dialog").close();
   $("#proposal-form").reset();
 });
-initWorld();
 renderLocations();
 renderEvents();
 connectLiveWorld();
+initWorld().catch((error) => {
+  console.error("World renderer initialization failed", error);
+  $("#connection-label").textContent = "WORLD ENGINE / INITIALIZATION ERROR";
+  toast("The 3D renderer could not start on this device.");
+});

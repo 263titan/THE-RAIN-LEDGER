@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "THE RAIN LEDGER World Asset Manifest",
+  "description": "Provenance, technical and world-accuracy contract for production 3D assets.",
+  "type": "object",
+  "required": ["asset_id", "asset_type", "format", "source", "licence", "production_status", "world_accuracy"],
+  "properties": {
+    "asset_id": {"type": "string", "minLength": 1},
+    "asset_type": {"enum": ["building", "vehicle", "prop", "vegetation", "terrain", "character", "signage", "material", "sound"]},
+    "format": {"enum": ["glb", "gltf", "ktx2", "png", "jpeg", "webp", "wav", "ogg"]},
+    "source": {
+      "type": "object",
+      "required": ["creator", "source_url", "capture_date"],
+      "properties": {
+        "creator": {"type": "string"},
+        "source_url": {"type": ["string", "null"], "format": "uri"},
+        "capture_date": {"type": ["string", "null"], "format": "date"},
+        "viewpoint": {"type": ["string", "null"]},
+        "photogrammetry_method": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "licence": {
+      "type": "object",
+      "required": ["name", "evidence", "permitted_uses"],
+      "properties": {
+        "name": {"type": "string"},
+        "evidence": {"type": ["string", "null"]},
+        "permitted_uses": {"type": "array", "items": {"type": "string"}},
+        "attribution": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "production_status": {"enum": ["research_only", "selected_unlicensed", "licensed_pending_review", "approved_for_production", "rejected"]},
+    "world_accuracy": {
+      "type": "object",
+      "required": ["location_id", "verification_status"],
+      "properties": {
+        "location_id": {"type": "string"},
+        "verification_status": {"enum": ["unverified", "reference_matched", "locally_reviewed", "survey_aligned"]},
+        "coordinate_reference_system": {"type": ["string", "null"]},
+        "ground_sample_distance_m": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "reviewer": {"type": ["string", "null"]},
+        "reviewed_at": {"type": ["string", "null"], "format": "date"}
+      },
+      "additionalProperties": false
+    },
+    "rendering": {
+      "type": "object",
+      "properties": {
+        "lods": {"type": "array", "items": {"type": "string"}},
+        "texture_sets": {"type": "array", "items": {"type": "string"}},
+        "texture_resolution": {"type": "integer", "minimum": 256},
+        "pbr_workflow": {"enum": ["metallic_roughness", "specular_glossiness"]},
+        "collision_mesh": {"type": ["string", "null"]},
+        "lightmap_uv": {"type": ["boolean", "null"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
