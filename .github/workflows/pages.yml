@@ -30,7 +30,8 @@ jobs:
           persist-credentials: false
 
       - name: Configure Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        # v6.0.0
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
 
       - name: Validate public site and local links
         shell: bash
@@ -53,7 +54,8 @@ jobs:
           for name in required:
               path = root / name
               if not path.is_file() or path.stat().st_size == 0:
-                  raise SystemExit(f"Missing or empty public site asset: {name}")
+                  message = f"Missing or empty public site asset: {name}"
+                  raise SystemExit(message)
           if not (studio_root / "index.html").is_file():
               raise SystemExit("Missing World Studio entry point")
 
@@ -84,13 +86,25 @@ jobs:
                   if target.is_dir():
                       target = target / "index.html"
                   allowed = (root, studio_root)
-                  if not any(base == target or base in target.parents for base in allowed):
-                      errors.append(f"{html_file}: path escapes public directories: {value}")
+                  inside_allowed = any(
+                      base == target or base in target.parents
+                      for base in allowed
+                  )
+                  if not inside_allowed:
+                      errors.append(
+                          f"{html_file}: path escapes public directories"
+                          f": {value}"
+                      )
                   elif not target.is_file():
-                      errors.append(f"{html_file}: missing local target: {value}")
+                      errors.append(
+                          f"{html_file}: missing local target: {value}"
+                      )
           if errors:
               raise SystemExit("\n".join(errors))
-          print("Public pages, Studio entry point, assets and relative links validated.")
+          print(
+              "Public pages, Studio entry point, assets and "
+              "relative links validated."
+          )
           PY
 
       - name: Build public site artifact
@@ -112,7 +126,9 @@ jobs:
           test -s _site/sitemap.xml
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        # v5.0.1
+        uses: >-
+          actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
           path: _site
           include-hidden-files: true
@@ -130,4 +146,5 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        # v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
