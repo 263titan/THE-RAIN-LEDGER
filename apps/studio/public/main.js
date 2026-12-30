@@ -13,6 +13,7 @@ const demoEvents = [
 let events = [...demoEvents];
 let selectedLocation = locations[0];
 let showLabels = true;
+let seasonMode = "dry";
 let scene, camera, renderer, controls, worldGroup, environmentGroup, raycaster, pointer, keyLight, rimLight;
 const markerMeshes = new Map();
 const canvasHost = document.querySelector("#world-canvas");
@@ -129,10 +130,11 @@ function onWorldClick(event) {
 function applyEnvironmentAtmosphere(kind) {
   const profile = atmosphereProfiles[kind];
   if (!profile || !scene) return;
-  scene.fog = new THREE.FogExp2(profile.fogColor, profile.fog);
-  if (keyLight) { keyLight.color.setHex(profile.lightColor); keyLight.intensity = profile.lightIntensity; }
-  if (rimLight) { rimLight.color.setHex(profile.rimColor); rimLight.intensity = profile.rimIntensity; }
-  $("#world-coordinates").textContent = `${selectedLocation.environmentLabel} · ${profile.note}`;
+  const wetSeason = seasonMode === "wet";
+  scene.fog = new THREE.FogExp2(wetSeason ? 0x789b91 : profile.fogColor, profile.fog * (wetSeason ? 1.35 : 0.88));
+  if (keyLight) { keyLight.color.setHex(wetSeason ? 0xc8d9d0 : profile.lightColor); keyLight.intensity = profile.lightIntensity * (wetSeason ? 0.86 : 1.05); }
+  if (rimLight) { rimLight.color.setHex(wetSeason ? 0x75b5a7 : profile.rimColor); rimLight.intensity = profile.rimIntensity * (wetSeason ? 1.25 : 0.9); }
+  $("#world-coordinates").textContent = `${selectedLocation.environmentLabel} · ${seasonMode.toUpperCase()} SEASON · ${profile.note}`;
 }
 function selectLocation(id) {
   const location = locations.find((item) => item.id === id);
@@ -143,6 +145,7 @@ function selectLocation(id) {
   $("#selected-name").textContent = location.name;
   $("#selected-description").textContent = location.description;
   $("#world-coordinates").textContent = location.environmentLabel;
+  applyEnvironmentAtmosphere(location.environment);
   if (environmentGroup) {
     scene.remove(environmentGroup);
     environmentGroup.traverse((node) => { if (node.geometry) node.geometry.dispose(); if (node.material) { if (Array.isArray(node.material)) node.material.forEach((item) => item.dispose()); else node.material.dispose(); } });
@@ -309,6 +312,12 @@ $("#reset-camera").addEventListener("click", () => {
 });
 $("#zoom-in").addEventListener("click", () => { camera.position.multiplyScalar(0.86); });
 $("#zoom-out").addEventListener("click", () => { camera.position.multiplyScalar(1.16); });
+$("#season-toggle").addEventListener("click", (event) => {
+  seasonMode = seasonMode === "dry" ? "wet" : "dry";
+  event.currentTarget.textContent = `SEASON: ${seasonMode.toUpperCase()}`;
+  event.currentTarget.setAttribute("aria-pressed", String(seasonMode === "wet"));
+  applyEnvironmentAtmosphere(selectedLocation.environment);
+});
 $("#toggle-labels").addEventListener("click", (event) => {
   showLabels = !showLabels;
   markerMeshes.forEach(({ label }) => { label.visible = showLabels; });
