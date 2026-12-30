@@ -263,10 +263,10 @@ function buildFalls(g){
   for(const side of [-1,1]){addMesh(g,new THREE.BoxGeometry(4.2,4.2,14),mats.stone,side*5.2,1.9,1);
     for(let i=0;i<10;i++){const z=-6+i*1.45;tree(g,side*(7.35+(i%2)*.55),z,1.05+(i%3)*.12,[0x3e7048,0x47784e,0x568456][i%3]);tree(g,side*(6.7+(i%3)*.42),z+.48,.56,0x527e50);const shrub=addMesh(g,new THREE.IcosahedronGeometry(.48+(i%2)*.12,2),new THREE.MeshStandardMaterial({color:i%2?0x4e794c:0x63834e,roughness:1}),side*(5.1+(i%3)*.38),.36,z+.3);shrub.scale.y=.62;}
   }
-  const sheet=addMesh(g,new THREE.PlaneGeometry(7.3,4.5),new THREE.MeshStandardMaterial({color:0xb9d9d4,transparent:true,opacity:.82,side:THREE.DoubleSide,roughness:.2}),0,2,-.2);
+  addMesh(g,new THREE.PlaneGeometry(7.3,4.5),new THREE.MeshStandardMaterial({color:0xb9d9d4,transparent:true,opacity:.82,side:THREE.DoubleSide,roughness:.2}),0,2,-.2);
   addMesh(g,new THREE.BoxGeometry(8,1.1,3.2),mats.stone,0,0,1.7);
   addMesh(g,new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({color:0x397b83,roughness:.2}),0,-.08,5).rotation.x=-Math.PI/2;
-  for(let i=0;i<22;i++){const spray=addMesh(g,new THREE.SphereGeometry(.18+(i%3)*.06,10,8),new THREE.MeshBasicMaterial({color:0xc8d9d2,transparent:true,opacity:.2}),Math.sin(i*2)*4,.5+(i%5)*.5,.5+(i%6)*.5);}
+  for(let i=0;i<22;i++)addMesh(g,new THREE.SphereGeometry(.18+(i%3)*.06,10,8),new THREE.MeshBasicMaterial({color:0xc8d9d2,transparent:true,opacity:.2}),Math.sin(i*2)*4,.5+(i%5)*.5,.5+(i%6)*.5);
 }
 function buildScene(g,kind){
   if(kind==="great")return buildGreat(g);
@@ -274,7 +274,7 @@ function buildScene(g,kind){
   if(["harare","masvingo","mutare","gweru","bulawayo"].includes(kind))return city(g,kind);
   if(kind==="kariba"){const lake=addMesh(g,new THREE.PlaneGeometry(22,10),new THREE.MeshStandardMaterial({color:0x397d88,roughness:.18,metalness:.18}),0,.02,-4);lake.rotation.x=-Math.PI/2;hills(g,0x6c7550);for(let i=0;i<5;i++)tree(g,5+i*1.4,3+i*.5,.8,0x657d48);box(g,2,.18,1.7,4.2,.22,.38,mats.stone);return;}
   if(kind==="chivhu"){box(g,0,.02,0,22,.08,2.6,mats.asphalt);for(let i=0;i<6;i++){addShop(g,-8+i*3.1,-3.4,2.2,2.1,1.4,i%2?"brick":"stone",i);tree(g,-7+i*3.1,6,.7);}hills(g,0x7b815a);return;}
-  if(kind==="gokwe"){for(let i=0;i<5;i++)box(g,-8+i*4,.01,5,2.8,.04,4.8,i%2?mats.brickEarth:mats.plaster);for(let i=0;i<6;i++)addHouse(g,-7+i%3*6,-4+Math.floor(i/3)*3,1.8,1.8,["brick","metal","plaster"][i%3],i);box(g,3,.04,-1.5,1.4,.8,1.4,mats.stone);const tank=addMesh(g,new THREE.CylinderGeometry(.52,.52,.9,16),mats.roof,3,1,-1.5);for(let i=0;i<10;i++)tree(g,-10+i%5*5,7+Math.floor(i/5)*1.4,.65);return;}
+  if(kind==="gokwe"){for(let i=0;i<5;i++)box(g,-8+i*4,.01,5,2.8,.04,4.8,i%2?mats.brickEarth:mats.plaster);for(let i=0;i<6;i++)addHouse(g,-7+i%3*6,-4+Math.floor(i/3)*3,1.8,1.8,["brick","metal","plaster"][i%3],i);box(g,3,.04,-1.5,1.4,.8,1.4,mats.stone);addMesh(g,new THREE.CylinderGeometry(.52,.52,.9,16),mats.roof,3,1,-1.5);for(let i=0;i<10;i++)tree(g,-10+i%5*5,7+Math.floor(i/5)*1.4,.65);return;}
   const ground=addMesh(g,new THREE.PlaneGeometry(24,18,48,36),mats.pavement,0,-.12,0);ground.rotation.x=-Math.PI/2;const pts=[];for(let i=0;i<=80;i++){const x=-11+i*.275;pts.push(new THREE.Vector3(x,.02,Math.sin(x*.43)*1.6+Math.cos(x*.18)*.9+2.2));}g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,.16,8,false),mats.glass));hills(g);
 }
 export function createEnvironment(kind){const group=new THREE.Group();buildScene(group,kind);const grid=new THREE.GridHelper(24,24,0x49605a,0x354943);grid.position.y=-.09;grid.material.transparent=true;grid.material.opacity=.025;group.add(grid);return group;}
