@@ -69,7 +69,16 @@ jobs:
                           self.values.append(value)
 
           errors = []
-          for html_file in root.rglob("*.html"):
+          html_files = [
+              (path, root / path.relative_to(root))
+              for path in root.rglob("*.html")
+          ]
+          html_files.extend(
+              (path, root / "studio" / path.relative_to(studio_root))
+              for path in studio_root.rglob("*.html")
+          )
+          studio_mount = (root / "studio").resolve()
+          for html_file, deployed_file in html_files:
               parser = Links()
               parser.feed(html_file.read_text(encoding="utf-8"))
               for value in parser.values:
@@ -79,8 +88,7 @@ jobs:
                   relative = unquote(parsed.path)
                   if not relative:
                       continue
-                  target = (html_file.parent / relative).resolve()
-                  studio_mount = root / "studio"
+                  target = (deployed_file.parent / relative).resolve()
                   if target == studio_mount or studio_mount in target.parents:
                       target = studio_root / target.relative_to(studio_mount)
                   if target.is_dir():
