@@ -37,41 +37,7 @@ function makeLabel(text) {
   sprite.scale.set(3.1, 0.58, 1);
   return sprite;
 }
-function addTerrain() {
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(24, 18, 64, 48), new THREE.MeshStandardMaterial({ color: 0x293c39, roughness: 0.96, metalness: 0.02 }));
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -0.12;
-  worldGroup.add(ground);
-  const positions = ground.geometry.attributes.position;
-  for (let i = 0; i < positions.count; i += 1) {
-    const x = positions.getX(i);
-    const z = positions.getY(i);
-    positions.setZ(i, Math.sin(x * 0.55) * 0.12 + Math.cos(z * 0.4) * 0.1);
-  }
-  ground.geometry.computeVertexNormals();
 
-  const riverPoints = [];
-  for (let i = 0; i <= 80; i += 1) {
-    const x = -11 + i * 0.275;
-    riverPoints.push(new THREE.Vector3(x, 0.02, Math.sin(x * 0.43) * 1.6 + Math.cos(x * 0.18) * 0.9 + 2.2));
-  }
-  const river = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(riverPoints), 160, 0.16, 8, false), new THREE.MeshStandardMaterial({ color: 0x4d8282, roughness: 0.32, metalness: 0.25 }));
-  worldGroup.add(river);
-
-  const grid = new THREE.GridHelper(24, 36, 0x49605a, 0x354943);
-  grid.position.y = -0.1;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.22;
-  worldGroup.add(grid);
-
-  const hillMaterial = new THREE.MeshStandardMaterial({ color: 0x40564b, roughness: 1 });
-  [[-7, -2, 2.3], [-5, -4, 1.6], [6, -4, 2.8], [8, 1, 1.8], [0, 5, 2.2]].forEach(([x, z, size]) => {
-    const hill = new THREE.Mesh(new THREE.ConeGeometry(size, size * 1.8, 7), hillMaterial);
-    hill.position.set(x, size * 0.75 - 0.1, z);
-    hill.rotation.y = x * 0.2;
-    worldGroup.add(hill);
-  });
-}
 function addLocations() {
   locations.forEach((location) => {
     const group = new THREE.Group();
