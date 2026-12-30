@@ -178,8 +178,8 @@ function addHouse(g,x,z,w,d,style,index){
 }
 function addStreetLight(g,x,z){
   const poleMat=new THREE.MeshStandardMaterial({color:0x3c4442,metalness:.72,roughness:.35});
-  const pole=addMesh(g,new THREE.CylinderGeometry(.035,.055,2.8,8),poleMat,x,1.4,z);
-  const arm=box(g,x+.28,2.72,z,.58,.055,.06,poleMat);
+  addMesh(g,new THREE.CylinderGeometry(.035,.055,2.8,8),poleMat,x,1.4,z);
+  box(g,x+.28,2.72,z,.58,.055,.06,poleMat);
   const lamp=addMesh(g,new THREE.BoxGeometry(.25,.09,.16),new THREE.MeshStandardMaterial({color:0xffe4a6,emissive:0xffbd63,emissiveIntensity:.6}),x+.53,2.68,z);
   lamp.castShadow=false;
 }
@@ -254,17 +254,17 @@ function buildGreat(g){
     stone.rotation.y=-Math.atan2(nz-z,nx-x);
   }
   for(let i=0;i<40;i++){const a=i/40*Math.PI*2,b=(i+1)/40*Math.PI*2,x=Math.cos(a)*3.75,z=Math.sin(a)*2.35,nx=Math.cos(b)*3.75,nz=Math.sin(b)*2.35;const s=addMesh(g,new THREE.BoxGeometry(Math.hypot(nx-x,nz-z)+.04,.34,.42),mats.stone,(x+nx)/2,.18,(z+nz)/2);s.rotation.y=-Math.atan2(nz-z,nx-x);}
-  const tower=addMesh(g,new THREE.CylinderGeometry(.42,.78,2.25,16),mats.stone,0,1.12,.2);
+  addMesh(g,new THREE.CylinderGeometry(.42,.78,2.25,16),mats.stone,0,1.12,.2);
   for(let i=0;i<10;i++){const rock=addMesh(g,new THREE.IcosahedronGeometry(.7+(i%3)*.15,2),mats.stone,-9+(i%4)*1.7,.5+(i%2)*.3,-5+Math.floor(i/4)*2);rock.scale.set(1.2,.85,1);}
   for(let i=0;i<10;i++)tree(g,-10+(i%5)*5,5+Math.floor(i/5)*2,.65,0x657d48);
 }
 function buildFalls(g){
   const river=addMesh(g,new THREE.PlaneGeometry(22,5),new THREE.MeshStandardMaterial({color:0x4e9ca2,roughness:.18,metalness:.2}),0,.02,-4.5);river.rotation.x=-Math.PI/2;
-  for(const side of [-1,1]){const cliff=addMesh(g,new THREE.BoxGeometry(4.2,4.2,14),mats.stone,side*5.2,1.9,1);
+  for(const side of [-1,1]){addMesh(g,new THREE.BoxGeometry(4.2,4.2,14),mats.stone,side*5.2,1.9,1);
     for(let i=0;i<10;i++){const z=-6+i*1.45;tree(g,side*(7.35+(i%2)*.55),z,1.05+(i%3)*.12,[0x3e7048,0x47784e,0x568456][i%3]);tree(g,side*(6.7+(i%3)*.42),z+.48,.56,0x527e50);const shrub=addMesh(g,new THREE.IcosahedronGeometry(.48+(i%2)*.12,2),new THREE.MeshStandardMaterial({color:i%2?0x4e794c:0x63834e,roughness:1}),side*(5.1+(i%3)*.38),.36,z+.3);shrub.scale.y=.62;}
   }
   const sheet=addMesh(g,new THREE.PlaneGeometry(7.3,4.5),new THREE.MeshStandardMaterial({color:0xb9d9d4,transparent:true,opacity:.82,side:THREE.DoubleSide,roughness:.2}),0,2,-.2);
-  const gorge=addMesh(g,new THREE.BoxGeometry(8,1.1,3.2),mats.stone,0,0,1.7);
+  addMesh(g,new THREE.BoxGeometry(8,1.1,3.2),mats.stone,0,0,1.7);
   addMesh(g,new THREE.PlaneGeometry(8,8),new THREE.MeshStandardMaterial({color:0x397b83,roughness:.2}),0,-.08,5).rotation.x=-Math.PI/2;
   for(let i=0;i<22;i++){const spray=addMesh(g,new THREE.SphereGeometry(.18+(i%3)*.06,10,8),new THREE.MeshBasicMaterial({color:0xc8d9d2,transparent:true,opacity:.2}),Math.sin(i*2)*4,.5+(i%5)*.5,.5+(i%6)*.5);}
 }
