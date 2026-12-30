@@ -7,7 +7,8 @@
     "build": "esbuild public/main.js --bundle --format=esm --target=es2022 --minify --outfile=public/assets/studio.js"
   },
   "dependencies": {
-    "@babylonjs/core": "9.40.0"
+    "@babylonjs/core": "9.40.0",
+    "@babylonjs/loaders": "9.40.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

@@ -18,6 +18,13 @@ const fallback = {
   },
   tileIndex(coordinate, tileSize) { return Math.floor(coordinate / tileSize); },
   lodLevel(distance) { return distance < 80 ? 0 : distance < 220 ? 1 : distance < 600 ? 2 : 3; },
+  localEastMeters(originLat, originLon, lat, lon) {
+    const radians = Math.PI / 180;
+    return (lon - originLon) * radians * Math.cos(originLat * radians) * 6371008.8;
+  },
+  localNorthMeters(originLat, _originLon, lat) {
+    return (lat - originLat) * Math.PI / 180 * 6371008.8;
+  },
 };
 
 export async function loadWorldMath() {
@@ -34,6 +41,8 @@ export async function loadWorldMath() {
       distanceMeters: (a, b, c, d) => api.distance_meters(a, b, c, d),
       tileIndex: (coordinate, tileSize) => api.tile_index(coordinate, tileSize),
       lodLevel: (distance) => api.lod_level(distance),
+      localEastMeters: (originLat, originLon, lat, lon) => api.local_east_meters(originLat, originLon, lat, lon),
+      localNorthMeters: (originLat, originLon, lat) => api.local_north_meters(originLat, originLon, lat),
     };
   } catch {
     return { backend: "DETERMINISTIC JS FALLBACK", ...fallback };

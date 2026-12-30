@@ -63,6 +63,29 @@ pub extern "C" fn distance_meters(lat1: f64, lon1: f64, lat2: f64, lon2: f64) ->
     EARTH_MEAN_RADIUS_M * 2.0 * a.sqrt().atan2((1.0 - a).sqrt())
 }
 
+
+/// Local east offset in metres using a small-area equirectangular projection.
+#[unsafe(no_mangle)]
+pub extern "C" fn local_east_meters(origin_lat: f64, origin_lon: f64, lat: f64, lon: f64) -> f64 {
+    if !origin_lat.is_finite() || !origin_lon.is_finite() || !lat.is_finite() || !lon.is_finite()
+        || origin_lat.abs() > 90.0 || lat.abs() > 90.0
+        || origin_lon.abs() > 180.0 || lon.abs() > 180.0 {
+        return f64::NAN;
+    }
+    let radians = std::f64::consts::PI / 180.0;
+    (lon - origin_lon) * radians * (origin_lat * radians).cos() * EARTH_MEAN_RADIUS_M
+}
+
+/// Local north offset in metres using a small-area equirectangular projection.
+#[unsafe(no_mangle)]
+pub extern "C" fn local_north_meters(origin_lat: f64, origin_lon: f64, lat: f64) -> f64 {
+    if !origin_lat.is_finite() || !origin_lon.is_finite() || !lat.is_finite()
+        || origin_lat.abs() > 90.0 || lat.abs() > 90.0 || origin_lon.abs() > 180.0 {
+        return f64::NAN;
+    }
+    (lat - origin_lat) * std::f64::consts::PI / 180.0 * EARTH_MEAN_RADIUS_M
+}
+
 /// Signed tile coordinate for local-metre or projected coordinates.
 #[unsafe(no_mangle)]
 pub extern "C" fn tile_index(coordinate: f64, tile_size: f64) -> i32 {
@@ -96,6 +119,14 @@ mod tests {
         let reverse = distance_meters(-18.0, 32.0, -17.8, 31.0);
         assert!((forward - reverse).abs() < 0.0001);
         assert!(forward > 0.0);
+    }
+
+    #[test]
+    fn local_projection_is_zero_at_origin_and_has_expected_direction() {
+        assert!(local_east_meters(-17.827, 31.045, -17.827, 31.045).abs() < 1e-9);
+        assert!(local_north_meters(-17.827, 31.045, -17.827).abs() < 1e-9);
+        assert!(local_east_meters(-17.827, 31.045, -17.827, 31.046) > 0.0);
+        assert!(local_north_meters(-17.827, 31.045, -17.826) > 0.0);
     }
 
     #[test]

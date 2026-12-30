@@ -8,7 +8,7 @@ World Studio is being developed as a first-person, research-led Zimbabwean story
 - Rust world mathematics compiles to WebAssembly for deterministic terrain functions, geodesic distance, tile indexing and level-of-detail decisions. A deterministic JavaScript fallback keeps the preview usable if the WASM asset is unavailable.
 - Python story intelligence provides read-only location context, approved-event counts, proposed-event separation and visual-accuracy warnings.
 - JavaScript modules coordinate the player camera, world streaming, lighting, materials, traffic and story UI.
-- glTF/GLB plus PBR assets are the intended path for licensed photogrammetry, authored architecture, vehicles, characters, props and interiors.
+- glTF/GLB plus PBR assets are the intended path for licensed photogrammetry, authored architecture, vehicles, characters, props and interiors. The pinned Babylon glTF loader and manifest-gated asset streamer are now part of the runtime build.
 
 ## Current controls
 
@@ -21,6 +21,12 @@ World Studio is being developed as a first-person, research-led Zimbabwean story
 ## Build and deploy
 
 The GitHub Pages workflow compiles the Rust world-math crate to wasm32-unknown-unknown, then publishes the WASM module alongside the static Studio app. Babylon.js and esbuild are version-pinned in the Studio package manifest and bundled into a self-hosted browser module. This is an early playable architecture foundation, not a photogrammetric or survey-accurate reconstruction.
+
+## Harare CBD geospatial reference
+
+`public/data/harare-cbd.geo.json` records sourced WGS84 landmark anchors and the documented CBD grid morphology. It is deliberately not a fabricated road network: current road-centreline polylines, parcel footprints and survey-aligned elevations must be imported and validated before the scene is described as geographically accurate. The Harare Master Plan identifies a 90-degree CBD grid, Jacaranda-lined CBD/Avenues streets and a mix of historic low-rise and high-rise buildings. OSM-derived reference data must retain OpenStreetMap attribution and ODbL compliance.
+
+The asset streamer loads only GLB entries explicitly marked `approved_for_production`, with licence evidence and safe relative paths. The asset catalog is intentionally empty until real assets are cleared for use.
 
 ## Accuracy and asset rights
 
