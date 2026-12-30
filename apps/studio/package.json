@@ -1,0 +1,18 @@
+{
+  "name": "@rain-ledger/world-studio",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run typecheck && esbuild public/main.js --bundle --format=esm --target=es2022 --minify --outfile=public/assets/studio.js",
+    "typecheck": "tsc --noEmit --project tsconfig.json"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.40.0",
+    "@babylonjs/loaders": "9.40.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2"
+  }
+}

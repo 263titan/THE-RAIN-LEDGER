@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "location_id": "harare-cbd",
+  "title": "Harare CBD geospatial reference",
+  "coordinate_reference_system": "EPSG:4326",
+  "coordinate_order": "latitude,longitude",
+  "local_projection": "equirectangular_local_tangent_approximation",
+  "origin": {
+    "latitude": -17.8270051,
+    "longitude": 31.0454224,
+    "name": "Mbuya Nehanda Statue",
+    "source": "https://contestedhistories.org/wp-content/uploads/Zimbabwe_-Mbuya-Nehanda-Statue-in-Harare-1.pdf",
+    "verification": "published_coordinate_reference"
+  },
+  "licensing": {
+    "street_network": "OpenStreetMap contributors, ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "data_policy": "Store imported OSM extracts with attribution and preserve ODbL obligations. This reference file is not a complete road or building-footprint dataset."
+  },
+  "reference_anchors": [
+    {
+      "id": "mbuya-nehanda-statue",
+      "name": "Mbuya Nehanda Statue",
+      "latitude": -17.8270051,
+      "longitude": 31.0454224,
+      "feature_type": "heritage_monument",
+      "verification": "published_coordinate_reference",
+      "source": "https://contestedhistories.org/wp-content/uploads/Zimbabwe_-Mbuya-Nehanda-Statue-in-Harare-1.pdf"
+    },
+    {
+      "id": "reserve-bank-zimbabwe",
+      "name": "Reserve Bank of Zimbabwe",
+      "latitude": -17.82615,
+      "longitude": 31.04947,
+      "feature_type": "commercial_landmark",
+      "verification": "openstreetmap_derived_reference",
+      "source": "https://mapcarta.com/W225753359"
+    },
+    {
+      "id": "africa-unity-square",
+      "name": "Africa Unity Square",
+      "latitude": -17.82932,
+      "longitude": 31.05203,
+      "feature_type": "public_park",
+      "verification": "openstreetmap_derived_reference",
+      "source": "https://mapcarta.com/W25821085"
+    },
+    {
+      "id": "old-mutual-centre",
+      "name": "Old Mutual Centre",
+      "latitude": -17.8294,
+      "longitude": 31.05352,
+      "feature_type": "commercial_landmark",
+      "verification": "openstreetmap_derived_reference",
+      "source": "https://mapcarta.com/W136597762"
+    }
+  ],
+  "street_network": {
+    "status": "named_alignment_reference_only",
+    "geometry_imported": false,
+    "note": "Street names and city-grid morphology are documented, but surveyed road centreline polylines and current building footprints have not yet been imported. Do not generate navigation geometry from street names alone.",
+    "documented_form": "The Harare Master Plan describes the CBD as a 90-degree grid.",
+    "source": "https://cityofhararemasterplan.com/wp-content/uploads/2024/12/782706025-HARARE-MASTER-PLAN-FINAL-DOCUMENT.pdf",
+    "named_roads": [
+      "Samora Machel Avenue",
+      "Julius Nyerere Way",
+      "Robert Mugabe Road",
+      "Nelson Mandela Avenue",
+      "Jason Moyo Avenue",
+      "First Street",
+      "Second Street",
+      "Third Street",
+      "Fourth Street",
+      "Fifth Street",
+      "Sixth Street",
+      "Seventh Street",
+      "George Silundika Avenue",
+      "Speke Avenue",
+      "Angwa Street",
+      "Rezende Street",
+      "Robson Manyika Avenue"
+    ]
+  },
+  "urban_character": {
+    "jacaranda_street_trees": true,
+    "historic_building_conservation_reference": true,
+    "reserve_bank_reference_height_floors": 28,
+    "source": "https://cityofhararemasterplan.com/wp-content/uploads/2024/12/782706025-HARARE-MASTER-PLAN-FINAL-DOCUMENT.pdf",
+    "accuracy_note": "These are city-level character references, not verified parcel-level building dimensions or current facade surveys."
+  },
+  "asset_readiness": {
+    "production_glb_assets_imported": false,
+    "photogrammetry_imported": false,
+    "building_footprints_imported": false,
+    "road_centrelines_imported": false
+  }
+}

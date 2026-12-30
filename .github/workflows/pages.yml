@@ -7,6 +7,13 @@ on:
     paths:
       - "site/**"
       - "apps/studio/public/**"
+      - "apps/studio/package.json"
+      - "apps/studio/public/data/**"
+      - "apps/studio/visual/**"
+      - "crates/world-math-engine/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
       - ".github/workflows/pages.yml"
   pull_request:
   workflow_dispatch:
@@ -32,6 +39,34 @@ jobs:
       - name: Configure Pages
         # v6.0.0
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+
+      - name: Install Rust toolchain for world mathematics
+        uses: actions-rust-lang/setup-rust-toolchain@23c10d771b62557e99cde09d24786a05f5cc582d
+        with:
+          toolchain: 1.101.0
+          cache: true
+
+      - name: Compile Rust world mathematics to WebAssembly
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup target add wasm32-unknown-unknown
+          cargo build --locked -p rain-ledger-world-math \
+            --target wasm32-unknown-unknown --release
+
+      - name: Set up Node.js for the bundled world runtime
+        uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f
+        with:
+          node-version: 26.15.1
+
+      - name: Install and bundle the Babylon.js world runtime
+        shell: bash
+        # zizmor: ignore[adhoc-packages] -- private app bundling only; no package is published.
+        run: | # zizmor: ignore[adhoc-packages]
+          set -euo pipefail
+          npm install --prefix apps/studio --package-lock=false \
+            --no-audit --no-fund
+          npm run --prefix apps/studio build
 
       - name: Validate public site and local links
         shell: bash
@@ -123,6 +158,9 @@ jobs:
           mkdir -p _site/studio
           cp -a site/. _site/
           cp -a apps/studio/public/. _site/studio/
+          mkdir -p _site/studio/assets
+          cp target/wasm32-unknown-unknown/release/rain_ledger_world_math.wasm \
+            _site/studio/assets/world-math.wasm
           touch _site/.nojekyll
           test -s _site/index.html
           test -s _site/story/index.html

@@ -17,14 +17,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./styles.css">
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
-        }
-      }
-    </script>
   </head>
   <body>
     <div class="app-shell">
@@ -60,12 +52,13 @@
         <section class="world-panel" aria-label="Interactive three-dimensional story world">
           <div class="world-label"><span class="eyebrow">ZIMBABWE / ENVIRONMENT ATLAS</span><strong id="world-title">THE FLOODPLAIN</strong></div>
           <div id="world-canvas" role="img" aria-label="Interactive 3D model of a fictional Zimbabwean landscape. Drag to orbit and scroll to zoom."></div>
-          <div class="world-controls"><span>DRAG TO ORBIT</span><span>SCROLL TO ZOOM</span><span>SELECT A PLACE TO EXPLORE ITS ENVIRONMENT</span></div>
+          <div class="world-controls"><span>CLICK WORLD · WASD TO WALK</span><span>MOUSE TO LOOK · EXPLORE AT STREET LEVEL</span><span>EXPLORE A RESEARCH-LED STORY WORLD</span></div>
           <div class="world-coordinates" id="world-coordinates">17°49' S · 31°03' E / FICTIONALIZED</div>
           <div class="world-tools">
             <button id="zoom-in" type="button" aria-label="Zoom in">＋</button>
             <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
             <button id="season-toggle" type="button" aria-pressed="false">SEASON: DRY</button>
+            <button id="time-toggle" type="button" aria-pressed="false">TIME: DAY</button>
             <button id="toggle-labels" type="button" aria-pressed="true">LABELS ON</button>
           </div>
           <div class="selection-card" id="selection-card">
@@ -113,6 +106,6 @@
       </form>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./assets/studio.js"></script>
   </body>
 </html>
