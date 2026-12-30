@@ -1,4 +1,4 @@
-/* global document, navigator, window, console */
+/* global document, navigator, window */
 import {
   Color3, DirectionalLight, Engine, HemisphericLight, MeshBuilder,
   PBRMaterial, PointLight, Scene, ShadowGenerator, StandardMaterial,

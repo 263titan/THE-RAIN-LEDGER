@@ -95,9 +95,7 @@ def build_world_context(location_id: str, snapshot: dict[str, Any]) -> dict[str,
     )
     approved = [event for event in relevant if event.get("canon_status") == "canon"]
     proposed = [
-        event
-        for event in relevant
-        if event.get("canon_status") in {"proposed", "non_canon"}
+        event for event in relevant if event.get("canon_status") in {"proposed", "non_canon"}
     ]
     return {
         "location": dict(location),
