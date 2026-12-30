@@ -44,25 +44,31 @@ jobs:
           python-version: "3.15.3"
 
       - name: Verify Python
-        if: steps.python.outputs.has_python == 'true'
+        if: >-
+          steps.python.outputs.has_python == 'true'
         run: python --version
 
       - name: Install Ruff
-        if: steps.python.outputs.has_python == 'true'
+        if: >-
+          steps.python.outputs.has_python == 'true'
         run: >-
           python -m pip install --disable-pip-version-check --no-cache-dir
           ruff==0.17.8
 
       - name: Lint Python
-        if: steps.python.outputs.has_python == 'true'
+        if: >-
+          steps.python.outputs.has_python == 'true'
         run: ruff check .
 
       - name: Check Python formatting
-        if: steps.python.outputs.has_python == 'true'
+        if: >-
+          steps.python.outputs.has_python == 'true'
         run: ruff format --check .
 
       - name: Run Python AI tests
-        if: steps.python.outputs.has_python == 'true' && hashFiles('ai/tests/test_*.py') != ''
+        if: >-
+          steps.python.outputs.has_python == 'true' &&
+          hashFiles('ai/tests/test_*.py') != ''
         working-directory: ai
         env:
           PYTHONPATH: .
