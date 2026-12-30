@@ -360,18 +360,53 @@ function buildLandscape(scene, root, shadows, location, math) {
 
 export async function createWorldRenderer(canvas, callbacks = {}) {
   let engine;
+  let renderCanvas = canvas;
   let engineName = "WEBGL 2";
+  let webgpuError;
+
   if (navigator.gpu) {
     try {
-      const webgpu = new WebGPUEngine(canvas, { antialias: true, adaptToDeviceRatio: true });
+      const webgpu = new WebGPUEngine(renderCanvas, {
+        antialias: true,
+        adaptToDeviceRatio: true,
+      });
       await webgpu.initAsync();
       engine = webgpu;
       engineName = "WEBGPU";
     } catch (error) {
-      console.warn("WebGPU unavailable; falling back to WebGL 2", error);
+      webgpuError = error;
+      console.warn("WebGPU unavailable; creating a fresh canvas for WebGL 2 fallback.", error);
+
+      // A canvas can only own one graphics context type. WebGPUEngine may
+      // already have acquired its WebGPU context before initAsync rejects,
+      // making WebGL context creation on that same canvas impossible.
+      // Replace it before asking Babylon for a WebGL 2 context.
+      const fallbackCanvas = renderCanvas.cloneNode(false);
+      renderCanvas.replaceWith(fallbackCanvas);
+      renderCanvas = fallbackCanvas;
     }
   }
-  if (!engine) engine = new Engine(canvas, true, { antialias: true, stencil: true, preserveDrawingBuffer: false });
+
+  if (!engine) {
+    try {
+      engine = new Engine(renderCanvas, true, {
+        antialias: true,
+        stencil: true,
+        preserveDrawingBuffer: false,
+        powerPreference: "high-performance",
+      });
+    } catch (error) {
+      const webgpuMessage = webgpuError instanceof Error
+        ? webgpuError.message
+        : webgpuError ? String(webgpuError) : "not available";
+      const webglMessage = error instanceof Error ? error.message : String(error);
+      throw new Error(
+        "3D graphics could not start. WebGPU: " + webgpuMessage
+        + ". WebGL 2: " + webglMessage,
+        { cause: error },
+      );
+    }
+  }
   const scene = new Scene(engine);
   const assetStreamer = createAssetStreamer(scene);
   scene.collisionsEnabled = true;
@@ -394,7 +429,7 @@ export async function createWorldRenderer(canvas, callbacks = {}) {
   shadows.setDarkness(0.28);
   const camera = new UniversalCamera("player-camera", new Vector3(0, 1.75, -48), scene);
   camera.setTarget(new Vector3(0, 1.7, 0));
-  camera.attachControl(canvas, true);
+  camera.attachControl(renderCanvas, true);
   camera.speed = 0.34;
   camera.angularSensibility = 3000;
   camera.inertia = 0.76;
