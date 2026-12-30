@@ -142,7 +142,9 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
                     "proposed",
                     "non_canon",
                 }:
-                    raise ValueError("The public event API cannot create or promote approved canon.")
+                    raise ValueError(
+                        "The public event API cannot create or promote approved canon."
+                    )
                 snapshot = STORE.publish(event)
                 self._send_json(201, {"event": event.to_dict(), "revision": snapshot["revision"]})
                 return
@@ -181,7 +183,7 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
         self.end_headers()
         revision = STORE.snapshot()["revision"]
         self.wfile.write(
-            f"event: ready\ndata: {json.dumps({'revision': revision})}\n\n".encode("utf-8")
+            f"event: ready\ndata: {json.dumps({'revision': revision})}\n\n".encode()
         )
         self.wfile.flush()
         while True:
@@ -192,7 +194,7 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
                 continue
             for _, event in batch:
                 payload = json.dumps(event.to_dict(), ensure_ascii=False)
-                self.wfile.write(f"event: story-event\ndata: {payload}\n\n".encode("utf-8"))
+                self.wfile.write(f"event: story-event\ndata: {payload}\n\n".encode())
             self.wfile.flush()
 
 
