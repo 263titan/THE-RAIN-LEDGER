@@ -24,17 +24,26 @@ The GitHub Pages workflow compiles the Rust world-math crate to wasm32-unknown-u
 
 ## Harare CBD geospatial reference
 
-`public/data/harare-cbd.geo.json` records sourced WGS84 landmark anchors and documented CBD grid morphology. It is not a fabricated road network: road-centreline polylines, parcel footprints and survey-aligned elevations must be imported and validated before the scene is described as geographically accurate. The Harare Master Plan identifies a 90-degree CBD grid, Jacaranda-lined CBD/Avenues streets and a mix of historic low-rise and high-rise buildings. OSM-derived data must retain attribution and ODbL compliance.
+`public/data/harare-cbd.geo.json` records sourced WGS84 landmark anchors and documented CBD grid morphology. It is not a fabricated road network: road-centreline polylines, parcel footprints and survey-aligned elevations must be imported and validated before the scene is described as geographically accurate.
 
-The OSM extraction and validation workflow is documented in [Harare CBD geodata ingestion](../../docs/world-studio/harare-geodata-ingestion.md). It preserves source IDs and tags, rejects incomplete/out-of-bounds ways and emits a provenance manifest. OSM geometry is a mapped reference, not survey-grade truth.
+The Harare Master Plan identifies a 90-degree CBD grid, Jacaranda-lined CBD/Avenues streets and a mix of historic low-rise and high-rise buildings. OSM-derived data must retain attribution and ODbL compliance.
 
-The asset streamer loads only GLB entries explicitly marked `approved_for_production`, with licence evidence and safe relative paths. The asset catalog is intentionally empty until real assets are cleared for use.
+The OSM extraction and validation workflow is documented in
+[Harare CBD geodata ingestion](../../docs/world-studio/harare-geodata-ingestion.md).
+It preserves source IDs and tags, rejects incomplete/out-of-bounds ways and emits a
+provenance manifest. OSM geometry is a mapped reference, not survey-grade truth.
+
+The asset streamer loads only GLB entries explicitly marked `approved_for_production`,
+with licence evidence and safe relative paths. The asset catalog is intentionally empty
+until real assets are cleared for use.
 
 ## Accuracy and asset rights
 
 Procedural buildings are architectural studies, not verified reproductions of named buildings. No real shop names, official insignia, transport liveries, private addresses or unlicensed stock assets are introduced.
 
-Production assets must include a complete `apps/studio/visual/asset-pipeline.schema.json` manifest with provenance, licence evidence, location verification, LODs, texture sets and collision metadata.
+Production assets must include a complete
+`apps/studio/visual/asset-pipeline.schema.json` manifest with provenance, licence evidence,
+location verification, LODs, texture sets and collision metadata.
 
 ## Local development
 

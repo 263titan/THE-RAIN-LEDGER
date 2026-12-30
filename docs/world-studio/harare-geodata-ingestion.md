@@ -20,7 +20,10 @@ To use a previously downloaded Overpass JSON response instead of making a networ
 PYTHONPATH=ai python -m rain_ledger_ai.osm_import --input /path/to/overpass-response.json
 ```
 
-The importer writes `apps/studio/public/data/harare-cbd-osm.geojson` and its adjacent `harare-cbd-osm.manifest.json`. It preserves OSM way IDs, tags, versions and timestamps. Coordinates remain longitude/latitude in WGS84; the Rust spatial layer is responsible for local-metre conversion.
+The importer writes `apps/studio/public/data/harare-cbd-osm.geojson` and its adjacent
+`harare-cbd-osm.manifest.json`. It preserves OSM way IDs, tags, versions and timestamps.
+Coordinates remain longitude/latitude in WGS84; the Rust spatial layer is responsible for
+local-metre conversion.
 
 ## Validation rules
 

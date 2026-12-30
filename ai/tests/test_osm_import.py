@@ -43,7 +43,10 @@ def test_closed_building_way_becomes_polygon() -> None:
         {"lat": -17.831, "lon": 31.041},
         {"lat": -17.83, "lon": 31.04},
     ]
-    feature = element_to_feature({"id": 202, "tags": {"building": "yes"}, "geometry": ring}, BBOX)
+    feature = element_to_feature(
+        {"id": 202, "tags": {"building": "yes"}, "geometry": ring},
+        BBOX,
+    )
     assert feature is not None
     assert feature["geometry"]["type"] == "Polygon"
     assert feature["properties"]["feature_kind"] == "building_footprint"
@@ -56,7 +59,11 @@ def test_open_building_ring_is_rejected() -> None:
         {"lat": -17.831, "lon": 31.041},
         {"lat": -17.831, "lon": 31.04},
     ]
-    assert element_to_feature({"id": 303, "tags": {"building": "yes"}, "geometry": ring}, BBOX) is None
+    feature = element_to_feature(
+        {"id": 303, "tags": {"building": "yes"}, "geometry": ring},
+        BBOX,
+    )
+    assert feature is None
 
 
 def test_geometry_outside_selection_bbox_is_rejected() -> None:

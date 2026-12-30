@@ -158,7 +158,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--west", type=float, default=DEFAULT_BBOX[1])
     parser.add_argument("--north", type=float, default=DEFAULT_BBOX[2])
     parser.add_argument("--east", type=float, default=DEFAULT_BBOX[3])
-    parser.add_argument("--input", type=Path, help="Validate/convert a saved Overpass JSON response.")
+    parser.add_argument(
+        "--input",
+        type=Path,
+        help="Validate/convert a saved Overpass JSON response.",
+    )
     return parser.parse_args()
 
 
