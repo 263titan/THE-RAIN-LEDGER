@@ -9,7 +9,7 @@ A browser-based interactive 3D story-world explorer. The first scene is a delibe
 2. Open `http://localhost:4173`.
 3. Start the Python API from the repository root:
    `PYTHONPATH=ai python -m rain_ledger_ai.server`
-4. For same-origin local use, proxy `/api` to `http://127.0.0.1:8787`. For a separate API origin, set `window.RAIN_LEDGER_API` before the module loads.
+4. The browser automatically connects to `http://127.0.0.1:8787` when served from localhost. For another API origin, set `window.RAIN_LEDGER_API` before the module loads; allow that origin through `RAIN_LEDGER_ALLOWED_ORIGINS`.
 
 The 3D scene uses Three.js 0.188.0 and OrbitControls from a pinned jsDelivr ESM distribution. It runs without model credentials and starts with clearly identified sample events.
 
@@ -25,7 +25,7 @@ The 3D scene uses Three.js 0.188.0 and OrbitControls from a pinned jsDelivr ESM 
 
 The local API exposes `GET /api/health`, `GET /api/snapshot`, `GET /api/events` (SSE), `POST /api/events` and `POST /api/narrate`.
 
-The development server binds to loopback only. Do not expose it directly to the internet. A production deployment must place it behind authenticated HTTPS infrastructure and configure allowed origins, authentication, rate limits and durable storage.
+The development server binds to loopback only and keeps events in memory. Do not expose it directly to the internet. A production deployment must place it behind authenticated HTTPS infrastructure and configure allowed origins, authentication, rate limits and durable storage.
 
 An OpenAI-compatible chat-completions provider can be configured server-side with:
 
