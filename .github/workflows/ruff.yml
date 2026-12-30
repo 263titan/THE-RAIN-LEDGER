@@ -26,28 +26,44 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Detect Python sources
+        id: python
+        shell: bash
+        run: |
+          if find . -type f -name '*.py' -not -path './.git/*' -not -path '*/.venv/*' -print -quit | grep -q .; then
+            echo "has_python=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_python=false" >> "$GITHUB_OUTPUT"
+            echo "No Python source files found; Ruff and Python tests are skipped."
+          fi
+
       - name: Set up Python 3.15.3
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.python.outputs.has_python == 'true'
+        uses: >-
+          actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.15.3"
 
       - name: Verify Python
+        if: steps.python.outputs.has_python == 'true'
         run: python --version
 
       - name: Install Ruff
+        if: steps.python.outputs.has_python == 'true'
         run: >-
           python -m pip install --disable-pip-version-check --no-cache-dir
           ruff==0.17.8
 
-      - name: Lint Python AI
-        working-directory: ai
-        run: ruff check rain_ledger_ai tests
+      - name: Lint Python
+        if: steps.python.outputs.has_python == 'true'
+        run: ruff check .
 
       - name: Check Python formatting
-        working-directory: ai
-        run: ruff format --check rain_ledger_ai tests
+        if: steps.python.outputs.has_python == 'true'
+        run: ruff format --check .
 
       - name: Run Python AI tests
+        if: steps.python.outputs.has_python == 'true' && hashFiles('ai/tests/test_*.py') != ''
         working-directory: ai
         env:
           PYTHONPATH: .
