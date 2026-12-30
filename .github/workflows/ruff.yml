@@ -1,5 +1,5 @@
 ---
-name: Ruff
+name: Ruff and Python AI tests
 
 on:
   push:
@@ -16,10 +16,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint:
-    name: Ruff 0.17.8
+  python:
+    name: Python 3.15.3 / Ruff 0.17.8 / AI tests
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,13 +34,24 @@ jobs:
             echo "has_python=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_python=false" >> "$GITHUB_OUTPUT"
-            echo "No Python source files found; Ruff is skipped."
+            echo "No Python source files found; Ruff and Python tests are skipped."
           fi
+
+      - name: Set up Python 3.15.3
+        if: steps.python.outputs.has_python == 'true'
+        uses: >-
+          actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15.3"
+
+      - name: Verify Python
+        if: steps.python.outputs.has_python == 'true'
+        run: python --version
 
       - name: Install Ruff
         if: steps.python.outputs.has_python == 'true'
         run: >-
-          python3 -m pip install --disable-pip-version-check --no-cache-dir
+          python -m pip install --disable-pip-version-check --no-cache-dir
           ruff==0.17.8
 
       - name: Lint Python
@@ -50,3 +61,10 @@ jobs:
       - name: Check Python formatting
         if: steps.python.outputs.has_python == 'true'
         run: ruff format --check .
+
+      - name: Run Python AI tests
+        if: steps.python.outputs.has_python == 'true' && hashFiles('ai/tests/test_*.py') != ''
+        working-directory: ai
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -v
