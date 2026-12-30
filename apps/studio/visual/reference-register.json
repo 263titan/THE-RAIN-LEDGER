@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "project": "THE RAIN LEDGER",
+  "collection": "Zimbabwe Environment Realism — Stage 2",
+  "policy": "Selected search results are reference candidates only. Do not download, edit, embed, redistribute, or ship them until Adobe Stock licensing is confirmed.",
+  "references": [
+    {
+      "asset_id": "336407276",
+      "title": "Panorama view with dramatic clouds and waterfall at Victoria Falls on the Zambezi River, Zimbabwe, Zambia.",
+      "environment": "victoria-falls",
+      "intended_use": [
+        "waterfall profile",
+        "gorge scale",
+        "sky and mist atmosphere"
+      ],
+      "source": "Adobe Stock",
+      "media_type": "image/jpeg",
+      "status": "selected_unlicensed",
+      "production_use": false,
+      "creator": "unknown_pending_licence_record",
+      "capture_date": "unknown",
+      "viewpoint": "as described in asset title; not independently verified",
+      "licence": "not_purchased_or_verified",
+      "licence_evidence": null,
+      "attribution_requirements": "pending licence terms",
+      "verification_status": "catalogue_metadata_only",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "asset_id": "339843662",
+      "title": "Sunset over Victoria Falls with orange sky",
+      "environment": "victoria-falls",
+      "intended_use": [
+        "late-day colour study",
+        "seasonal lighting comparison"
+      ],
+      "source": "Adobe Stock",
+      "media_type": "image/jpeg",
+      "status": "selected_unlicensed",
+      "production_use": false,
+      "creator": "unknown_pending_licence_record",
+      "capture_date": "unknown",
+      "viewpoint": "as described in asset title; not independently verified",
+      "licence": "not_purchased_or_verified",
+      "licence_evidence": null,
+      "attribution_requirements": "pending licence terms",
+      "verification_status": "catalogue_metadata_only",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "asset_id": "519743880",
+      "title": "The iconic Victoria Falls, aka Mosi-Oa-Tunya waterfall, view from the Zimbabwe side with a rainbow.",
+      "environment": "victoria-falls",
+      "intended_use": [
+        "Zimbabwe-side viewpoint",
+        "rainbow and spray reference"
+      ],
+      "source": "Adobe Stock",
+      "media_type": "image/jpeg",
+      "status": "selected_unlicensed",
+      "production_use": false,
+      "creator": "unknown_pending_licence_record",
+      "capture_date": "unknown",
+      "viewpoint": "as described in asset title; not independently verified",
+      "licence": "not_purchased_or_verified",
+      "licence_evidence": null,
+      "attribution_requirements": "pending licence terms",
+      "verification_status": "catalogue_metadata_only",
+      "reviewed_at": "2026-12-30"
+    },
+    {
+      "asset_id": "68820845",
+      "title": "Victoria Falls",
+      "environment": "victoria-falls",
+      "intended_use": [
+        "panoramic waterfall composition"
+      ],
+      "source": "Adobe Stock",
+      "media_type": "image/jpeg",
+      "status": "selected_unlicensed",
+      "production_use": false,
+      "creator": "unknown_pending_licence_record",
+      "capture_date": "unknown",
+      "viewpoint": "as described in asset title; not independently verified",
+      "licence": "not_purchased_or_verified",
+      "licence_evidence": null,
+      "attribution_requirements": "pending licence terms",
+      "verification_status": "catalogue_metadata_only",
+      "reviewed_at": "2026-12-30"
+    }
+  ],
+  "provenance_requirements": {
+    "required_for_every_asset": [
+      "asset_id_or_stable_identifier",
+      "title_or_subject",
+      "source_or_creator",
+      "capture_date_or_unknown",
+      "viewpoint_or_location_scope",
+      "licence_name_and_version",
+      "licence_evidence_or_purchase_record",
+      "permitted_uses",
+      "attribution_requirements",
+      "verification_status",
+      "reviewed_at"
+    ],
+    "rule": "Unknown values must be recorded as unknown, never inferred. Unlicensed assets remain excluded from production.",
+    "current_selected_asset_note": "The four selected Adobe Stock references below remain selected_unlicensed; no production use is permitted."
+  }
+}

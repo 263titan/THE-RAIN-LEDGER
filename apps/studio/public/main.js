@@ -1,14 +1,10 @@
 /* global window, document, performance, requestAnimationFrame, crypto, EventSource */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { locations, createEnvironment, atmosphereProfiles } from "./environments.js";
 
 const LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const API_BASE = (window.RAIN_LEDGER_API || (LOCAL_HOST ? "http://127.0.0.1:8787" : "")).replace(/\/$/, "");
-const locations = [
-  { id: "floodplain", name: "THE FLOODPLAIN", short: "Lowland / water route", description: "A lowland crossed by old water routes and newer boundaries.", position: [-4, 0.3, 1], color: 0x9b8060, size: 1.05 },
-  { id: "archive", name: "THE ARCHIVE", short: "Records / memory", description: "A guarded record room where the past is catalogued, not settled.", position: [0.2, 0.45, -1.5], color: 0x9d9a7a, size: 0.82 },
-  { id: "ridge", name: "THE RIDGE", short: "High ground / signal", description: "A high point overlooking the valley and the routes below.", position: [3.8, 1.3, -0.5], color: 0x7e9a8d, size: 0.95 },
-];
 const demoEvents = [
   { event_id: "demo-001", title: "The signal returns", description: "A signal appears in the rain ledger once more.", event_type: "signal", occurred_at: "2038-03-12T08:00:00Z", location_id: "ridge", canon_status: "non_canon", character_ids: [], scene_id: null },
   { event_id: "demo-002", title: "A page out of place", description: "A page is found where the record says none should remain.", event_type: "discovery", occurred_at: "2038-03-13T10:30:00Z", location_id: "archive", canon_status: "non_canon", character_ids: [], scene_id: "S01E01" },
@@ -17,7 +13,8 @@ const demoEvents = [
 let events = [...demoEvents];
 let selectedLocation = locations[0];
 let showLabels = true;
-let scene, camera, renderer, controls, worldGroup, raycaster, pointer;
+let seasonMode = "dry";
+let scene, camera, renderer, controls, worldGroup, environmentGroup, raycaster, pointer, keyLight, rimLight;
 const markerMeshes = new Map();
 const canvasHost = document.querySelector("#world-canvas");
 const $ = (selector) => document.querySelector(selector);
@@ -41,41 +38,7 @@ function makeLabel(text) {
   sprite.scale.set(3.1, 0.58, 1);
   return sprite;
 }
-function addTerrain() {
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(24, 18, 64, 48), new THREE.MeshStandardMaterial({ color: 0x293c39, roughness: 0.96, metalness: 0.02 }));
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -0.12;
-  worldGroup.add(ground);
-  const positions = ground.geometry.attributes.position;
-  for (let i = 0; i < positions.count; i += 1) {
-    const x = positions.getX(i);
-    const z = positions.getY(i);
-    positions.setZ(i, Math.sin(x * 0.55) * 0.12 + Math.cos(z * 0.4) * 0.1);
-  }
-  ground.geometry.computeVertexNormals();
 
-  const riverPoints = [];
-  for (let i = 0; i <= 80; i += 1) {
-    const x = -11 + i * 0.275;
-    riverPoints.push(new THREE.Vector3(x, 0.02, Math.sin(x * 0.43) * 1.6 + Math.cos(x * 0.18) * 0.9 + 2.2));
-  }
-  const river = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(riverPoints), 160, 0.16, 8, false), new THREE.MeshStandardMaterial({ color: 0x4d8282, roughness: 0.32, metalness: 0.25 }));
-  worldGroup.add(river);
-
-  const grid = new THREE.GridHelper(24, 36, 0x49605a, 0x354943);
-  grid.position.y = -0.1;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.22;
-  worldGroup.add(grid);
-
-  const hillMaterial = new THREE.MeshStandardMaterial({ color: 0x40564b, roughness: 1 });
-  [[-7, -2, 2.3], [-5, -4, 1.6], [6, -4, 2.8], [8, 1, 1.8], [0, 5, 2.2]].forEach(([x, z, size]) => {
-    const hill = new THREE.Mesh(new THREE.ConeGeometry(size, size * 1.8, 7), hillMaterial);
-    hill.position.set(x, size * 0.75 - 0.1, z);
-    hill.rotation.y = x * 0.2;
-    worldGroup.add(hill);
-  });
-}
 function addLocations() {
   locations.forEach((location) => {
     const group = new THREE.Group();
@@ -116,15 +79,16 @@ function initWorld() {
   controls.minDistance = 5;
   controls.maxDistance = 28;
   worldGroup = new THREE.Group();
+  environmentGroup = createEnvironment(selectedLocation.environment);
+  scene.add(environmentGroup);
   scene.add(worldGroup);
   scene.add(new THREE.HemisphereLight(0xa9c6c0, 0x1b211c, 2.0));
-  const keyLight = new THREE.DirectionalLight(0xe4c69a, 2.4);
+  keyLight = new THREE.DirectionalLight(0xe4c69a, 2.4);
   keyLight.position.set(-5, 12, 8);
   scene.add(keyLight);
-  const rimLight = new THREE.PointLight(0x6e9c9a, 22, 22);
+  rimLight = new THREE.PointLight(0x6e9c9a, 22, 22);
   rimLight.position.set(5, 5, -5);
   scene.add(rimLight);
-  addTerrain();
   addLocations();
   raycaster = new THREE.Raycaster();
   pointer = new THREE.Vector2();
@@ -163,6 +127,15 @@ function onWorldClick(event) {
   const location = locations.find((item) => item.id === hit.object.userData.locationId);
   if (location) selectLocation(location.id);
 }
+function applyEnvironmentAtmosphere(kind) {
+  const profile = atmosphereProfiles[kind];
+  if (!profile || !scene) return;
+  const wetSeason = seasonMode === "wet";
+  scene.fog = new THREE.FogExp2(wetSeason ? 0x789b91 : profile.fogColor, profile.fog * (wetSeason ? 1.35 : 0.88));
+  if (keyLight) { keyLight.color.setHex(wetSeason ? 0xc8d9d0 : profile.lightColor); keyLight.intensity = profile.lightIntensity * (wetSeason ? 0.86 : 1.05); }
+  if (rimLight) { rimLight.color.setHex(wetSeason ? 0x75b5a7 : profile.rimColor); rimLight.intensity = profile.rimIntensity * (wetSeason ? 1.25 : 0.9); }
+  $("#world-coordinates").textContent = `${selectedLocation.environmentLabel} · ${seasonMode.toUpperCase()} SEASON · ${profile.note}`;
+}
 function selectLocation(id) {
   const location = locations.find((item) => item.id === id);
   if (!location) return;
@@ -170,11 +143,17 @@ function selectLocation(id) {
   $("#world-title").textContent = location.name;
   $("#selected-name").textContent = location.name;
   $("#selected-description").textContent = location.description;
+  applyEnvironmentAtmosphere(location.environment);
+  if (environmentGroup) {
+    scene.remove(environmentGroup);
+    environmentGroup.traverse((node) => { if (node.geometry) node.geometry.dispose(); if (node.material) { if (Array.isArray(node.material)) node.material.forEach((item) => item.dispose()); else node.material.dispose(); } });
+    environmentGroup = createEnvironment(location.environment);
+    scene.add(environmentGroup);
+  }
   document.querySelectorAll(".location-item").forEach((item) => item.classList.toggle("active", item.dataset.id === id));
   const marker = markerMeshes.get(id);
   if (marker) {
     controls.target.set(...location.position);
-    $("#world-coordinates").textContent = "STORY COORDINATES / FICTIONALIZED";
   }
 }
 function renderLocations() {
@@ -330,6 +309,12 @@ $("#reset-camera").addEventListener("click", () => {
 });
 $("#zoom-in").addEventListener("click", () => { camera.position.multiplyScalar(0.86); });
 $("#zoom-out").addEventListener("click", () => { camera.position.multiplyScalar(1.16); });
+$("#season-toggle").addEventListener("click", (event) => {
+  seasonMode = seasonMode === "dry" ? "wet" : "dry";
+  event.currentTarget.textContent = `SEASON: ${seasonMode.toUpperCase()}`;
+  event.currentTarget.setAttribute("aria-pressed", String(seasonMode === "wet"));
+  applyEnvironmentAtmosphere(selectedLocation.environment);
+});
 $("#toggle-labels").addEventListener("click", (event) => {
   showLabels = !showLabels;
   markerMeshes.forEach(({ label }) => { label.visible = showLabels; });
