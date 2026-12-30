@@ -29,7 +29,7 @@ if (!Array.isArray(schema.required) || !schema.required.includes("id")) {
 }
 
 const site = await readFile("site/index.html", "utf8");
-if (!/<title>\\s*THE RAIN LEDGER\\b[^<]*<\\/title>/i.test(site)) {
+if (!/<title>\s*THE RAIN LEDGER\b[^<]*<\/title>/i.test(site)) {
   throw new Error("Pages site is missing its document title.");
 }
 
