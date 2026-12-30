@@ -39,14 +39,10 @@ class StoryStudioServerTests(unittest.TestCase):
     def test_event_store_revision_cursor(self) -> None:
         store = EventStore(limit=3)
         first = store.publish(
-            StoryEvent(
-                event_id="cursor-one", event_type="test", title="One", description="One"
-            )
+            StoryEvent(event_id="cursor-one", event_type="test", title="One", description="One")
         )
         store.publish(
-            StoryEvent(
-                event_id="cursor-two", event_type="test", title="Two", description="Two"
-            )
+            StoryEvent(event_id="cursor-two", event_type="test", title="Two", description="Two")
         )
         batch = store.wait_for_revision(first["revision"], timeout=0.01)
         self.assertEqual([revision for revision, _ in batch], [2])
