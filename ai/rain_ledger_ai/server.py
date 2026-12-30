@@ -19,6 +19,8 @@ class EventStore:
     """Thread-safe event log with bounded history and SSE subscribers."""
 
     def __init__(self, limit: int = 500) -> None:
+        if limit < 1:
+            raise ValueError("event history limit must be positive")
         self._events: deque[tuple[int, StoryEvent]] = deque(maxlen=limit)
         self._ids: set[str] = set()
         self._revision = 0
@@ -114,7 +116,11 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
         allowed = {
             "http://localhost:4173",
             "http://127.0.0.1:4173",
-            *filter(None, os.environ.get("RAIN_LEDGER_ALLOWED_ORIGINS", "").split(",")),
+            *(
+                item.strip()
+                for item in os.environ.get("RAIN_LEDGER_ALLOWED_ORIGINS", "").split(",")
+                if item.strip()
+            ),
         }
         if origin in allowed:
             self.send_header("Access-Control-Allow-Origin", origin)
