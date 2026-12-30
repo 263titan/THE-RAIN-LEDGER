@@ -21,12 +21,23 @@ class StoryEvent:
     event_id: str = field(default_factory=lambda: str(uuid4()))
 
     def __post_init__(self) -> None:
-        if not self.event_type.strip() or not self.title.strip():
-            raise ValueError("event_type and title are required")
+        if not isinstance(self.event_type, str) or not self.event_type.strip():
+            raise ValueError("event_type is required")
+        if not isinstance(self.title, str) or not self.title.strip():
+            raise ValueError("title is required")
+        if not isinstance(self.description, str):
+            raise ValueError("description must be a string")
         if self.canon_status not in {"proposed", "approved", "rejected", "non_canon"}:
             raise ValueError("unsupported canon_status")
-        if not self.event_id.strip():
+        if not isinstance(self.event_id, str) or not self.event_id.strip():
             raise ValueError("event_id is required")
+        if not isinstance(self.character_ids, tuple) or any(
+            not isinstance(character_id, str) or not character_id.strip()
+            for character_id in self.character_ids
+        ):
+            raise ValueError("character_ids must be a tuple of non-empty strings")
+        if self.location_id is not None and not isinstance(self.location_id, str):
+            raise ValueError("location_id must be a string or null")
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
