@@ -4,7 +4,7 @@ World Studio is being developed as a first-person, research-led Zimbabwean story
 
 ## Runtime architecture
 
-- Babylon.js 9.40.0 is the primary renderer. It attempts WebGPU first and falls back to WebGL 2.
+- Babylon.js 9.40.0 is the primary renderer. It is bundled and self-hosted with esbuild, attempts WebGPU first and falls back to WebGL 2.
 - Rust world mathematics compiles to WebAssembly for deterministic terrain functions, geodesic distance, tile indexing and level-of-detail decisions. A deterministic JavaScript fallback keeps the preview usable if the WASM asset is unavailable.
 - Python story intelligence provides read-only location context, approved-event counts, proposed-event separation and visual-accuracy warnings.
 - JavaScript modules coordinate the player camera, world streaming, lighting, materials, traffic and story UI.
@@ -20,7 +20,7 @@ World Studio is being developed as a first-person, research-led Zimbabwean story
 
 ## Build and deploy
 
-The GitHub Pages workflow compiles the Rust world-math crate to wasm32-unknown-unknown, then publishes the WASM module alongside the static Studio app. Babylon.js is version-pinned in the import map. This is an early playable architecture foundation, not a photogrammetric or survey-accurate reconstruction.
+The GitHub Pages workflow compiles the Rust world-math crate to wasm32-unknown-unknown, then publishes the WASM module alongside the static Studio app. Babylon.js and esbuild are version-pinned in the Studio package manifest and bundled into a self-hosted browser module. This is an early playable architecture foundation, not a photogrammetric or survey-accurate reconstruction.
 
 ## Accuracy and asset rights
 
@@ -28,4 +28,4 @@ Procedural buildings are architectural studies, not verified reproductions of na
 
 ## Local development
 
-Serve apps/studio/public over HTTP. The Pages build compiles the Rust WASM asset; for a local run without it, the deterministic JavaScript fallback is used. Start the Python API with PYTHONPATH=ai python -m rain_ledger_ai.server.
+Run npm install --prefix apps/studio, then npm run --prefix apps/studio build. Serve apps/studio/public over HTTP. The Pages build compiles the Rust WASM asset; for a local run without it, the deterministic JavaScript fallback is used. Start the Python API with PYTHONPATH=ai python -m rain_ledger_ai.server.

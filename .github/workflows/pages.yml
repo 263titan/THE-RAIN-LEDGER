@@ -7,6 +7,7 @@ on:
     paths:
       - "site/**"
       - "apps/studio/public/**"
+      - "apps/studio/package.json"
       - "apps/studio/visual/**"
       - "crates/world-math-engine/**"
       - "Cargo.toml"
@@ -50,6 +51,18 @@ jobs:
           set -euo pipefail
           rustup target add wasm32-unknown-unknown
           cargo build --locked -p rain-ledger-world-math --target wasm32-unknown-unknown --release
+
+      - name: Set up Node.js for the bundled world runtime
+        uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f
+        with:
+          node-version: 26.15.1
+
+      - name: Install and bundle the Babylon.js world runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix apps/studio --package-lock=false --no-audit --no-fund
+          npm run --prefix apps/studio build
 
       - name: Validate public site and local links
         shell: bash
