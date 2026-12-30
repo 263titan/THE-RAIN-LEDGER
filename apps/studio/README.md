@@ -24,7 +24,7 @@ The GitHub Pages workflow compiles the Rust world-math crate to wasm32-unknown-u
 
 ## Accuracy and asset rights
 
-Procedural buildings are architectural studies, not verified reproductions of named buildings. No real shop names, official insignia, transport liveries, private addresses or unlicensed stock assets are introduced. Production assets must include a complete apps/studio/visual/asset-pipeline.schema.json manifest with provenance, licence evidence, location verification, LODs, texture sets and collision metadata.
+Procedural buildings are architectural studies, not verified reproductions of named buildings. No real shop names, official insignia, transport liveries, private addresses or unlicensed stock assets are introduced. Production assets must include a complete `apps/studio/visual/asset-pipeline.schema.json` manifest with provenance, licence evidence, location verification, LODs, texture sets and collision metadata.
 
 ## Local development
 
