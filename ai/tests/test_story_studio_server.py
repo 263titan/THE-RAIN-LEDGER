@@ -8,6 +8,7 @@ import unittest
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 
+from rain_ledger_ai.models import StoryEvent
 from rain_ledger_ai.server import EventStore, StoryStudioHandler
 
 
