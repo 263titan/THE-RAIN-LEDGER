@@ -1,4 +1,4 @@
-/* global window, document, performance, requestAnimationFrame, crypto */
+/* global window, document, performance, requestAnimationFrame, crypto, EventSource */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
@@ -292,7 +292,7 @@ async function askStoryteller() {
     });
     const result = await response.json();
     $("#narration-output").textContent = result.narration;
-    $("#narration-source").textContent = result.provider || "GROUNDED FALLBACK";
+    $("#narration-source").textContent = result.provider === "configured-model" ? "MODEL GENERATED / NOT CANON" : "GROUNDED FALLBACK / NOT CANON";
     $("#narrator-mode").textContent = result.provider ? "MODEL CONNECTED" : "GROUNDED MODE";
   } catch {
     $("#narration-output").textContent = `I can explore the supplied record for ${selectedLocation.name.toLowerCase()}, but the live storyteller API is not connected yet. The current world remains available in demo mode.`;
