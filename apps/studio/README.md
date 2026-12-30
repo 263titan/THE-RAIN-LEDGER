@@ -5,10 +5,10 @@ A browser-based interactive 3D story-world explorer. The first scene is a delibe
 ## Run locally
 
 1. Serve `apps/studio/public` over HTTP:
-  `python -m http.server 4173 --directory apps/studio/public`
+    `python -m http.server 4173 --directory apps/studio/public`
 2. Open `http://localhost:4173`.
 3. Start the Python API from the repository root:
-  `PYTHONPATH=ai python -m rain_ledger_ai.server`
+    `PYTHONPATH=ai python -m rain_ledger_ai.server`
 4. The browser automatically connects to `http://127.0.0.1:8787` when served from localhost. For another API origin, set `window.RAIN_LEDGER_API` before the module loads; allow that origin through `RAIN_LEDGER_ALLOWED_ORIGINS`.
 
 The 3D scene uses Three.js 0.188.0 and OrbitControls from a pinned jsDelivr ESM distribution. It runs without model credentials and starts with clearly identified sample events.
