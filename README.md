@@ -50,7 +50,7 @@ Creator-approved direction. Active work: detailed novel scene architecture, tele
 - The initial workspace uses pnpm 12.31.0 and Node.js 26 LTS.
 - The Story Engine packages are `@rain-ledger/story-schema` and `@rain-ledger/story-core`; core includes normalized-record validation, relationship graph, timeline, character appearance, clue/reveal and novel/TV fact comparison engines. Automatic source parsing and CLI remain future work.
 - Run `pnpm install --frozen-lockfile`, `pnpm check` and `pnpm test` before proposing changes.
-- The public landing page source is isolated in `site/`; GitHub Pages deploys only that directory from `main`.
+- The public website lives in `site/`; GitHub Pages publishes it alongside the interactive World Studio from `apps/studio/public/` under `/studio/`. The deployment workflow allowlists both directories and never publishes the repository root.
 - See [engine and packages](docs/ENGINE_AND_PACKAGES.md), [release policy](docs/RELEASE_AND_VERSIONING.md) and [deployment policy](docs/DEPLOYMENT.md).
 
 ## Community and rights
