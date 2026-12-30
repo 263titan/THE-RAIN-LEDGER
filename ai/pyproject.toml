@@ -10,6 +10,9 @@ requires-python = ">=3.15"
 license = { text = "Proprietary" }
 dependencies = []
 
+[project.scripts]
+rain-ledger-studio-api = "rain_ledger_ai.server:main"
+
 [project.optional-dependencies]
 dev = ["ruff==0.17.8"]
 
