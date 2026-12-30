@@ -1,3 +1,4 @@
+/* global WebAssembly */
 const fallback = {
   terrainHeight(x, z, seed = 1) {
     const hash = (ix, iz) => {

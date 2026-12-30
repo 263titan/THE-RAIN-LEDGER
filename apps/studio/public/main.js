@@ -1,4 +1,4 @@
-/* global window, document, performance, requestAnimationFrame, crypto, EventSource */
+/* global window, document, crypto, EventSource */
 import { locations } from "./world-data.js";
 import { createWorldRenderer } from "./world-runtime.js";
 
