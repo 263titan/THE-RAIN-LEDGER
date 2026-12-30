@@ -51,7 +51,7 @@ jobs:
         run: |
           set -euo pipefail
           rustup target add wasm32-unknown-unknown
-          cargo build --locked -p rain-ledger-world-math \\
+          cargo build --locked -p rain-ledger-world-math \
             --target wasm32-unknown-unknown --release
 
       - name: Set up Node.js for the bundled world runtime
@@ -64,7 +64,7 @@ jobs:
         # zizmor: ignore[adhoc-packages] -- private app bundling only; no package is published.
         run: | # zizmor: ignore[adhoc-packages]
           set -euo pipefail
-          npm install --prefix apps/studio --package-lock=false \\
+          npm install --prefix apps/studio --package-lock=false \
             --no-audit --no-fund
           npm run --prefix apps/studio build
 
@@ -159,7 +159,7 @@ jobs:
           cp -a site/. _site/
           cp -a apps/studio/public/. _site/studio/
           mkdir -p _site/studio/assets
-          cp target/wasm32-unknown-unknown/release/rain_ledger_world_math.wasm \\
+          cp target/wasm32-unknown-unknown/release/rain_ledger_world_math.wasm \
             _site/studio/assets/world-math.wasm
           touch _site/.nojekyll
           test -s _site/index.html
