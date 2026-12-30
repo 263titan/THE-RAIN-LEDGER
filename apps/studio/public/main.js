@@ -1,16 +1,18 @@
+/* global window, document, performance, requestAnimationFrame, crypto */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-const API_BASE = (window.RAIN_LEDGER_API || "").replace(/\/$/, "");
+const LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const API_BASE = (window.RAIN_LEDGER_API || (LOCAL_HOST ? "http://127.0.0.1:8787" : "")).replace(/\/$/, "");
 const locations = [
   { id: "floodplain", name: "THE FLOODPLAIN", short: "Lowland / water route", description: "A lowland crossed by old water routes and newer boundaries.", position: [-4, 0.3, 1], color: 0x9b8060, size: 1.05 },
   { id: "archive", name: "THE ARCHIVE", short: "Records / memory", description: "A guarded record room where the past is catalogued, not settled.", position: [0.2, 0.45, -1.5], color: 0x9d9a7a, size: 0.82 },
   { id: "ridge", name: "THE RIDGE", short: "High ground / signal", description: "A high point overlooking the valley and the routes below.", position: [3.8, 1.3, -0.5], color: 0x7e9a8d, size: 0.95 },
 ];
 const demoEvents = [
-  { event_id: "demo-001", title: "The signal returns", description: "A signal appears in the rain ledger once more.", event_type: "signal", occurred_at: "2038-03-12T08:00:00Z", location_id: "ridge", canon_status: "approved", character_ids: ["Tariro", "Munashe"], scene_id: "S01E01" },
-  { event_id: "demo-002", title: "A page out of place", description: "A page is found where the record says none should remain.", event_type: "discovery", occurred_at: "2038-03-13T10:30:00Z", location_id: "archive", canon_status: "approved", character_ids: ["Tariro"], scene_id: "S01E01" },
-  { event_id: "demo-003", title: "Water changes course", description: "The floodplain reveals a route that the maps no longer show.", event_type: "world", occurred_at: "2038-03-14T06:15:00Z", location_id: "floodplain", canon_status: "proposed", character_ids: ["Munashe"], scene_id: "S01E02" },
+  { event_id: "demo-001", title: "The signal returns", description: "A signal appears in the rain ledger once more.", event_type: "signal", occurred_at: "2038-03-12T08:00:00Z", location_id: "ridge", canon_status: "approved", character_ids: [], scene_id: null },
+  { event_id: "demo-002", title: "A page out of place", description: "A page is found where the record says none should remain.", event_type: "discovery", occurred_at: "2038-03-13T10:30:00Z", location_id: "archive", canon_status: "non_canon", character_ids: [], scene_id: "S01E01" },
+  { event_id: "demo-003", title: "Water changes course", description: "The floodplain reveals a route that the maps no longer show.", event_type: "world", occurred_at: "2038-03-14T06:15:00Z", location_id: "floodplain", canon_status: "non_canon", character_ids: [], scene_id: "S01E02" },
 ];
 let events = [...demoEvents];
 let selectedLocation = locations[0];
@@ -229,6 +231,7 @@ async function request(path, options = {}) {
 }
 async function connectLiveWorld() {
   try {
+    if (!API_BASE) return;
     const response = await request("/api/snapshot");
     const snapshot = await response.json();
     if (Array.isArray(snapshot.events) && snapshot.events.length) {
@@ -242,6 +245,7 @@ async function connectLiveWorld() {
     $("#connection-label").textContent = "LOCAL WORLD / DEMO MODE";
   }
   if (!("EventSource" in window)) return;
+  if (!API_BASE) return;
   const stream = new EventSource(`${API_BASE}/api/events`);
   stream.addEventListener("story-event", (message) => {
     try {
