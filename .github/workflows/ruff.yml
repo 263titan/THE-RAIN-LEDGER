@@ -1,3 +1,4 @@
+---
 name: Ruff
 
 on:
@@ -33,12 +34,14 @@ jobs:
             echo "has_python=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_python=false" >> "$GITHUB_OUTPUT"
-            echo "No Python source files found; Ruff is skipped until Python code is introduced."
+            echo "No Python source files found; Ruff is skipped."
           fi
 
       - name: Install Ruff
         if: steps.python.outputs.has_python == 'true'
-        run: python3 -m pip install --disable-pip-version-check --no-cache-dir ruff==0.17.8
+        run: >-
+          python3 -m pip install --disable-pip-version-check --no-cache-dir
+          ruff==0.17.8
 
       - name: Lint Python
         if: steps.python.outputs.has_python == 'true'
