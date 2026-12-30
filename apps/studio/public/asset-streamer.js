@@ -1,11 +1,8 @@
 /* global window */
+import { assertApprovedGlbAsset } from "./asset-contracts.ts";
 import { SceneLoader } from "@babylonjs/core/Loading/sceneLoader.js";
 import "@babylonjs/loaders/glTF/index.js";
 const SAFE_ASSET_ID = /^[a-z0-9][a-z0-9-]{1,79}$/;
-function safeRelativePath(value) {
-  return typeof value === "string" && value.length > 0 && !value.startsWith("/")
-    && !value.includes("\\") && !value.split("/").includes("..") && !/^[a-z]+:/i.test(value);
-}
 export function createAssetStreamer(scene, manifestUrl = "./data/asset-catalog.json") {
   let manifestPromise;
   const loaded = new Map();
@@ -27,11 +24,7 @@ export function createAssetStreamer(scene, manifestUrl = "./data/asset-catalog.j
     const catalog = await readManifest();
     const asset = catalog.assets.find((item) => item.asset_id === assetId);
     if (!asset) throw new Error("Asset is not registered: " + assetId);
-    if (asset.production_status !== "approved_for_production") {
-      throw new Error("Asset is not licensed and approved for production: " + assetId);
-    }
-    if (asset.format !== "glb" || !safeRelativePath(asset.path)) throw new Error("Only safe relative GLB paths are supported.");
-    if (!asset.licence?.name || !asset.licence?.evidence) throw new Error("Production asset is missing licence evidence.");
+    assertApprovedGlbAsset(asset);
     const base = new URL("./", window.location.href);
     const target = new URL(asset.path, base);
     if (target.origin !== base.origin || !target.pathname.startsWith(base.pathname)) throw new Error("Asset path escaped Studio.");

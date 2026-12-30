@@ -4,13 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild public/main.js --bundle --format=esm --target=es2022 --minify --outfile=public/assets/studio.js"
+    "build": "npm run typecheck && esbuild public/main.js --bundle --format=esm --target=es2022 --minify --outfile=public/assets/studio.js",
+    "typecheck": "tsc --noEmit --project tsconfig.json"
   },
   "dependencies": {
     "@babylonjs/core": "9.40.0",
     "@babylonjs/loaders": "9.40.0"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2"
   }
 }

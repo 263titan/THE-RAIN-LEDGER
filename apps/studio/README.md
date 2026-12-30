@@ -7,8 +7,8 @@ World Studio is being developed as a first-person, research-led Zimbabwean story
 - Babylon.js 9.40.0 is the primary renderer. It is bundled and self-hosted with esbuild, attempts WebGPU first and falls back to WebGL 2.
 - Rust world mathematics compiles to WebAssembly for deterministic terrain functions, geodesic distance, tile indexing and level-of-detail decisions. A deterministic JavaScript fallback keeps the preview usable if the WASM asset is unavailable.
 - Python story intelligence provides read-only location context, approved-event counts, proposed-event separation and visual-accuracy warnings.
-- JavaScript modules coordinate the player camera, world streaming, lighting, materials, traffic and story UI.
-- glTF/GLB plus PBR assets are the intended path for licensed photogrammetry, authored architecture, vehicles, characters, props and interiors. The pinned Babylon glTF loader and manifest-gated asset streamer are now part of the runtime build.
+- TypeScript contracts validate the production GLB asset boundary; JavaScript modules currently coordinate the player camera, world streaming, lighting, materials, traffic and story UI. TypeScript adoption is incremental rather than a completed migration of every application module.
+- glTF/GLB plus PBR assets are the intended path for licensed photogrammetry, authored architecture, vehicles, characters, props and interiors. The pinned Babylon glTF loader and manifest-gated asset streamer are now part of the runtime build. TypeScript 7.1.2 checks the asset contracts before bundling.
 
 ## Current controls
 
