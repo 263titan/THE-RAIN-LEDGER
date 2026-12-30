@@ -52,7 +52,9 @@ class EventStore:
                 "canon_is_read_only": True,
             }
 
-    def wait_for_revision(self, revision: int, timeout: float = 15.0) -> list[tuple[int, StoryEvent]]:
+    def wait_for_revision(
+        self, revision: int, timeout: float = 15.0
+    ) -> list[tuple[int, StoryEvent]]:
         with self._condition:
             self._condition.wait_for(lambda: self._revision > revision, timeout=timeout)
             return [(number, event) for number, event in self._events if number > revision]
@@ -71,7 +73,7 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
             super().log_message(format, *args)
 
     def _send_json(self, status: int, payload: dict[str, Any]) -> None:
-        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        body = json.dumps(payload, ensure_ascii=False).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -136,7 +138,10 @@ class StoryStudioHandler(BaseHTTPRequestHandler):
                 if isinstance(event_data.get("character_ids"), list):
                     event_data["character_ids"] = tuple(event_data["character_ids"])
                 event = StoryEvent(**event_data)
-                if event.canon_status not in {"proposed", "non_canon"}:
+                if event.canon_status not in {
+                    "proposed",
+                    "non_canon",
+                }:
                     raise ValueError("The public event API cannot create or promote approved canon.")
                 snapshot = STORE.publish(event)
                 self._send_json(201, {"event": event.to_dict(), "revision": snapshot["revision"]})
