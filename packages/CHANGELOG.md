@@ -36,7 +36,7 @@ Affected packages and versions:
 ### Migration notes
 
 - Replace `@rain-ledger/story-schema` with `@263titan/story-schema` and `@rain-ledger/story-core` with `@263titan/story-core` in imports and dependency manifests.
-- Add `@263titan:registry=https://npm.pkg.github.com` to `.npmrc` and supply a GitHub token with `read:packages` via `NODE_AUTH_TOKEN` (GitHub Packages requires authentication for npm installs even for public packages).
+- Add `@263titan:registry=https://npm.pkg.github.com` to `.npmrc` and supply a GitHub token with `read:packages` (from an account with package access) via `NODE_AUTH_TOKEN` in a user-level `.npmrc` (pnpm 12 ignores token env interpolation in project `.npmrc`).
 - Node.js `>=26.15.1` is required by package engine policy; published entry points are precompiled JavaScript in `dist/`.
 
 ### Canon approval status
@@ -47,7 +47,8 @@ Software-only release. Schema version remains `1.0`; no story canon was promoted
 
 - Packages are pre-1.0 and workspace tests still execute `src/*.ts` via Node's native type-stripping; static type-checking in a dedicated CI gate remains planned, although package builds run strict `tsc` checks during `prepack`.
 - Strict static type-checking in CI and the Story Engine CLI remain planned engineering gates (see `docs/ENGINE_AND_PACKAGES.md`).
-- GitHub Packages npm clients must authenticate even for public packages.
+- Both packages are published as private packages on GitHub Packages under `@263titan` and linked to `263titan/THE-RAIN-LEDGER`; only `263titan` and accounts granted package/repository access can install them.
+- GitHub Packages npm clients must authenticate with a `read:packages` token; pnpm 12 requires the token setting in a user-level `.npmrc`.
 
 ### Rollback guidance
 

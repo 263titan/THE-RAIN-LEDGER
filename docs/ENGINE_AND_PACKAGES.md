@@ -59,11 +59,11 @@ Adapters depend on the schema contract and produce normalized records. Engines c
 
 - Registry: `https://npm.pkg.github.com`, configured per package through `publishConfig.registry` so packages are not published to npmjs.org by accident.
 - Scope: `@263titan/*`. GitHub Packages requires the npm scope to match the owning GitHub account; `rain-ledger` is not a GitHub account.
-- Access model: packages are linked to `263titan/THE-RAIN-LEDGER` via `repository` metadata and inherit repository permissions.
-  GitHub creates new user-scoped packages as private by default; under the creator-approved policy each package is switched to public in package settings after publication.
-  Changing a package from private to public on GitHub is permanent and cannot be reversed.
+- Access model: packages are published as private packages and linked to `263titan/THE-RAIN-LEDGER` via `repository` metadata, so access is limited to the owner and accounts granted package/repository access.
+  On `2026-12-31` the creator reviewed GitHub's irreversible private-to-public option at publication time and explicitly chose to keep `@263titan/story-schema` and `@263titan/story-core` private.
+  Changing a package from private to public is only ever done manually by the owner in GitHub package settings and is permanent and irreversible.
 - Licensing: packages remain proprietary (`SEE LICENSE IN LICENSE`), and each package directory carries a copy of the repository `LICENSE` so tarballs include the terms.
-  Public downloadability does not grant reuse rights beyond those terms.
+  Package install access does not grant reuse rights beyond those terms.
 - Local publish authentication uses a GitHub token with `read:packages` and `write:packages` scopes, supplied via `NODE_AUTH_TOKEN` and an untracked `.npmrc` outside the repository. Never commit tokens.
 
 Published tarballs contain compiled JavaScript and `.d.ts` declarations in `dist/`, not runtime `.ts` files (Node refuses type stripping inside `node_modules`).
@@ -83,7 +83,8 @@ pnpm --filter @263titan/story-core publish
 ```
 
 After publishing, verify registry metadata and test installation from `npm.pkg.github.com` in a clean directory.
-GitHub Packages npm clients must authenticate with a `read:packages` token even for public packages.
+GitHub Packages npm clients must authenticate with a `read:packages` token belonging to an account that has access to the package.
+pnpm 12 ignores `${ENV}` token interpolation in project-level `.npmrc` files; keep `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}` in a user-level `.npmrc` (or a file referenced via `NPM_CONFIG_USERCONFIG`) and only the scope mapping `@263titan:registry=https://npm.pkg.github.com` in a shared project `.npmrc`.
 Record every published version in `packages/CHANGELOG.md`.
 Creating a GitHub Release is separate and follows `docs/RELEASE_AND_VERSIONING.md` (`engine-v*` tags create draft releases only).
 

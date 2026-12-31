@@ -43,7 +43,7 @@ Before publishing a package version:
 2. Confirm licensing metadata (`SEE LICENSE IN LICENSE`) and that `LICENSE` is present in each package tarball.
 3. Run `pnpm install --frozen-lockfile`, `pnpm build`, `pnpm check` and `pnpm test` on the release commit.
 4. Inspect `pnpm pack` output (compiled `dist/*.js` and `dist/*.d.ts` entry points matching `publishConfig.exports`) and smoke-test the packed tarballs in a clean project on Node.js `>=26.15.1`.
-5. Obtain explicit creator approval for the version and its public visibility (GitHub's private-to-public package change is permanent).
+5. Obtain explicit creator approval for the version and its visibility (Story Engine packages publish and stay private; any private-to-public change is made manually in GitHub package settings and is permanent).
 
 Publish from a reviewed, clean `main` with `pnpm --filter @263titan/story-schema publish` followed by `pnpm --filter @263titan/story-core publish` (schema first so core's dependency resolves). Verify installation from `npm.pkg.github.com` after publishing. Optionally tag the reviewed merge commit as `engine-vX.Y.Z` to create a draft GitHub Release under the automation rules below.
 

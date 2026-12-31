@@ -2,27 +2,35 @@
 
 Shared, versioned narrative data contracts and JSON Schema 2020-12 documents for THE RAIN LEDGER Story Engine.
 
-Schema version: `1.0`. Distributed on GitHub Packages (`https://npm.pkg.github.com`).
+Schema version: `1.0`. Published on GitHub Packages (`https://npm.pkg.github.com`) as a private package linked to `263titan/THE-RAIN-LEDGER`.
 
 ## Requirements
 
 - Node.js `>=26.15.1` (package baseline engine requirement; tarballs ship precompiled JavaScript and `.d.ts` declarations built with TypeScript `7.1.2`).
-- A GitHub token with the `read:packages` scope. GitHub Packages requires authentication for npm installs even when a package is public.
+- A GitHub token with the `read:packages` scope belonging to an account with access to this private package (`263titan` or a user granted access in package settings). GitHub Packages always requires authentication for npm installs.
 
 ## Install
 
-Configure the `@263titan` scope in your project or user `.npmrc` (keep the token in an environment variable, never in a committed file):
+Configure the `@263titan` scope in your project `.npmrc` (safe to commit):
 
 ```ini
 @263titan:registry=https://npm.pkg.github.com
+```
+
+Put the credential line in your **user-level** `.npmrc` (for example `~/.npmrc`, or a file selected with `NPM_CONFIG_USERCONFIG`), because pnpm 12 ignores environment-variable token expansion in project `.npmrc` files and tokens must never be committed:
+
+```ini
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-Then install with pnpm or npm:
+Then export `NODE_AUTH_TOKEN` in your shell and install with pnpm or npm:
 
 ```sh
-NODE_AUTH_TOKEN=<your-read-packages-token> pnpm add @263titan/story-schema
+export NODE_AUTH_TOKEN=<your-read-packages-token>
+pnpm add @263titan/story-schema
 ```
+
+In PowerShell, use `$env:NODE_AUTH_TOKEN = "<your-read-packages-token>"` instead of `export`.
 
 ## Usage
 
