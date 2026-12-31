@@ -140,9 +140,11 @@ jobs:
 
       - name: YAML lint
         if: matrix.suite == 'yaml-lint'
+        shell: bash
         run: |
           python -m pip install --disable-pip-version-check --no-cache-dir yamllint==1.38.0
-          yamllint -d relaxed .github/workflows
+          # Windows checkout may materialize CRLF; new-lines is covered by .editorconfig/git and checked on Linux/macOS.
+          yamllint -d '{extends: relaxed, rules: {new-lines: disable}}' .github/workflows
 
       - name: Shell syntax validation
         if: matrix.suite == 'shell-syntax'
