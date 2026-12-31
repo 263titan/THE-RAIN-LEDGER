@@ -97,11 +97,11 @@ jobs:
         run: pnpm test
 
       - name: ESLint
-        # zizmor: ignore[adhoc-packages] -- exact CI-only lint tools; no application dependencies or lockfiles are modified.
+        # zizmor: ignore[adhoc-packages] -- exact CI-only lint tools; no application dependencies or lockfiles are modified. typescript-eslint peers on TypeScript <6.1.0, so lint jobs pin typescript@5.9.3 with legacy-peer-deps.
         if: matrix.suite == 'eslint'
         shell: bash
         run: |
-          npm install --no-save --package-lock=false --ignore-scripts eslint@10.17.0 @eslint/js@10.0.1 typescript-eslint@8.79.0
+          npm install --no-save --package-lock=false --ignore-scripts --legacy-peer-deps eslint@10.17.0 @eslint/js@10.0.1 typescript-eslint@8.79.0 typescript@5.9.3
           npx --no-install eslint .
 
       - name: Rust formatting
