@@ -1,4 +1,4 @@
-import { NARRATIVE_SCHEMA_VERSION, type NarrativeDataset } from "@rain-ledger/story-schema";
+import { NARRATIVE_SCHEMA_VERSION, type NarrativeDataset } from "@263titan/story-schema";
 import {
   buildAppearanceIndex,
   buildRelationshipGraph,

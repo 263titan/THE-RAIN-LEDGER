@@ -5,7 +5,7 @@ import type {
   NarrativeDataset,
   SourceFormat,
   StoryScene
-} from "@rain-ledger/story-schema";
+} from "@263titan/story-schema";
 
 export interface SourceFile {
   path: string;

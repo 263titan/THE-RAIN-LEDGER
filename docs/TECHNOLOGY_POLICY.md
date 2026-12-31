@@ -2,9 +2,9 @@
 **Reviewed:** 2026-12-30. Re-check official release channels before installation; lockfiles and CI are authoritative for actual builds.
 
 | Layer | Baseline | Policy |
-|---|---|---|
+| --- | --- | --- |
 | Web | Next.js 16.5.x / React 19.3.x | Stable, App Router |
-| Language | TypeScript 7.1.2 | Stable compiler target; add it as a locked dev dependency before enabling static type-check CI |
+| Language | TypeScript 7.1.2 | Stable compiler target; locked root dev dependency used for strict package builds; CI static type-check gate remains planned |
 | Runtime | Node.js 26.15.1 LTS | Node 26.x in CI; package engines enforce the minimum supported baseline |
 | Package manager | pnpm 12.31.0 | Exact version installed by the CI action; committed workspace lockfile governs dependencies |
 | CSS | Tailwind 4.3.x | Official Next integration |
@@ -32,19 +32,19 @@ TypeScript is default. Rust is a later optimization, Go is not a second general-
 Upgrade process: open issue or dependency PR; read release notes/support status; update one ecosystem; run format/typecheck/tests/build/smoke and security checks; record breaking changes and rollback; merge only with green CI.
 
 Official references:
-- https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
-- https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
-- https://github.com/actions/runner-images
-- https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/
-- https://nodejs.org/en/about/previous-releases
-- https://nodejs.org/en/download/
-- https://nextjs.org/blog
-- https://nextjs.org/docs/app/getting-started/installation
-- https://www.npmjs.com/package/three
-- https://threejs.org/manual/pages/webgpurenderer
-- https://www.npmjs.com/package/tailwindcss
-- https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API
-- https://go.dev/dl/
+- <https://docs.github.com/en/code-security/dependabot/dependabot-version-updates>
+- <https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions>
+- <https://github.com/actions/runner-images>
+- <https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/>
+- <https://nodejs.org/en/about/previous-releases>
+- <https://nodejs.org/en/download/>
+- <https://nextjs.org/blog>
+- <https://nextjs.org/docs/app/getting-started/installation>
+- <https://www.npmjs.com/package/three>
+- <https://threejs.org/manual/pages/webgpurenderer>
+- <https://www.npmjs.com/package/tailwindcss>
+- <https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API>
+- <https://go.dev/dl/>
 
-
-The first Story Engine slice uses Node's native TypeScript type-stripping support for execution and tests. This is not a substitute for static type checking; add a locked TypeScript compiler dependency and CI type-check step before declaring the engine's public API stable.
+Workspace tests execute `src/*.ts` through Node's native TypeScript type-stripping support. Published GitHub Packages tarballs ship precompiled JavaScript and `.d.ts` declarations from `dist/` built by locked TypeScript `7.1.2` (`strict` enabled via `tsconfig.build.json` and `prepack`), because Node refuses type stripping inside `node_modules`.
+Package builds enforce strict typing locally; a dedicated CI type-check gate is still required before declaring the engine's public API stable.

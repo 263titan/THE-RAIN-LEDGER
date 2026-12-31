@@ -7,7 +7,7 @@ import {
   ingestStorySources,
   ingestYamlCanon
 } from "../src/source-adapters.ts";
-import type { CanonRecord } from "@rain-ledger/story-schema";
+import type { CanonRecord } from "@263titan/story-schema";
 
 const read = (path: string) => readFileSync(path, "utf8");
 const canonPaths = [

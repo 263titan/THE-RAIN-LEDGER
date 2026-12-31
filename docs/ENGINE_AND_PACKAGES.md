@@ -4,9 +4,9 @@
 
 The Story Engine is a deterministic, read-only multi-language platform built around one shared, versioned narrative contract.
 
-- `@rain-ledger/story-schema` is the authoritative contract package. It defines schema version `1.0`, canon records, character and location record types, events, scenes, clues, reveals, adaptation facts and source provenance.
+- `@263titan/story-schema` is the authoritative contract package. It defines schema version `1.0`, canon records, character and location record types, events, scenes, clues, reveals, adaptation facts and source provenance.
 - JSON Schema 2020-12 is published for both individual canon records and complete narrative datasets.
-- `@rain-ledger/story-core` consumes the shared schema types. It validates normalized canon records and provides independent relationship, timeline, appearance, clue/reveal and adaptation-analysis engines.
+- `@263titan/story-core` consumes the shared schema types. It validates normalized canon records and provides independent relationship, timeline, appearance, clue/reveal and adaptation-analysis engines.
 - `analyseStory()` is a convenience orchestrator over the independent engines. It accepts the shared versioned dataset and returns a deterministic aggregate report; it does not own the entity contracts or engine implementations.
 - Tests cover deterministic output, malformed dates, missing references, ordering warnings, adaptation differences, shared schema exports and preservation of canon status.
 - Source ingestion is implemented for YAML canon registers, Markdown manuscript scenes and Fountain screenplay scenes, preserving source provenance and refusing to infer character appearances from prose.
@@ -50,10 +50,42 @@ Adapters depend on the schema contract and produce normalized records. Engines c
 - Packages use explicit names, exports, versions and Node engine requirements.
 - Internal dependencies use pnpm workspace references.
 - `pnpm-lock.yaml` is committed and CI uses frozen-lockfile installs.
-- No package is published until its API, tests, licensing and release notes are reviewed.
+- No package version is published until its API, tests, licensing and release notes are reviewed.
 - Rust is considered only after profiling demonstrates a measurable bottleneck. Go is not part of the initial engine.
 - Warnings are editorial prompts, not declarations that a creative choice is wrong.
-- Package publication remains disabled until the proprietary GitHub Packages access model and release process are explicitly configured.
+- Story Engine npm packages publish only to GitHub Packages under the access model and release process below; publication anywhere else remains disabled.
+
+## Publishing to GitHub Packages
+
+- Registry: `https://npm.pkg.github.com`, configured per package through `publishConfig.registry` so packages are not published to npmjs.org by accident.
+- Scope: `@263titan/*`. GitHub Packages requires the npm scope to match the owning GitHub account; `rain-ledger` is not a GitHub account.
+- Access model: packages are linked to `263titan/THE-RAIN-LEDGER` via `repository` metadata and inherit repository permissions.
+  GitHub creates new user-scoped packages as private by default; under the creator-approved policy each package is switched to public in package settings after publication.
+  Changing a package from private to public on GitHub is permanent and cannot be reversed.
+- Licensing: packages remain proprietary (`SEE LICENSE IN LICENSE`), and each package directory carries a copy of the repository `LICENSE` so tarballs include the terms.
+  Public downloadability does not grant reuse rights beyond those terms.
+- Local publish authentication uses a GitHub token with `read:packages` and `write:packages` scopes, supplied via `NODE_AUTH_TOKEN` and an untracked `.npmrc` outside the repository. Never commit tokens.
+
+Published tarballs contain compiled JavaScript and `.d.ts` declarations in `dist/`, not runtime `.ts` files (Node refuses type stripping inside `node_modules`).
+Each package's `prepack` script compiles and strict-type-checks `src/` with locked TypeScript `7.1.2` (`tsconfig.build.json`), and `publishConfig.exports` / `publishConfig.types` point consumers at `dist/`.
+Workspace imports and tests keep resolving `src/*.ts` locally via top-level `exports`.
+
+Publish from a clean, reviewed `main` with Node.js `>=26.15.1` and pnpm `12.31.0`, running foundation checks, strict builds and tests first.
+Publish `story-schema` before `story-core` because `story-core` depends on it; pnpm rewrites `workspace:*` to the exact package version when packing.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm check
+pnpm test
+pnpm --filter @263titan/story-schema publish
+pnpm --filter @263titan/story-core publish
+```
+
+After publishing, verify registry metadata and test installation from `npm.pkg.github.com` in a clean directory.
+GitHub Packages npm clients must authenticate with a `read:packages` token even for public packages.
+Record every published version in `packages/CHANGELOG.md`.
+Creating a GitHub Release is separate and follows `docs/RELEASE_AND_VERSIONING.md` (`engine-v*` tags create draft releases only).
 
 ## Engineering gates
 

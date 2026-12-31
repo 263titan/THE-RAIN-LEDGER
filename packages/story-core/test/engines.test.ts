@@ -7,7 +7,7 @@ import {
   compareAdaptationFacts,
   validateClueRevealOrder
 } from "../src/engines.ts";
-import type { CanonRecord } from "@rain-ledger/story-schema";
+import type { CanonRecord } from "@263titan/story-schema";
 
 const record = (id: string, relationships: CanonRecord["relationships"] = []): CanonRecord => ({
   id, type: "character", name: id, status: "proposed", source_path: "canon/test.yml", relationships

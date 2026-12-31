@@ -5,7 +5,7 @@ import type {
   RevealRecord,
   StoryEvent,
   StoryScene
-} from "@rain-ledger/story-schema";
+} from "@263titan/story-schema";
 
 export type {
   ClueRecord,
@@ -13,7 +13,7 @@ export type {
   RevealRecord,
   StoryEvent,
   StoryScene
-} from "@rain-ledger/story-schema";
+} from "@263titan/story-schema";
 
 export type EngineSeverity = "error" | "warning" | "info";
 

@@ -23,7 +23,7 @@ Validate imports; version schemas; migrate structure explicitly; test story rule
 
 ## Package workspace
 
-The initial pnpm workspace contains `@rain-ledger/story-schema` and `@rain-ledger/story-core`. The core is a deterministic, read-only validator over normalized records; source adapters and static type-checking are explicit next gates.
+The initial pnpm workspace contains `@263titan/story-schema` and `@263titan/story-core` (published on GitHub Packages under the repository owner's scope). The core is a deterministic, read-only library over normalized records with source adapters included; static type-checking in CI is an explicit next gate.
 
 ## Stages
 1. Documents only.

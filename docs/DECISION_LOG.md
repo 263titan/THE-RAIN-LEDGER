@@ -1,6 +1,19 @@
 # Decision Log
 Record consequential creative and technical decisions; newest first.
 
+## 2026-12-31 — GitHub Packages publication of Story Engine
+- **Status:** APPROVED by creator (repository owner `263titan`).
+- **Context:** Story Engine packages (`@rain-ledger/story-schema`, `@rain-ledger/story-core`) were unpublished private workspace packages, and `docs/ENGINE_AND_PACKAGES.md` kept publication disabled until the access model and release process were explicitly configured.
+- **Decision:**
+  - Publish `@263titan/story-schema@0.1.0` and `@263titan/story-core@0.1.0` to GitHub Packages (`https://npm.pkg.github.com`) from the local machine using `pnpm publish`.
+  - Rename the npm scope to `@263titan` because GitHub Packages requires the package scope to match the owning GitHub account and no `rain-ledger` organization exists. Update internal imports and docs to match.
+  - Publish as public packages linked to the public repository. GitHub creates them as private by default; visibility is changed to Public in package settings after publication, and that change is irreversible under GitHub's policy.
+  - Keep the proprietary `LICENSE` unchanged (`SEE LICENSE IN LICENSE` in package manifests, with a copy of `LICENSE` in each tarball). Public download does not grant reuse rights beyond those terms.
+  - Link packages to `263titan/THE-RAIN-LEDGER` through `repository` metadata and restrict publishing to `publishConfig.registry` (`https://npm.pkg.github.com`).
+- **Alternatives:** GitHub Release `.tgz` assets only, private GitHub Packages packages, or retaining `@rain-ledger/*` names (not publishable under account `263titan` on GitHub Packages).
+- **Consequences:** Consumers need Node.js `>=26.15.1` and a GitHub token with `read:packages` (plus `.npmrc` scope mapping) to install, even for public packages. Local publishing requires a token with `read:packages` and `write:packages`. `packages/CHANGELOG.md` records release notes; pushing an `engine-v*` tag remains a separate draft GitHub Release action.
+- **Owner:** `263titan`.
+
 ## 2026-12-29 — Project foundation
 - **Status:** Accepted as working process; story content remains provisional.
 - One shared canon supports novel and television adaptation.

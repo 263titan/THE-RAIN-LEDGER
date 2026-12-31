@@ -1,4 +1,4 @@
-import { NARRATIVE_SCHEMA_VERSION } from "@rain-ledger/story-schema";
+import { NARRATIVE_SCHEMA_VERSION } from "@263titan/story-schema";
 
 export type IssueSeverity = "error" | "warning";
 

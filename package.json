@@ -6,7 +6,11 @@
     "node": ">=26.15.1"
   },
   "scripts": {
+    "build": "pnpm --filter @263titan/story-schema run build && pnpm --filter @263titan/story-core run build",
     "check": "node scripts/check-foundation.mjs",
     "test": "node --test packages/story-core/test/*.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2"
   }
 }
