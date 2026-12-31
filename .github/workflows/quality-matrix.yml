@@ -22,14 +22,15 @@ jobs:
     timeout-minutes: 10
     strategy:
       fail-fast: false
-      # Two overlapping runs at max-parallel 8 use at most 16 of the 20 free-tier job slots and at most
-      # 2x2=4 of the 5 macOS job slots, so matrix jobs cannot starve single-job workflows or each other.
+      # Two overlapping runs at max-parallel 8 use at most 16 of the 20 free-tier job slots, leaving
+      # headroom for single-job workflows on PRs and main pushes.
       max-parallel: 8
       matrix:
-        # PRs and main pushes run 12 jobs: foundation and story-tests on 3 OSes (6 jobs, only 2 on macOS),
-        # and 6 platform-independent suites once on ubuntu-latest. eslint, rust-format/tests/clippy and
-        # python-ruff/format/tests already run on PRs and main pushes in dedicated single-OS workflows.
-        # Scheduled and manual runs execute the full 15-suite x 7-runner matrix (105 jobs, no excludes).
+        # PRs and main pushes run 10 Linux/Windows jobs (foundation and story-tests on ubuntu-latest and
+        # windows-latest, plus 6 platform-independent suites once on ubuntu-latest). macOS is excluded from
+        # merge-blocking runs while GitHub's macos-26 / macOS pools have multi-minute runner assignment backlogs;
+        # scheduled and manual runs still execute the full 15-suite x 7-runner matrix (105 jobs, incl. macOS).
+        # eslint, rust-format/tests/clippy and python-ruff/format/tests already run in dedicated workflows.
         suite: >-
           ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
           fromJSON('["foundation","story-tests","eslint","rust-format","rust-tests","rust-clippy","rust-docs","wasm-build","python-ruff","python-format","python-tests","yaml-lint","shell-syntax","dependency-audit","source-integrity"]') ||
@@ -37,11 +38,11 @@ jobs:
         runner: >-
           ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
           fromJSON('["ubuntu-latest","ubuntu-24.04","ubuntu-22.04","windows-latest","windows-2025","macos-latest","macos-15"]') ||
-          fromJSON('["ubuntu-latest","windows-latest","macos-latest"]') }}
+          fromJSON('["ubuntu-latest","windows-latest"]') }}
         exclude: >-
           ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
           fromJSON('[]') ||
-          fromJSON('[{"suite":"rust-docs","runner":"windows-latest"},{"suite":"rust-docs","runner":"macos-latest"},{"suite":"wasm-build","runner":"windows-latest"},{"suite":"wasm-build","runner":"macos-latest"},{"suite":"yaml-lint","runner":"windows-latest"},{"suite":"yaml-lint","runner":"macos-latest"},{"suite":"shell-syntax","runner":"windows-latest"},{"suite":"shell-syntax","runner":"macos-latest"},{"suite":"dependency-audit","runner":"windows-latest"},{"suite":"dependency-audit","runner":"macos-latest"},{"suite":"source-integrity","runner":"windows-latest"},{"suite":"source-integrity","runner":"macos-latest"}]') }}
+          fromJSON('[{"suite":"rust-docs","runner":"windows-latest"},{"suite":"wasm-build","runner":"windows-latest"},{"suite":"yaml-lint","runner":"windows-latest"},{"suite":"shell-syntax","runner":"windows-latest"},{"suite":"dependency-audit","runner":"windows-latest"},{"suite":"source-integrity","runner":"windows-latest"}]') }}
 
     steps:
       - name: Check out source
