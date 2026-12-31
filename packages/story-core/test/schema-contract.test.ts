@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { NARRATIVE_SCHEMA_VERSION } from "@rain-ledger/story-schema";
+import { NARRATIVE_SCHEMA_VERSION } from "@263titan/story-schema";
 import { validateNarrativeDataset } from "../src/validation.ts";
 
 test("shared narrative schema publishes a versioned dataset contract", async () => {

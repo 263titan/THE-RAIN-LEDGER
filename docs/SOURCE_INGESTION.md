@@ -1,7 +1,7 @@
 # Source ingestion
 
 The source adapters normalize repository documents into the versioned
-`@rain-ledger/story-schema` contract. They do not edit source files or promote
+`@263titan/story-schema` contract. They do not edit source files or promote
 canon records.
 
 ## Supported inputs
@@ -32,4 +32,4 @@ adapter package and can still be called directly.
 ## API
 
 `ingestYamlCanon`, `ingestMarkdownScenes`, `ingestFountainScenes` and
-`ingestStorySources` are exported from `@rain-ledger/story-core`.
+`ingestStorySources` are exported from `@263titan/story-core`.

@@ -31,8 +31,9 @@ jobs:
           node-version: "26.15.1"
 
       - name: Install pinned lint tools
+        # typescript-eslint@8.79.0 peers on typescript <6.1.0 while the workspace build pins typescript 7.1.2; pin a compatible lint-only TypeScript in this ephemeral job.
         # zizmor: ignore[adhoc-packages] -- ESLint is a CI-only toolchain, exact direct versions are pinned; no application dependencies or lockfiles are modified.
-        run: npm install --no-save --package-lock=false --ignore-scripts eslint@10.17.0 @eslint/js@10.0.1 typescript-eslint@8.79.0
+        run: npm install --no-save --package-lock=false --ignore-scripts --legacy-peer-deps eslint@10.17.0 @eslint/js@10.0.1 typescript-eslint@8.79.0 typescript@5.9.3
 
       - name: Lint JavaScript and TypeScript
         run: npx --no-install eslint .
