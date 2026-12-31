@@ -7,11 +7,12 @@ Record consequential creative and technical decisions; newest first.
 - **Decision:**
   - Publish `@263titan/story-schema@0.1.0` and `@263titan/story-core@0.1.0` to GitHub Packages (`https://npm.pkg.github.com`) from the local machine using `pnpm publish`.
   - Rename the npm scope to `@263titan` because GitHub Packages requires the package scope to match the owning GitHub account and no `rain-ledger` organization exists. Update internal imports and docs to match.
-  - Publish as public packages linked to the public repository. GitHub creates them as private by default; visibility is changed to Public in package settings after publication, and that change is irreversible under GitHub's policy.
-  - Keep the proprietary `LICENSE` unchanged (`SEE LICENSE IN LICENSE` in package manifests, with a copy of `LICENSE` in each tarball). Public download does not grant reuse rights beyond those terms.
+  - Publish as private packages linked to the repository. GitHub creates them as private by default; after reviewing the irreversible private-to-public change in package settings at publication time, the creator explicitly chose to keep both packages private. Any future private-to-public change remains a manual owner action in GitHub settings and is permanent.
+  - Keep the proprietary `LICENSE` unchanged (`SEE LICENSE IN LICENSE` in package manifests, with a copy of `LICENSE` in each tarball). Package install access does not grant reuse rights beyond those terms.
   - Link packages to `263titan/THE-RAIN-LEDGER` through `repository` metadata and restrict publishing to `publishConfig.registry` (`https://npm.pkg.github.com`).
 - **Alternatives:** GitHub Release `.tgz` assets only, private GitHub Packages packages, or retaining `@rain-ledger/*` names (not publishable under account `263titan` on GitHub Packages).
-- **Consequences:** Consumers need Node.js `>=26.15.1` and a GitHub token with `read:packages` (plus `.npmrc` scope mapping) to install, even for public packages. Local publishing requires a token with `read:packages` and `write:packages`. `packages/CHANGELOG.md` records release notes; pushing an `engine-v*` tag remains a separate draft GitHub Release action.
+- **Consequences:** Only `263titan` and accounts granted access can install the packages. Installers need Node.js `>=26.15.1`, `@263titan:registry=https://npm.pkg.github.com` scope mapping, and a `read:packages` token in a user-level `.npmrc` (pnpm 12 ignores token env interpolation in project `.npmrc`).
+- **Release notes:** Local publishing requires `read:packages` and `write:packages`. `packages/CHANGELOG.md` records release notes; pushing an `engine-v*` tag remains a separate draft GitHub Release action.
 - **Owner:** `263titan`.
 
 ## 2026-12-29 — Project foundation
